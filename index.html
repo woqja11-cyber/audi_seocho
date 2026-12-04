@@ -668,7 +668,7 @@ footer b{color:var(--muted);font-weight:600}
         </button>
         <p class="hint" id="noteSendHint" style="margin:10px 2px 0;text-align:center">누르면 상담노트가 과장님께 바로 접수됩니다. 접수 후 전화·카톡 중 편한 방법을 고르실 수 있습니다.</p>
         <div id="noteDone" style="display:none;margin:14px 0 4px;padding:16px 16px 14px;border:1px solid var(--line-2);border-radius:16px;background:#fff;text-align:left">
-          <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#111">✅ 상담 신청이 접수됐습니다</p>
+          <p id="noteDoneTitle" style="margin:0 0 4px;font-size:15px;font-weight:700;color:#111">✅ 상담 신청이 접수됐습니다</p>
           <p style="margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--muted)" id="noteDoneMsg"></p>
           <div style="display:grid;gap:8px">
             <a class="btn btn-red" href="tel:+821030804241" style="height:52px">📞 전화 통화 <span>010-3080-4241</span></a>
@@ -1515,8 +1515,10 @@ function collectPhotos(){
 function showNoteDone(ok){
   var box = document.getElementById("noteDone");
   var msg = document.getElementById("noteDoneMsg");
+  var ttl = document.getElementById("noteDoneTitle");
   var el = document.getElementById("noteSendHint");
   if(box) box.style.display = "block";
+  if(ttl) ttl.textContent = ok ? "✅ 상담 신청이 접수됐습니다" : "📋 상담노트가 복사됐습니다";
   if(msg) msg.innerHTML = ok
     ? "상담노트가 <b>과장님께 접수</b>됐습니다. 급하시면 전화, 편하실 때 카톡으로 연락 주세요."
     : "상담노트가 <b>클립보드에 복사</b>됐습니다. 아래 전화·카톡으로 보내 주시면 바로 확인하겠습니다.";
