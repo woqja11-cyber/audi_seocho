@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>screenshot frame</title>
 <style>
-  html,body{margin:0;background:#8a8a8a}
-  body{display:flex;justify-content:center;padding:0}
+  html,body{margin:0;background:#8a8a8a;overflow:hidden}
+  body{display:flex;justify-content:flex-start}
   iframe{border:0;background:#FAF7F2;display:block}
 </style>
 </head>
@@ -15,11 +15,18 @@
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w') || '390', 10);
   var h = parseInt(q.get('h') || '844', 10);
+  var y = parseInt(q.get('y') || '0', 10);
   var f = document.getElementById('f');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
   f.setAttribute('width', w);
   f.setAttribute('height', h);
+  f.addEventListener('load', function(){
+    try{
+      f.contentWindow.scrollTo(0, y);
+      setTimeout(function(){ f.contentWindow.scrollTo(0, y); }, 800);
+    }catch(e){}
+  });
 </script>
 </body>
 </html>
