@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mobile check</title>
+<style>
+  html,body{margin:0;padding:0;background:#fff}
+  iframe{display:block;width:390px;height:844px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="frame" src="index.html" title="mobile preview"></iframe>
+<script>
+  (function(){
+    var f = document.getElementById("frame");
+    f.addEventListener("load", function(){
+      try{
+        var w = f.contentWindow, d = w.document;
+        setTimeout(function(){
+          var el = d.getElementById("tiPhotos");
+          if(!el) return;
+          var y = el.getBoundingClientRect().top + w.pageYOffset - 22;
+          w.scrollTo(0, y);
+        }, 400);
+      }catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
