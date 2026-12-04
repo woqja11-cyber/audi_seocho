@@ -630,7 +630,7 @@
         <div class="txt">
           <p class="eyebrow">02 <em>December Picks</em></p>
           <h2 id="picksTitle">이달의 추천</h2>
-          <p class="lead">12월 재고와 조건이 가장 좋은 세 대. 정가는 아래와 같고, 프로모션 조건은 상담에서 확인하세요.</p>
+          <p class="lead">지금 재고가 있는 인기를 트림 세 대. 정가로 확인하고, 12월 조건은 상담에서.</p>
         </div>
       </div>
       <div class="pick-grid" id="pickGrid"></div>
@@ -1080,7 +1080,9 @@
   MODELS = MODELS.map(function(m){
     var c = {}, k;
     for(k in m){ if(Object.prototype.hasOwnProperty.call(m, k)) c[k] = m[k]; }
-    c.trims = (m.trims || []).filter(function(t){ var s = stockOf(t.n); return !!s && s.n > 0; });
+    c.trims = (m.trims || []).filter(function(t){ var s = stockOf(t.n); return !!s && s.n > 0; })
+      /* 보기 쉬운 순서: 세단형 먼저, 그 안에서 정가가 낮은 순 */
+      .sort(function(a, b){ return (a.body ? 1 : 0) - (b.body ? 1 : 0) || a.p - b.p; });
     return c;
   }).filter(function(m){ return m.trims.length > 0; });
 
