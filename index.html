@@ -255,6 +255,10 @@ textarea.inp{height:auto;min-height:76px;padding:12px 14px;line-height:1.6;resiz
 .svc-note{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--paper-2);display:flex;flex-direction:column;gap:3px}
 .svc-note b{font-size:12.5px;font-weight:600}
 .svc-note span{font-size:11.5px;color:var(--muted)}
+/* 단계별 이어가기 바텀 */
+.stepbtns{display:grid;gap:7px;margin-top:16px}
+.stepbtns .btn{width:100%}
+.stepbtns .btn-quiet{height:40px;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:760px){.svc{grid-template-columns:1fr 1fr}}
 .show{background:linear-gradient(180deg,#131315,#0C0C0E);color:#F6F4EF;border-radius:26px;padding:26px 22px;margin-top:14px;overflow:hidden;position:relative}
 .show::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
@@ -489,6 +493,40 @@ footer b{color:var(--muted);font-weight:600}
   </div>
 </section>
 
+<!-- ============ QUOTE (금융 · 차종 다음 단계) ============ -->
+<section class="sec" id="quote">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Quote</p>
+        <h2>견적 · <b>금융 상담</b></h2>
+      </div>
+      <p class="stat">현금 · 할부 · 리스 · 장기렌트</p>
+    </div>
+    <div class="panel">
+      <div class="ph"><h3>결제 · 이용 방식<em>원탭 선택</em></h3></div>
+      <div class="paygrid" id="payGrid">
+        <button data-pay="현금" aria-pressed="false">현금</button>
+        <button data-pay="할부" aria-pressed="false">할부</button>
+        <button data-pay="리스" aria-pressed="false">리스</button>
+        <button data-pay="장기렌트" aria-pressed="false">장기렌트</button>
+      </div>
+      <div class="row2" style="margin-top:12px">
+        <label class="field" style="margin:0"><span>고객 성함</span>
+          <input class="inp" id="fNameB" placeholder="성함"></label>
+        <label class="field" style="margin:0"><span>연락처</span>
+          <input class="inp" id="fPhoneB" inputmode="tel" placeholder="010-0000-0000"></label>
+      </div>
+      <label class="field"><span>메모 (선택)</span>
+        <textarea class="inp" id="fMemo" placeholder="예) 12월 등록 희망, 블랙 패키지 문의, 가족 4인"></textarea></label>
+      <div class="stepbtns">
+        <button class="btn btn-red" id="btnStepTradein">금융 조건 담고 다음 · 중고차 대차</button>
+        <button class="btn btn-quiet" id="btnSkipTradein">중고차 없이 바로 상담노트 보기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TRADE IN ============ -->
 <section class="sec" id="tradein">
   <div class="wrap">
@@ -521,6 +559,10 @@ footer b{color:var(--muted);font-weight:600}
         <a class="btn btn-line" id="btnKakaoTrade" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener" style="font-size:13px">복사 후 카톡 상담</a>
       </div>
       <p class="hint">사진은 공유하기에서 한 번에 전송됩니다. 카톡 상담 시에는 복사된 요약과 함께 사진을 이어서 첨부해 주세요.</p>
+      <div class="stepbtns">
+        <button class="btn btn-red" id="btnStepNote">중고차 정보 담고 상담노트 보기</button>
+        <button class="btn btn-line" id="btnStepTestdrive">시승도 같이 신청하기</button>
+      </div>
     </div>
   </div>
 </section>
@@ -574,36 +616,6 @@ footer b{color:var(--muted);font-weight:600}
           <p class="hint">과장님이 카톡으로 확인 후 시승 일정을 확정해 드립니다.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ QUOTE ============ -->
-<section class="sec" id="quote">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="kicker">Quote</p>
-        <h2>견적 · <b>금융 상담</b></h2>
-      </div>
-      <p class="stat">현금 · 할부 · 리스 · 장기렌트</p>
-    </div>
-    <div class="panel">
-      <div class="ph"><h3>결제 · 이용 방식<em>원탭 선택</em></h3></div>
-      <div class="paygrid" id="payGrid">
-        <button data-pay="현금" aria-pressed="false">현금</button>
-        <button data-pay="할부" aria-pressed="false">할부</button>
-        <button data-pay="리스" aria-pressed="false">리스</button>
-        <button data-pay="장기렌트" aria-pressed="false">장기렌트</button>
-      </div>
-      <div class="row2" style="margin-top:12px">
-        <label class="field" style="margin:0"><span>고객 성함</span>
-          <input class="inp" id="fNameB" placeholder="성함"></label>
-        <label class="field" style="margin:0"><span>연락처</span>
-          <input class="inp" id="fPhoneB" inputmode="tel" placeholder="010-0000-0000"></label>
-      </div>
-      <label class="field"><span>메모 (선택)</span>
-        <textarea class="inp" id="fMemo" placeholder="예) 12월 등록 희망, 블랙 패키지 문의, 가족 4인"></textarea></label>
     </div>
   </div>
 </section>
@@ -815,7 +827,7 @@ footer b{color:var(--muted);font-weight:600}
       <p class="hint" id="shNote">가격은 아우디 코리아 공식 소비자가격입니다. 즉시출고 표시는 CRM4U 가용 재고 기준입니다.</p>
     </div>
     <div class="sfoot">
-      <button class="btn btn-primary" id="shAdd">이 사양으로 상담노트 담기</button>
+      <button class="btn btn-primary" id="shAdd">상담노트에 담고 다음 · 금융 선택</button>
       <div class="row">
         <button class="btn btn-line" id="shShare">한 번에 공유하기</button>
         <a class="btn btn-line" id="shKakao" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">복사 후 카톡 상담</a>
@@ -1015,10 +1027,12 @@ function specLine(){
 }
 document.getElementById("shAdd").addEventListener("click", function(){
   var m = sh.model, t = trimOf(m, sh.trim); if(!m||!t) return;
+  var msg = specLine();
   S.model = m.id; S.trim = t.n; S.ext = sh.ext||""; S.int = sh.int||"";
   ["model","trim","ext","int"].forEach(save);
   render(); closeSheet();
-  toast("상담노트에 담았습니다 · " + specLine());
+  /* 시트가 닫힌 뒤 금융(견적) 섹션으로 이어서 이동 */
+  setTimeout(function(){ goStep("quote", "상담노트에 담았습니다 · " + msg + " → 금융 조건을 골라주세요"); }, 320);
 });
 document.getElementById("shShare").addEventListener("click", function(){
   var m = sh.model, t = trimOf(m, sh.trim); if(!m||!t) return;
@@ -1332,6 +1346,33 @@ function tdText(){
     + "\n· 전시장: " + DEALER.showroom + " (" + DEALER.addr + ")"
     + "\n· 담당: " + DEALER.name + " " + DEALER.tel;
 }
+
+/* ---------------- 단계별 자동 이동: 차종·색상·시트 → 금융 → 중고차 → 시승/상담노트 ---------------- */
+function goStep(id, msg){
+  var el = document.getElementById(id); if(!el) return;
+  var top = el.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - 50;
+  window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
+  if(msg) toast(msg);
+}
+(function(){
+  var b1 = document.getElementById("btnStepTradein");
+  if(b1) b1.addEventListener("click", function(){
+    render();
+    goStep("tradein", (S.pay ? S.pay + " 조건 담았습니다" : "금융 방식은 나중에 정하셔도 됩니다") + " · 중고차 대차로 이동");
+  });
+  var b2 = document.getElementById("btnSkipTradein");
+  if(b2) b2.addEventListener("click", function(){
+    render(); goStep("note", "상담노트로 이동 · 바로 공유하실 수 있습니다");
+  });
+  var b3 = document.getElementById("btnStepNote");
+  if(b3) b3.addEventListener("click", function(){
+    render(); goStep("note", "상담노트를 완성했습니다 · 아래에서 공유하세요");
+  });
+  var b4 = document.getElementById("btnStepTestdrive");
+  if(b4) b4.addEventListener("click", function(){
+    goStep("testdrive", "시승 신청으로 이동 · 날짜와 시간만 고르시면 됩니다");
+  });
+})();
 
 /* reset */
 var resetArmed = false;
