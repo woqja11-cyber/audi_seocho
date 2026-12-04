@@ -10,13 +10,14 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="./" scrolling="no"></iframe>
+<iframe id="f" scrolling="no"></iframe>
 <script>
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w') || '390', 10);
   var h = parseInt(q.get('h') || '844', 10);
   var y = parseInt(q.get('y') || '0', 10);
   var f = document.getElementById('f');
+  f.src = './?cb=' + Date.now();
   f.style.width = w + 'px';
   f.style.height = h + 'px';
   f.setAttribute('width', w);
