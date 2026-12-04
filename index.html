@@ -1679,7 +1679,7 @@ document.getElementById("btnReset").addEventListener("click", function(){
       var pin = (pinEl.value || "").trim();
       if(!pin){ hintEl.textContent = "비밀번호를 먼저 입력해 주세요."; disarm(); return; }
       del.disabled = true; del.textContent = "삭제 중...";
-      sendToSheet({ action: "delete", pin: pin, row: (it.row === undefined ? "" : it.row), ts: (it.ts || it.at || ""), name: (it.name || "") })
+      sendToSheet({ action: "delete", pin: pin, row: (it.row === undefined ? "" : it.row), ts: (it.ts || it.at || ""), at: (it.ts || it.at || ""), name: (it.name || "") })
         .then(function(res){
           if(res && res.ok === true){
             setTimeout(function(){ load("상담노트를 삭제했습니다"); }, 220);
