@@ -627,7 +627,7 @@
   .ti-radios input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
 
   .ti-panel{padding-top:16px;border-top:1px solid var(--line)}
-  .ti-out{margin-top:14px}
+  .ti-out{margin:0;padding-top:14px;border-top:1px solid var(--line)}
   .ti-out-label{margin:0 0 6px;font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
   .ti-summary{margin:0;padding:11px 13px;border:1px dashed var(--line-strong);border-radius:9px;background:#fff;
     font-size:12.5px;line-height:1.65;color:var(--text);min-height:62px;
@@ -639,7 +639,7 @@
 
   /* ---------- 차량번호 · 사진 첨부 ---------- */
   .ti-plate{letter-spacing:.05em;font-weight:600;font-variant-numeric:tabular-nums}
-  .ti-photo-wrap{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+  .ti-photo-wrap{margin:0;padding-top:14px;border-top:1px solid var(--line)}
   .ti-sub-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
   .ti-sub-label{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
   .ti-count{font-size:11px;font-weight:600;color:var(--muted-2);letter-spacing:.01em;white-space:nowrap}
@@ -695,11 +695,13 @@
   }
   @media(min-width:900px){
     .tradein-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
-      grid-template-areas:"copy panel" "side panel";
-      column-gap:clamp(26px,3.4vw,48px);row-gap:24px}
+      grid-template-areas:"copy form" "photos out" "side out";
+      column-gap:clamp(26px,3.4vw,48px);row-gap:24px;align-items:start}
     .ti-copy{grid-area:copy}
-    .ti-side{grid-area:side;align-self:end}
-    .ti-panel{grid-area:panel;padding-top:0;border-top:0}
+    .ti-panel{grid-area:form;padding-top:0;border-top:0}
+    .ti-photo-wrap{grid-area:photos;padding-top:0;border-top:0}
+    .ti-out{grid-area:out;align-self:start;padding-top:0;border-top:0}
+    .ti-side{grid-area:side;align-self:start}
     .ti-form{gap:11px}
   }
 
@@ -1032,109 +1034,109 @@
                   <label><input type="radio" name="tiAcc" value="사고"><span>사고</span></label>
                 </div>
               </fieldset>
-
-              <div class="ti-photo-wrap ti-field-wide">
-                <div class="ti-sub-head">
-                  <p class="ti-sub-label">Photo <span aria-hidden="true">·</span> 사진 첨부</p>
-                  <p class="ti-count" id="tiPhotoCount" aria-live="polite"><b>0</b>/6장</p>
-                </div>
-                <div class="ti-photos" id="tiPhotos">
-                  <div class="ti-photo" data-slot="reg" data-name="자동차등록증">
-                    <label class="ti-photo-pick">
-                      <input class="ti-photo-input" type="file" accept="image/*" data-photo="reg" aria-label="자동차등록증 사진 선택">
-                      <span class="ti-photo-fig">
-                        <span class="ti-photo-no">01</span>
-                        <img alt="">
-                        <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>앞면 전체</em></span>
-                      </span>
-                      <span class="ti-photo-bar"><span class="ti-photo-name">자동차등록증</span><span class="ti-photo-tag">추가</span></span>
-                    </label>
-                    <button class="ti-photo-del" type="button" data-clear="reg" aria-label="자동차등록증 사진 삭제">✕</button>
-                  </div>
-                  <div class="ti-photo" data-slot="front" data-name="실외 전면">
-                    <label class="ti-photo-pick">
-                      <input class="ti-photo-input" type="file" accept="image/*" data-photo="front" aria-label="실외 전면 사진 선택">
-                      <span class="ti-photo-fig">
-                        <span class="ti-photo-no">02</span>
-                        <img alt="">
-                        <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>번호판까지</em></span>
-                      </span>
-                      <span class="ti-photo-bar"><span class="ti-photo-name">실외 전면</span><span class="ti-photo-tag">추가</span></span>
-                    </label>
-                    <button class="ti-photo-del" type="button" data-clear="front" aria-label="실외 전면 사진 삭제">✕</button>
-                  </div>
-                  <div class="ti-photo" data-slot="rear" data-name="실외 후면">
-                    <label class="ti-photo-pick">
-                      <input class="ti-photo-input" type="file" accept="image/*" data-photo="rear" aria-label="실외 후면 사진 선택">
-                      <span class="ti-photo-fig">
-                        <span class="ti-photo-no">03</span>
-                        <img alt="">
-                        <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>번호판까지</em></span>
-                      </span>
-                      <span class="ti-photo-bar"><span class="ti-photo-name">실외 후면</span><span class="ti-photo-tag">추가</span></span>
-                    </label>
-                    <button class="ti-photo-del" type="button" data-clear="rear" aria-label="실외 후면 사진 삭제">✕</button>
-                  </div>
-                  <div class="ti-photo" data-slot="side" data-name="실외 측면 좌우">
-                    <label class="ti-photo-pick">
-                      <input class="ti-photo-input" type="file" accept="image/*" data-photo="side" aria-label="실외 측면 사진 선택">
-                      <span class="ti-photo-fig">
-                        <span class="ti-photo-no">04</span>
-                        <img alt="">
-                        <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>좌·우 각각</em></span>
-                      </span>
-                      <span class="ti-photo-bar"><span class="ti-photo-name">실외 측면 좌·우</span><span class="ti-photo-tag">추가</span></span>
-                    </label>
-                    <button class="ti-photo-del" type="button" data-clear="side" aria-label="실외 측면 사진 삭제">✕</button>
-                  </div>
-                  <div class="ti-photo" data-slot="inside" data-name="실내 시트">
-                    <label class="ti-photo-pick">
-                      <input class="ti-photo-input" type="file" accept="image/*" data-photo="inside" aria-label="실내 시트 사진 선택">
-                      <span class="ti-photo-fig">
-                        <span class="ti-photo-no">05</span>
-                        <img alt="">
-                        <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>운전석 포함</em></span>
-                      </span>
-                      <span class="ti-photo-bar"><span class="ti-photo-name">실내 · 시트</span><span class="ti-photo-tag">추가</span></span>
-                    </label>
-                    <button class="ti-photo-del" type="button" data-clear="inside" aria-label="실내 시트 사진 삭제">✕</button>
-                  </div>
-                  <div class="ti-photo" data-slot="dash" data-name="계기판">
-                    <label class="ti-photo-pick">
-                      <input class="ti-photo-input" type="file" accept="image/*" data-photo="dash" aria-label="계기판 사진 선택">
-                      <span class="ti-photo-fig">
-                        <span class="ti-photo-no">06</span>
-                        <img alt="">
-                        <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>주행거리 보이게</em></span>
-                      </span>
-                      <span class="ti-photo-bar"><span class="ti-photo-name">계기판 (키로수)</span><span class="ti-photo-tag">추가</span></span>
-                    </label>
-                    <button class="ti-photo-del" type="button" data-clear="dash" aria-label="계기판 사진 삭제">✕</button>
-                  </div>
-                </div>
-                <p class="ti-photo-note" id="tiPhotoNote">등록증·차량 사진은 카톡 채팅방에 함께 첨부해 주시면 정확한 매입가를 바로 안내해 드립니다.</p>
-              </div>
             </form>
+          </div>
 
-            <div class="ti-out">
-              <p class="ti-out-label">상담 문구 미리보기</p>
-              <p class="ti-summary is-empty" id="tiSummary" aria-live="polite">차량 정보를 입력하면 상담 문구가 자동으로 만들어집니다.</p>
-              <div class="ti-actions">
-                <button class="btn btn-red" type="button" id="tiShare" hidden>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4"/><path d="m8 7.6 4-3.6 4 3.6"/><path d="M5.5 11.5V19.2h13V11.5"/></svg>
-                  올린 사진 + 차량정보 한 번에 공유하기
-                </button>
-                <button class="btn btn-ghost" type="button" id="tiCopy">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg>
-                  요약 복사하기
-                </button>
-                <a class="btn btn-ink" id="tiKakao" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2C6.8 3.2 2.6 6.5 2.6 10.6c0 2.6 1.7 4.9 4.2 6.4-.2.9-.8 3-.9 3.4-.1.5.2.5.5.3.3-.2 3.4-2.3 4-2.7.5.1 1 .1 1.6.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2Z"/></svg>
-                  요약 복사 후 카톡 1:1 상담
-                </a>
-              </div>
-              <p class="ti-note">복사된 요약을 카톡에 붙여넣고, 위 사진들은 채팅방에 이어서 한 장씩 첨부해 주세요. 복사가 안 되면 문구를 길게 눌러 복사하실 수 있습니다.</p>
+          <div class="ti-photo-wrap">
+            <div class="ti-sub-head">
+              <p class="ti-sub-label">Photo <span aria-hidden="true">·</span> 사진 첨부</p>
+              <p class="ti-count" id="tiPhotoCount" aria-live="polite"><b>0</b>/6장</p>
             </div>
+            <div class="ti-photos" id="tiPhotos">
+              <div class="ti-photo" data-slot="reg" data-name="자동차등록증">
+                <label class="ti-photo-pick">
+                  <input class="ti-photo-input" type="file" accept="image/*" data-photo="reg" aria-label="자동차등록증 사진 선택">
+                  <span class="ti-photo-fig">
+                    <span class="ti-photo-no">01</span>
+                    <img alt="">
+                    <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>앞면 전체</em></span>
+                  </span>
+                  <span class="ti-photo-bar"><span class="ti-photo-name">자동차등록증</span><span class="ti-photo-tag">추가</span></span>
+                </label>
+                <button class="ti-photo-del" type="button" data-clear="reg" aria-label="자동차등록증 사진 삭제">✕</button>
+              </div>
+              <div class="ti-photo" data-slot="front" data-name="실외 전면">
+                <label class="ti-photo-pick">
+                  <input class="ti-photo-input" type="file" accept="image/*" data-photo="front" aria-label="실외 전면 사진 선택">
+                  <span class="ti-photo-fig">
+                    <span class="ti-photo-no">02</span>
+                    <img alt="">
+                    <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>번호판까지</em></span>
+                  </span>
+                  <span class="ti-photo-bar"><span class="ti-photo-name">실외 전면</span><span class="ti-photo-tag">추가</span></span>
+                </label>
+                <button class="ti-photo-del" type="button" data-clear="front" aria-label="실외 전면 사진 삭제">✕</button>
+              </div>
+              <div class="ti-photo" data-slot="rear" data-name="실외 후면">
+                <label class="ti-photo-pick">
+                  <input class="ti-photo-input" type="file" accept="image/*" data-photo="rear" aria-label="실외 후면 사진 선택">
+                  <span class="ti-photo-fig">
+                    <span class="ti-photo-no">03</span>
+                    <img alt="">
+                    <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>번호판까지</em></span>
+                  </span>
+                  <span class="ti-photo-bar"><span class="ti-photo-name">실외 후면</span><span class="ti-photo-tag">추가</span></span>
+                </label>
+                <button class="ti-photo-del" type="button" data-clear="rear" aria-label="실외 후면 사진 삭제">✕</button>
+              </div>
+              <div class="ti-photo" data-slot="side" data-name="실외 측면 좌우">
+                <label class="ti-photo-pick">
+                  <input class="ti-photo-input" type="file" accept="image/*" data-photo="side" aria-label="실외 측면 사진 선택">
+                  <span class="ti-photo-fig">
+                    <span class="ti-photo-no">04</span>
+                    <img alt="">
+                    <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>좌·우 각각</em></span>
+                  </span>
+                  <span class="ti-photo-bar"><span class="ti-photo-name">실외 측면 좌·우</span><span class="ti-photo-tag">추가</span></span>
+                </label>
+                <button class="ti-photo-del" type="button" data-clear="side" aria-label="실외 측면 사진 삭제">✕</button>
+              </div>
+              <div class="ti-photo" data-slot="inside" data-name="실내 시트">
+                <label class="ti-photo-pick">
+                  <input class="ti-photo-input" type="file" accept="image/*" data-photo="inside" aria-label="실내 시트 사진 선택">
+                  <span class="ti-photo-fig">
+                    <span class="ti-photo-no">05</span>
+                    <img alt="">
+                    <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>운전석 포함</em></span>
+                  </span>
+                  <span class="ti-photo-bar"><span class="ti-photo-name">실내 · 시트</span><span class="ti-photo-tag">추가</span></span>
+                </label>
+                <button class="ti-photo-del" type="button" data-clear="inside" aria-label="실내 시트 사진 삭제">✕</button>
+              </div>
+              <div class="ti-photo" data-slot="dash" data-name="계기판">
+                <label class="ti-photo-pick">
+                  <input class="ti-photo-input" type="file" accept="image/*" data-photo="dash" aria-label="계기판 사진 선택">
+                  <span class="ti-photo-fig">
+                    <span class="ti-photo-no">06</span>
+                    <img alt="">
+                    <span class="ti-photo-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.4h3.1l1.3-2.1h7.9l1.3 2.1h3.2v9.9H3.6z"/><circle cx="12" cy="13.1" r="3.3"/></svg><em>주행거리 보이게</em></span>
+                  </span>
+                  <span class="ti-photo-bar"><span class="ti-photo-name">계기판 (키로수)</span><span class="ti-photo-tag">추가</span></span>
+                </label>
+                <button class="ti-photo-del" type="button" data-clear="dash" aria-label="계기판 사진 삭제">✕</button>
+              </div>
+            </div>
+            <p class="ti-photo-note" id="tiPhotoNote">등록증·차량 사진은 카톡 채팅방에 함께 첨부해 주시면 정확한 매입가를 바로 안내해 드립니다.</p>
+          </div>
+
+          <div class="ti-out">
+            <p class="ti-out-label">상담 문구 미리보기</p>
+            <p class="ti-summary is-empty" id="tiSummary" aria-live="polite">차량번호나 차종을 입력하면 상담 문구가 자동으로 만들어집니다.</p>
+            <div class="ti-actions">
+              <button class="btn btn-red" type="button" id="tiShare" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4"/><path d="m8 7.6 4-3.6 4 3.6"/><path d="M5.5 11.5V19.2h13V11.5"/></svg>
+                올린 사진 + 차량정보 한 번에 공유하기
+              </button>
+              <button class="btn btn-ghost" type="button" id="tiCopy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg>
+                요약 복사하기
+              </button>
+              <a class="btn btn-ink" id="tiKakao" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2C6.8 3.2 2.6 6.5 2.6 10.6c0 2.6 1.7 4.9 4.2 6.4-.2.9-.8 3-.9 3.4-.1.5.2.5.5.3.3-.2 3.4-2.3 4-2.7.5.1 1 .1 1.6.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2Z"/></svg>
+                요약 복사 후 카톡 1:1 상담
+              </a>
+            </div>
+            <p class="ti-note">복사된 요약을 카톡에 붙여넣고, 위 사진들은 채팅방에 이어서 한 장씩 첨부해 주세요. 복사가 안 되면 문구를 길게 눌러 복사하실 수 있습니다.</p>
           </div>
 
           <div class="ti-side">
