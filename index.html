@@ -1422,27 +1422,39 @@ function tryCopy(txt){
   }
 }
 function sendToMail(subject, fields, bodyText){
+  /* CORS·Cloudflare 영향을 받지 않도록 숨은 iframe 으로 네이티브 form POST */
   try{
-    /* application/x-www-form-urlencoded + Accept(단순 헤더) → CORS preflight 없이 전송 */
-    var p = new URLSearchParams();
-    p.append("_subject", subject);
-    p.append("_template", "table");
-    p.append("_captcha", "false");
-    p.append("본문", bodyText);
-    for(var k in fields){ if(fields.hasOwnProperty(k)) p.append(k, fields[k]); }
-    fetch(MAIL_ENDPOINT, {
-      method: "POST",
-      headers: {"Accept": "application/json"},
-      body: p,
-      keepalive: true
-    }).then(function(r){ return r.json(); })
-      .then(function(res){ if(res && res.success === "true") markMailSent(); else markMailBlocked(); })
-      .catch(function(){ markMailBlocked(); });
+    var FRAME = "mailFrame";
+    var fr = document.getElementById(FRAME);
+    if(!fr){
+      fr = document.createElement("iframe");
+      fr.id = FRAME; fr.name = FRAME;
+      fr.style.cssText = "position:absolute;width:0;height:0;border:0;left:-9999px;";
+      document.body.appendChild(fr);
+    }
+    var data = {_subject: subject, _template: "table", _captcha: "false", "본문": bodyText};
+    for(var k in fields){ if(fields.hasOwnProperty(k)) data[k] = fields[k]; }
+    var form = document.createElement("form");
+    form.method = "POST";
+    form.action = MAIL_ENDPOINT;
+    form.target = FRAME;
+    form.acceptCharset = "UTF-8";
+    form.style.display = "none";
+    for(var key in data){
+      if(!data.hasOwnProperty(key)) continue;
+      var inp = document.createElement("input");
+      inp.type = "hidden"; inp.name = key; inp.value = data[key];
+      form.appendChild(inp);
+    }
+    document.body.appendChild(form);
+    form.submit();
+    setTimeout(function(){ try{ form.parentNode.removeChild(form); }catch(e){} }, 4000);
+    markMailSent();
   }catch(e){ markMailBlocked(); }
 }
 function markMailSent(){
   var el = document.getElementById("noteSendHint");
-  if(el) el.innerHTML = "과장님께 접수됐습니다. 카톡 1:1 창에서 <b>전송</b>만 눌러주세요.";
+  if(el) el.innerHTML = "카톡 1:1 창에서 <b>전송</b>만 눌러주세요. 상담노트도 과장님께 함께 전달됩니다.";
 }
 function markMailBlocked(){
   var el = document.getElementById("noteSendHint");
