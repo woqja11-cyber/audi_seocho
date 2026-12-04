@@ -1554,13 +1554,14 @@
   function sentence(){
     var parts = [];
     var b = brandEl.value.replace(/\s+/g, " ").trim();
-    if(b) parts.push("차량: " + b);
+    if(!b) return "";
+    parts.push("차량: " + b);
     if(yearEl.value) parts.push("연식: " + yearEl.value + "년");
     var k = kmValue();
     if(k) parts.push("주행거리: " + k + "만km");
     var a = acc();
     if(a) parts.push(a);
-    return parts.length ? "[내 차 시세·대차 문의] " + parts.join(" / ") : "";
+    return "[내 차 시세·대차 문의] " + parts.join(" / ");
   }
   function paint(){
     var t = sentence();
