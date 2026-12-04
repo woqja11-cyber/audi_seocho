@@ -61,113 +61,151 @@
   .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);position:relative;z-index:1}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-  /* ---------- buttons ---------- */
+  /* ---------- buttons : angular, editorial ---------- */
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    height:50px;padding:0 22px;border-radius:999px;
-    font-size:14.5px;font-weight:600;letter-spacing:-.01em;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    height:52px;padding:0 24px;border-radius:2px;
+    font-size:13px;font-weight:700;letter-spacing:.002em;
     border:1px solid transparent;white-space:nowrap;
-    transition:transform .35s var(--ease),background .3s,border-color .3s,color .3s,box-shadow .3s;
+    transition:transform .4s var(--ease),background .3s,border-color .3s,color .3s;
   }
-  .btn svg{width:17px;height:17px;flex:none}
-  .btn-red{background:var(--red);color:#fff;box-shadow:0 16px 30px -16px rgba(200,16,46,.55)}
-  .btn-red:hover{background:var(--red-ink);transform:translateY(-2px);box-shadow:0 20px 36px -16px rgba(200,16,46,.6)}
-  .btn-ghost{border-color:var(--line-strong);color:var(--text);background:rgba(255,255,255,.72)}
-  .btn-ghost:hover{border-color:var(--text);background:#fff;transform:translateY(-2px)}
+  .btn svg{width:15px;height:15px;flex:none}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-ink);transform:translateY(-2px)}
+  .btn-ink{background:var(--ink);color:#FAF7F2}
+  .btn-ink:hover{background:var(--red2);transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--line-strong);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:#FAF7F2;transform:translateY(-2px)}
   .btn-line{border-color:var(--line-strong);color:var(--muted);background:transparent}
-  .btn-line:hover{border-color:var(--text);color:var(--text);background:#fff}
+  .btn-line:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-2px)}
 
-  /* ---------- header ---------- */
+  /* ---------- header : clean agency bar ---------- */
   .site-head{
     position:fixed;inset:0 0 auto 0;z-index:80;height:var(--header-h);
-    display:flex;align-items:center;border-bottom:1px solid transparent;color:var(--text);
-    transition:background .4s var(--ease),backdrop-filter .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease);
+    display:flex;align-items:center;border-bottom:1px solid transparent;color:var(--ink);
+    transition:background .45s var(--ease),border-color .45s var(--ease),backdrop-filter .45s var(--ease),box-shadow .45s var(--ease);
   }
   .site-head.is-scrolled{
-    background:rgba(250,247,242,.88);
-    -webkit-backdrop-filter:blur(18px) saturate(120%);
-    backdrop-filter:blur(18px) saturate(120%);
+    background:rgba(250,247,242,.9);
+    -webkit-backdrop-filter:blur(16px) saturate(120%);
+    backdrop-filter:blur(16px) saturate(120%);
     border-bottom-color:var(--line);
-    box-shadow:0 14px 34px -30px rgba(60,45,30,.65);
   }
   .head-in{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);
-    display:flex;align-items:center;justify-content:space-between;gap:18px}
-  .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .brand-rings{width:46px;height:14px;flex:none;color:var(--bronze);opacity:.95}
-  .brand-txt{display:flex;flex-direction:column;line-height:1.15}
-  .brand-txt b{font-size:12.5px;font-weight:700;letter-spacing:.16em}
-  .brand-txt span{font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-2)}
-  .nav{display:none;gap:26px;align-items:center}
-  .nav a{font-size:13.5px;color:var(--muted);white-space:nowrap;transition:color .25s}
-  .nav a:hover{color:var(--text)}
-  .head-cta{display:none;align-items:center;gap:10px}
-  .head-cta .tel{font-family:"Barlow Condensed",sans-serif;font-size:15px;letter-spacing:.06em;white-space:nowrap}
-  .head-cta .btn-mini{
-    display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:999px;
-    background:var(--red);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .3s
-  }
-  .head-cta .btn-mini:hover{background:var(--red-ink)}
-  .head-tel-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:50%;color:var(--text);background:rgba(255,255,255,.7)}
-  @media(min-width:960px){
-    :root{--header-h:72px}
-    .nav{display:flex}
-    .head-cta{display:flex}
+    display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0;flex:none}
+  .brand-rings{width:46px;height:13px;flex:none;color:var(--ink)}
+  .brand-txt{display:flex;flex-direction:column;line-height:1;white-space:nowrap}
+  .brand-txt b{font-size:11.5px;font-weight:900;letter-spacing:.24em;color:var(--ink)}
+  .brand-txt span{margin-top:4px;font-size:9px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--grey-2)}
+  .head-doc{display:none;align-items:center;gap:8px;margin-inline:auto;
+    font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red2);
+    white-space:nowrap;padding-bottom:3px;border-bottom:1px solid transparent;
+    transition:border-color .3s,color .3s}
+  .head-doc .ast{font-size:12px;line-height:1;letter-spacing:0}
+  .head-doc .dl{font-size:12px;letter-spacing:0;transition:transform .3s var(--ease)}
+  .head-doc:hover{border-bottom-color:var(--red2)}
+  .head-doc:hover .dl{transform:translateY(2px)}
+  .head-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .nav{display:none;gap:22px;align-items:center}
+  .nav a{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);white-space:nowrap;
+    padding:4px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+  .nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  .head-cta-box{display:none;align-items:center;gap:8px;height:34px;padding:0 14px;
+    background:var(--ink);color:#FAF7F2;border-radius:2px;
+    font-size:10.5px;font-weight:700;letter-spacing:.12em;white-space:nowrap;
+    transition:background .3s,transform .3s var(--ease)}
+  .head-cta-box svg{width:11px;height:11px}
+  .head-cta-box:hover{background:var(--red2)}
+  .head-tel-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+    border:1px solid var(--line-strong);border-radius:2px;color:var(--ink);background:rgba(255,255,255,.5)}
+  @media(min-width:760px){
+    .head-cta-box{display:inline-flex}
     .head-tel-icon{display:none}
   }
-  @media(min-width:960px) and (max-width:1120px){.head-cta .tel{display:none}}
+  @media(min-width:960px){
+    :root{--header-h:76px}
+    .nav{display:flex}
+  }
+  @media(min-width:1100px){
+    .head-doc{display:inline-flex}
+  }
+  @media(min-width:960px) and (max-width:1150px){.nav{gap:16px}.nav a{font-size:10.5px}}
 
-  /* ---------- hero (compact, warm cream + photo card) ---------- */
-  .hero{
+  /* ---------- hero : kinetic type + real-showroom film ---------- */
+  .hero-ed{
     position:relative;isolation:isolate;overflow:hidden;
-    padding-top:calc(var(--header-h) + clamp(22px,4vw,44px));
-    padding-bottom:clamp(28px,4.4vw,52px);
+    padding-top:calc(var(--header-h) + clamp(20px,3.4vw,48px));
+    padding-bottom:clamp(26px,4vw,60px);
     background:
-      radial-gradient(760px 460px at 90% -6%, rgba(166,132,84,.16), transparent 64%),
-      radial-gradient(560px 380px at 4% 96%, rgba(200,16,46,.045), transparent 68%),
-      linear-gradient(180deg,#FAF7F2 0%,#FAF7F2 64%,#F6F1E8 100%);
+      radial-gradient(820px 520px at 92% -10%, rgba(166,132,84,.14), transparent 66%),
+      radial-gradient(520px 360px at 2% 92%, rgba(224,58,38,.05), transparent 70%),
+      linear-gradient(180deg,#FAF7F2 0%,#FAF7F2 62%,#F6F1E8 100%);
   }
-  .hero-in{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);
-    display:grid;gap:clamp(22px,3.4vw,40px);align-items:center}
+  .hero-grid{display:grid;gap:clamp(24px,3.6vw,44px);align-items:center}
   .hero-copy{min-width:0}
-  .hero-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 14px;
-    font-family:"Barlow Condensed",sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--bronze)}
-  .hero-eyebrow .bar{width:24px;height:1px;background:var(--bronze)}
-  .hero h1{margin:0;font-size:clamp(2.3rem,7.6vw,3.9rem);font-weight:800;letter-spacing:-.05em;line-height:1.02;color:var(--text)}
-  .hero h1 small{margin-left:.3em;font-size:.4em;font-weight:600;letter-spacing:-.01em;color:var(--bronze)}
-  .hero-sub{margin:14px 0 0;font-size:clamp(1rem,2.6vw,1.18rem);color:var(--muted);font-weight:500;line-height:1.55}
-  .hero-sub b{color:var(--text);font-weight:700}
-  .hero-actions{display:flex;flex-direction:column;gap:9px;margin-top:22px;max-width:440px}
-  .hero-actions .btn{width:100%}
-  .hero-doc{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:12px;font-weight:600;color:var(--muted);
-    border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:color .25s,border-color .25s}
-  .hero-doc svg{width:13px;height:13px;color:var(--red)}
-  .hero-doc:hover{color:var(--red);border-color:var(--red)}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:7px 16px;margin:18px 0 0;font-size:11.5px;color:var(--muted-2)}
-  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
-  .hero-meta b{color:var(--muted);font-weight:600}
-  .pulse{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(200,16,46,.5);animation:pulse 2.6s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}70%{box-shadow:0 0 0 8px rgba(200,16,46,0)}100%{box-shadow:0 0 0 0 rgba(200,16,46,0)}}
-
-  .hero-shot{
-    position:relative;margin:0;overflow:hidden;border-radius:18px;
-    aspect-ratio:4/3;background:var(--bg-2);
-    border:1px solid rgba(30,27,24,.07);
-    box-shadow:var(--shadow-2);
+  .hero-kicker{display:flex;align-items:center;gap:10px;margin:0 0 clamp(14px,2.2vw,24px);
+    font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--grey)}
+  .hero-kicker .ast{color:var(--red2);font-size:12px;line-height:1;letter-spacing:0}
+  .hero-kicker .rule{display:inline-block;width:clamp(18px,3.4vw,44px);height:1px;background:var(--line-strong)}
+  .hero-title{
+    margin:0;font-size:clamp(2rem,12.4vw,6.6rem);line-height:.95;letter-spacing:-.055em;
+    font-weight:800;color:var(--ink);word-break:keep-all;
   }
-  .hero-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;animation:heroIn 1.7s var(--ease) both}
-  @keyframes heroIn{from{opacity:.35;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
-  .hero-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(28,21,15,0) 58%,rgba(28,21,15,.34) 100%)}
-  .hero-shot-tag{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;
-    padding:7px 13px;border-radius:999px;background:rgba(250,247,242,.93);color:var(--text);
-    font-size:11px;font-weight:600;letter-spacing:-.005em;
-    box-shadow:0 10px 24px -16px rgba(30,20,12,.8)}
-  .hero-shot-tag i{width:5px;height:5px;border-radius:50%;background:var(--red);flex:none}
-  @media(min-width:900px){
-    .hero-in{grid-template-columns:minmax(0,.96fr) minmax(0,1.24fr);gap:clamp(30px,4vw,64px)}
-    .hero-shot{aspect-ratio:3/2;border-radius:22px}
+  .hero-title .ln{display:block;white-space:nowrap}
+  .hero-title .ln + .ln{margin-top:.04em}
+  .hero-title .w-thin{font-weight:200;letter-spacing:-.05em}
+  .hero-title .w-black{font-weight:900;letter-spacing:-.06em}
+  .hero-title .red{color:var(--red)}
+  .hero-title .box-ink{display:inline-block;background:var(--ink);color:#FAF7F2;
+    padding:.02em .16em .1em;margin-left:-.02em;letter-spacing:-.05em}
+  @media(min-width:960px){
+    .hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(30px,4vw,60px)}
+    .hero-title{font-size:clamp(3rem,5.2vw,5.5rem)}
+  }
+  .hero-sub{margin:clamp(16px,2.4vw,24px) 0 0;max-width:46ch;
+    font-size:clamp(.9rem,2vw,.97rem);line-height:1.78;color:var(--muted)}
+  .hero-sub b{color:var(--ink);font-weight:700}
+  .hero-actions{display:flex;flex-direction:column;gap:8px;margin-top:clamp(18px,2.6vw,28px);max-width:380px}
+  .hero-actions .btn{width:100%}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:clamp(18px,2.6vw,26px) 0 0;
+    font-size:10.5px;letter-spacing:.02em;color:var(--grey-2)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta span + span::before{content:"";width:1px;height:9px;background:var(--line-strong);margin-right:7px}
+  .pulse{width:5px;height:5px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 0 rgba(224,58,38,.5);animation:pulse 2.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,58,38,.45)}70%{box-shadow:0 0 0 8px rgba(224,58,38,0)}100%{box-shadow:0 0 0 0 rgba(224,58,38,0)}}
+
+  .hero-media{
+    position:relative;margin:0;overflow:hidden;aspect-ratio:4/5;background:#EFE8DC;
+    border:1px solid rgba(30,27,24,.10);
+    box-shadow:0 50px 90px -70px rgba(30,20,12,.95);
+  }
+  .hero-media video,.hero-media img.hero-still{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%;
+    background:#EFE8DC;
+  }
+  .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(24,18,13,.16) 0%,rgba(24,18,13,0) 26%,rgba(24,18,13,0) 62%,rgba(24,18,13,.34) 100%)}
+  .film-cap{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:8px;
+    padding:7px 11px;background:rgba(250,247,242,.92);color:var(--ink);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .film-cap i{width:5px;height:5px;border-radius:50%;background:var(--red2);flex:none;animation:pulse 2.4s infinite}
+  .film-cap .live{font-family:"Barlow Condensed",sans-serif;font-size:9px;letter-spacing:.2em;color:var(--grey-2);
+    border-left:1px solid var(--line-strong);padding-left:8px}
+  .hero-quick-m{position:absolute;right:9px;bottom:10px;z-index:2;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+  .hero-quick-m a{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:2px;
+    font-size:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+    box-shadow:0 12px 26px -16px rgba(20,14,9,.8)}
+  .hero-quick-m .q-red{background:var(--red2);color:#fff}
+  .hero-quick-m .q-ink{background:var(--ink);color:#FAF7F2}
+  @media(min-width:720px){
     .hero-actions{flex-direction:row;flex-wrap:wrap;max-width:none}
     .hero-actions .btn{width:auto}
+  }
+  @media(min-width:960px){
+    .hero-media{aspect-ratio:4/5;max-height:min(78vh,690px)}
+    .hero-quick-m{display:none}
   }
 
   /* ---------- shared section ---------- */
@@ -616,73 +654,203 @@
     background:var(--text);color:#FAF7F2;font-size:12px;font-weight:600;padding:9px 15px;border-radius:999px;
     opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);box-shadow:0 18px 40px -18px rgba(30,20,12,.7)}
   .g-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+  /* =========================================================
+     EDITORIAL ADD-ONS — 4열 비주얼 스트립 · 초대형 마퀴 · 플로팅 퀵
+     ========================================================= */
+  .strip{padding-block:clamp(34px,5vw,68px) 0}
+  .strip-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;
+    margin-bottom:clamp(14px,2.2vw,22px);padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .strip-note{margin:0;font-size:clamp(.84rem,1.7vw,.94rem);line-height:1.7;color:var(--muted);max-width:56ch}
+  .strip-idx{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--grey-2);white-space:nowrap}
+  .strip-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .strip-card{position:relative;display:block;overflow:hidden;aspect-ratio:3/4;background:#E9E1D4;isolation:isolate}
+  .strip-card img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+    filter:saturate(.94) contrast(1.02);transition:transform 1.3s var(--ease),filter .7s}
+  .strip-card:hover img{transform:scale(1.05);filter:saturate(1.06) contrast(1.03)}
+  .strip-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(20,16,12,.42) 0%,rgba(20,16,12,0) 32%,rgba(20,16,12,.04) 58%,rgba(20,16,12,.78) 100%)}
+  .strip-tag{position:absolute;left:11px;top:11px;z-index:2;font-family:"Barlow Condensed",sans-serif;
+    font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.94)}
+  .strip-txt{position:absolute;left:11px;right:11px;bottom:11px;z-index:2;color:#fff}
+  .strip-txt b{display:block;font-size:clamp(.92rem,2.1vw,1.05rem);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .strip-txt span{display:block;margin-top:4px;font-size:10px;line-height:1.5;color:rgba(255,255,255,.78)}
+  .strip-txt em{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-style:normal;
+    font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+    border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px;transition:border-color .3s,color .3s}
+  .strip-card:hover .strip-txt em{border-color:var(--red2);color:#fff}
+  @media(min-width:900px){
+    .strip-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .strip-card{aspect-ratio:4/5}
+  }
+
+  .mq-wrap{position:relative;overflow:hidden;margin-top:clamp(30px,4.6vw,60px);
+    padding-block:clamp(20px,3.4vw,40px);border-block:1px solid var(--line)}
+  .mq{display:flex;width:max-content;animation:mqRun 42s linear infinite;will-change:transform}
+  .mq:hover{animation-play-state:paused}
+  .mq span{display:inline-flex;align-items:center;font-size:clamp(2.4rem,9vw,7rem);font-weight:200;
+    letter-spacing:-.03em;line-height:1;color:var(--ink);white-space:nowrap;padding-right:.34em}
+  .mq em{font-style:normal;letter-spacing:-.035em}
+  .mq .ast{font-weight:400;color:var(--red2);margin-inline:.16em;font-size:.82em}
+  @keyframes mqRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .quick{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;
+    display:none;flex-direction:column;gap:5px;align-items:flex-end}
+  .quick a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;
+    font-size:10.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;
+    box-shadow:0 14px 30px -20px rgba(20,14,9,.85);transition:transform .35s var(--ease),background .3s}
+  .quick a:hover{transform:translateX(-4px)}
+  .quick .q-red{background:var(--red2);color:#fff}
+  .quick .q-ink{background:var(--ink);color:#FAF7F2}
+  @media(min-width:1024px){.quick{display:flex}}
+
+  /* 오래된 카드들의 둥근 모서리를 각지게 — 에이전시 톤 통일 */
+  .pick,.pick-media,.model,.model-media,.g-side,.g-main,.g-chip,.g-media,.g-detail,
+  .tradein-card,.event-card,.showroom,.chan,.ecard,.portrait-frame,.gift-visual,
+  .g-tabs,.g-tab,.g-pill,.g-sw,.g-more,.g-nostock,.g-summary,.ti-input,.ti-select,
+  .ti-radios span,.ti-summary,.ti-ext-link{border-radius:2px}
+  .g-plate{border-radius:2px}
+  .g-consult{border-radius:2px}
+  .mobile-cta a{border-radius:0}
+  .hero-meta{margin-bottom:0}
+
+  /* 섹션 리듬 — 넉넉한 여백 */
+  .sec{padding-block:clamp(50px,7vw,104px)}
+  .eyebrow{letter-spacing:.24em}
+  .eyebrow::before{content:"[ ";width:auto;height:auto;background:none;opacity:1}
+  .eyebrow::after{content:" ]";color:var(--muted-2)}
+
+  /* 스크롤 리빌 — 조금 더 깊게 */
+  .js .reveal{transform:translateY(26px);transition-duration:.9s}
+
+  @media(prefers-reduced-motion:reduce){
+    .mq{animation:none}
+    .hero-media video,.pulse,.film-cap i{animation:none}
+  }
 </style>
 </head>
 <body>
 
 <header class="site-head" id="siteHead">
   <div class="head-in">
-    <a class="brand" href="#top" aria-label="맨 위로">
-      <svg class="brand-rings" viewBox="0 0 196 56" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+    <a class="brand" href="#top" aria-label="박재범 과장 · 아우디 서초, 맨 위로">
+      <svg class="brand-rings" viewBox="0 0 196 56" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
         <circle cx="30" cy="28" r="24"/><circle cx="75" cy="28" r="24"/><circle cx="120" cy="28" r="24"/><circle cx="165" cy="28" r="24"/>
       </svg>
-      <span class="brand-txt"><b>박재범</b><span>Audi Seocho</span></span>
+      <span class="brand-txt"><b>PARK JAE BUM</b><span>· Audi Seocho</span></span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#garage">내 아우디</a>
-      <a href="#picks">이달의 추천</a>
-      <a href="#tradein">내 차 시세</a>
-      <a href="#gallery">실차 갤러리</a>
-      <a href="#visit">시승·오시는 길</a>
-    </nav>
-    <div class="head-cta">
-      <a class="tel" href="tel:01030804241">010-3080-4241</a>
-      <a class="btn-mini" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">12월 프로모션 상담</a>
+    <a class="head-doc" href="https://drive.google.com/file/d/15j_1S8K-2anKv8yffU3w7aI4OYfz_e86/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="ast" aria-hidden="true">✴</span>10.22 어프로치북 (PDF)<span class="dl" aria-hidden="true">↓</span>
+    </a>
+    <div class="head-right">
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#garage">내 아우디</a>
+        <a href="#picks">이달의 추천</a>
+        <a href="#tradein">내 차 시세</a>
+        <a href="#gallery">실차 갤러리</a>
+        <a href="#visit">시승 · 오시는 길</a>
+      </nav>
+      <a class="head-cta-box" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">12월 프로모션 상담
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="head-tel-icon" href="tel:01030804241" aria-label="전화 상담">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.1l1.6 4-2 1.4a12.5 12.5 0 0 0 5.8 5.8l1.4-2 4 1.6v2.1a2.6 2.6 0 0 1-2.9 2.6C10.9 18.3 5.7 13.1 4 6.4A2.6 2.6 0 0 1 6.6 3.5Z"/></svg>
+      </a>
     </div>
-    <a class="head-tel-icon" href="tel:01030804241" aria-label="전화 상담">
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.1l1.6 4-2 1.4a12.5 12.5 0 0 0 5.8 5.8l1.4-2 4 1.6v2.1a2.6 2.6 0 0 1-2.9 2.6C10.9 18.3 5.7 13.1 4 6.4A2.6 2.6 0 0 1 6.6 3.5Z"/></svg>
-    </a>
   </div>
 </header>
 
+<div class="quick" aria-label="빠른 상담">
+  <a class="q-red" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">프로모션 상담 ↗</a>
+  <a class="q-ink" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">카카오톡 문의 ↗</a>
+</div>
+
 <main id="top">
 
-  <!-- ============ HERO (compact) ============ -->
-  <section class="hero" aria-label="박재범 과장 아우디 서초">
-    <div class="hero-in">
-      <div class="hero-copy">
-      <p class="hero-eyebrow"><span class="bar"></span>KCC Autoorium · Audi Seocho</p>
-      <h1>박재범<small>과장</small></h1>
-      <p class="hero-sub"><b>12월 공식 조건</b> · 지금 고를 수 있는 아우디</p>
-      <div class="hero-actions">
-        <a class="btn btn-red btn-main" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2C6.8 3.2 2.6 6.5 2.6 10.6c0 2.6 1.7 4.9 4.2 6.4-.2.9-.8 3-.9 3.4-.1.5.2.5.5.3.3-.2 3.4-2.3 4-2.7.5.1 1 .1 1.6.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2Z"/></svg>
-          12월 프로모션 상담하기
-        </a>
-        <a class="btn btn-ghost" href="tel:01030804241">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.1l1.6 4-2 1.4a12.5 12.5 0 0 0 5.8 5.8l1.4-2 4 1.6v2.1a2.6 2.6 0 0 1-2.9 2.6C10.9 18.3 5.7 13.1 4 6.4A2.6 2.6 0 0 1 6.6 3.5Z"/></svg>
-          전화 상담
-        </a>
+  <!-- ============ HERO : kinetic editorial type + showroom film ============ -->
+  <section class="hero-ed" aria-label="박재범 과장 아우디 서초">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="ast" aria-hidden="true">✴</span><span class="rule" aria-hidden="true"></span>KCC Autoorium · Audi Seocho</p>
+          <h1 class="hero-title">
+            <span class="ln"><span class="w-black">기준</span><span class="w-thin">을 넘는</span></span>
+            <span class="ln"><span class="box-ink">아우디 서초</span></span>
+            <span class="ln"><span class="w-black red">박재범</span><span class="w-thin">이</span></span>
+            <span class="ln"><span class="w-thin">제안합니다.</span></span>
+          </h1>
+          <p class="hero-sub">2026년 12월, 서초전시장에서 지금 고를 수 있는 아우디 <b>10개 차종 · 33개 트림</b>.<br>
+            정가는 그대로 두고, 조건은 1:1 상담에서 정확하게.</p>
+          <div class="hero-actions">
+            <a class="btn btn-ink" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">
+              12월 프로모션 상담
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="btn btn-line" href="tel:01030804241">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.1l1.6 4-2 1.4a12.5 12.5 0 0 0 5.8 5.8l1.4-2 4 1.6v2.1a2.6 2.6 0 0 1-2.9 2.6C10.9 18.3 5.7 13.1 4 6.4A2.6 2.6 0 0 1 6.6 3.5Z"/></svg>
+              010-3080-4241
+            </a>
+          </div>
+          <p class="hero-meta">
+            <span><i class="pulse" aria-hidden="true"></i>12.05–06 주말 시승</span>
+            <span>서초구 반포대로 81</span>
+            <span>월–금 09–20 · 토–일 10–19</span>
+          </p>
+        </div>
+
+        <figure class="hero-media">
+          <video id="heroFilm" src="assets/hero-video.mp4" poster="assets/hero-card.jpg"
+                 autoplay muted loop playsinline preload="metadata"
+                 aria-label="KCC오토리움 아우디 서초전시장에 전시된 2026년식 아우디 A6 55 TFSI 실차 영상"></video>
+          <figcaption class="film-cap"><i aria-hidden="true"></i>SEOCHO · A6 55 TFSI<span class="live">Showroom film</span></figcaption>
+          <div class="hero-quick-m">
+            <a class="q-red" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">프로모션 상담 ↗</a>
+            <a class="q-ink" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">카카오톡 문의 ↗</a>
+          </div>
+        </figure>
       </div>
-      <a class="hero-doc" href="https://drive.google.com/file/d/15j_1S8K-2anKv8yffU3w7aI4OYfz_e86/view?usp=sharing" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-        아우디 어프로치북 (PDF) 보기
-      </a>
-      <p class="hero-meta">
-        <span><i class="pulse" aria-hidden="true"></i>12.05–06 주말 시승</span>
-        <span>서울 서초구 반포대로 81</span>
-        <span>가용 재고 <b>10개 차종 · 33개 트림</b></span>
-      </p>
-      </div>
-      <figure class="hero-shot">
-        <picture>
-          <source media="(min-width:900px)" srcset="assets/hero-card-wide.jpg">
-          <img src="assets/hero-card.jpg" alt="KCC오토리움 아우디 서초전시장에 전시된 2026년식 아우디 A6 55 TFSI 실차" fetchpriority="high">
-        </picture>
-        <figcaption class="hero-shot-tag"><i aria-hidden="true"></i>서초전시장 실차 · A6 55 TFSI</figcaption>
-      </figure>
     </div>
   </section>
+
+  <!-- ============ EDITORIAL 4-COLUMN STRIP + MARQUEE ============ -->
+  <section class="strip" aria-label="서초전시장 한눈에">
+    <div class="wrap">
+      <div class="strip-head">
+        <p class="strip-note">서초전시장에서 실제로 확인할 수 있는 네 가지. 사진은 모두 전시장 실차 촬영분입니다.</p>
+        <p class="strip-idx">Index — 2026.12</p>
+      </div>
+      <div class="strip-grid">
+        <a class="strip-card reveal" href="#visit" style="--d:0s">
+          <img src="assets/showroom.jpg" alt="KCC오토리움 아우디 서초전시장 내부" loading="lazy">
+          <span class="strip-tag">{01 · SEOCHO}</span>
+          <span class="strip-txt"><b>서초전시장</b><span>2026.11.26 뉴 오픈 · 반포대로 81</span><em>오시는 길</em></span>
+        </a>
+        <a class="strip-card reveal" href="#garage" style="--d:.08s">
+          <img src="assets/a6-55.jpg" alt="서초전시장에 전시된 아우디 A6 55 TFSI 실차" loading="lazy">
+          <span class="strip-tag">{02 · REAL STOCK}</span>
+          <span class="strip-txt"><b>지금 있는 실차</b><span>가용 10개 차종 · 33개 트림 · 정가 그대로</span><em>재고 보기</em></span>
+        </a>
+        <a class="strip-card reveal" href="#picks" style="--d:.16s">
+          <img src="assets/gift.jpg" alt="KCC오토리움 리미티드 선물 — 2027 캘린더, 미니피규어, 볼펜 세트" loading="lazy">
+          <span class="strip-tag">{03 · 12월 조건}</span>
+          <span class="strip-txt"><b>12월 프로모션</b><span>금융 · 사은품 · 재고 조건</span><em>이달의 추천</em></span>
+        </a>
+        <a class="strip-card reveal" href="#tradein" style="--d:.24s">
+          <img src="assets/portrait.jpg" alt="아우디 서초 박재범 과장" loading="lazy">
+          <span class="strip-tag">{04 · TRADE-IN}</span>
+          <span class="strip-txt"><b>내 차 시세 · 대차</b><span>네 가지만 입력하면 상담 문구 완성</span><em>시세 알아보기</em></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mq-wrap" aria-hidden="true">
+    <div class="mq">
+      <span><i class="ast">✴</i><em>AUDI SEOCHO</em><i class="ast">✴</i><em>PARK JAE BUM</em><i class="ast">✴</i><em>2026 LINEUP</em><i class="ast">✴</i><em>SEOCHO SHOWROOM</em><i class="ast">✴</i></span>
+      <span><i class="ast">✴</i><em>AUDI SEOCHO</em><i class="ast">✴</i><em>PARK JAE BUM</em><i class="ast">✴</i><em>2026 LINEUP</em><i class="ast">✴</i><em>SEOCHO SHOWROOM</em><i class="ast">✴</i></span>
+    </div>
+  </div>
 
   <!-- ============ 01 내 아우디 고르기 ============ -->
   <section class="sec garage" id="garage" aria-labelledby="garageTitle">
@@ -1167,6 +1335,28 @@
   function onScrollHead(){ head.classList.toggle("is-scrolled", window.scrollY > 16); }
   onScrollHead();
   window.addEventListener("scroll", onScrollHead, {passive:true});
+
+  /* hero film — 자동재생이 막히면 포스터가 그대로 남고, 화면 밖에서는 멈춘다 */
+  var film = document.getElementById("heroFilm");
+  if(film){
+    var filmOK = false;
+    function filmPlay(){
+      if(reduce || filmOK) return;
+      var p = film.play();
+      if(p && p.then){ p.then(function(){ filmOK = true; }).catch(function(){ filmOK = false; }); }
+      else { filmOK = true; }
+    }
+    filmPlay();
+    film.addEventListener("playing", function(){ filmOK = true; });
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){ filmPlay(); }
+          else { try{ if(filmOK) film.pause(); }catch(err){} }
+        });
+      }, {threshold:0.12}).observe(film);
+    }
+  }
 
   /* reveal on scroll */
   var els = document.querySelectorAll(".reveal");
