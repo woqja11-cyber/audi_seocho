@@ -56,8 +56,10 @@ h1,h2,h3,h4,p{margin:0}
 .hdr.on-video{background:rgba(10,10,12,.34);border-bottom-color:rgba(255,255,255,.12);color:#fff}
 .hdr-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:inherit}
 .hdr-btn svg{width:19px;height:19px}
-.hdr-logo{display:flex;justify-content:center;align-items:center}
-.hdr-logo svg{width:66px;height:auto}
+.hdr-logo{display:flex;justify-content:center;align-items:center;width:100%;height:44px;border-radius:12px;
+  color:inherit;-webkit-tap-highlight-color:transparent;transition:opacity .18s var(--ease)}
+.hdr-logo:active{opacity:.6}
+.hdr-logo svg{width:66px;height:auto;pointer-events:none}
 .burger{display:block;width:18px;height:12px;position:relative}
 .burger i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;border-radius:2px}
 .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:5px}.burger i:nth-child(3){top:10px}
@@ -412,14 +414,14 @@ footer b{color:var(--muted);font-weight:600}
   <button class="hdr-btn" id="btnMenu" aria-label="메뉴">
     <span class="burger"><i></i><i></i><i></i></span>
   </button>
-  <div class="hdr-logo">
-    <svg viewBox="0 0 88 32" fill="none" role="img" aria-label="Audi">
+  <button class="hdr-logo" id="btnHome" type="button" aria-label="처음 화면으로 이동" title="처음 화면으로">
+    <svg viewBox="0 0 88 32" fill="none" role="img" aria-hidden="true" focusable="false">
       <g stroke="currentColor" stroke-width="2.1">
         <circle cx="18.5" cy="16" r="11"/><circle cx="35.5" cy="16" r="11"/>
         <circle cx="52.5" cy="16" r="11"/><circle cx="69.5" cy="16" r="11"/>
       </g>
     </svg>
-  </div>
+  </button>
   <a class="hdr-btn" href="tel:+821030804241" aria-label="박재범 과장 전화">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
       <path d="M6.6 3.5h2.2l1.6 4-2 1.3a12.3 12.3 0 0 0 6.8 6.8l1.3-2 4 1.6v2.2a2.4 2.4 0 0 1-2.6 2.4C10.4 19.2 4.8 13.6 4.2 6.1A2.4 2.4 0 0 1 6.6 3.5Z"/>
@@ -1630,6 +1632,42 @@ document.getElementById("btnReset").addEventListener("click", function(){
     if(m.classList.contains("open") && !m.contains(e.target) && !btn.contains(e.target)) m.classList.remove("open");
   });
   window.addEventListener("scroll", function(){ m.classList.remove("open"); }, {passive:true});
+})();
+
+/* 상단 4링 로고 → 열린 메뉴·시트 닫고 맨 위 첫 화면으로 */
+(function(){
+  var btn = document.getElementById("btnHome");
+  if(!btn) return;
+  function closeOverlays(){
+    var m = document.getElementById("menu");
+    if(m) m.classList.remove("open");
+    var sheets = [].slice.call(document.querySelectorAll(".sheet.open"));
+    sheets.forEach(function(sh){
+      sh.classList.remove("in");
+      setTimeout(function(){ sh.classList.remove("open"); }, 260);
+    });
+    document.body.style.overflow = "";
+    /* 상담노트 관리 모달은 PIN 입력 상태를 매번 새로 시작 */
+    var pinEl = document.getElementById("adminPin");
+    if(pinEl) pinEl.value = "";
+  }
+  function goHome(){
+    try{ btn.blur(); }catch(e){}
+    var smooth = ("scrollBehavior" in document.documentElement.style);
+    try{
+      window.scrollTo({top:0, left:0, behavior: smooth ? "smooth" : "auto"});
+    }catch(e){ window.scrollTo(0, 0); }
+    if(!smooth){
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  }
+  btn.addEventListener("click", function(e){
+    if(e && e.preventDefault) e.preventDefault();
+    closeOverlays();
+    goHome();
+  });
+  window.__goHome = function(){ closeOverlays(); goHome(); };
 })();
 
 /* bottom-bar highlight */
