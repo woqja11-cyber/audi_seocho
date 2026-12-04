@@ -655,15 +655,23 @@ footer b{color:var(--muted);font-weight:600}
       </div>
       <dl class="note-bd" id="noteBody"></dl>
       <div class="note-ft">
-        <a class="btn btn-red" id="btnSendNote" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">
+        <button class="btn btn-red" id="btnSendNote" type="button">
           <svg viewBox="0 0 24 24"><path d="M3 5.5h18v12H7l-4 3.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>
           상담 신청하기
-        </a>
-        <p class="hint" id="noteSendHint" style="margin:10px 2px 0;text-align:center">누르면 상담노트가 과장님께 바로 접수되고, 카톡 1:1 창이 열립니다.</p>
+        </button>
+        <p class="hint" id="noteSendHint" style="margin:10px 2px 0;text-align:center">누르면 상담노트가 과장님께 바로 접수됩니다. 접수 후 전화·카톡 중 편한 방법을 고르실 수 있습니다.</p>
+        <div id="noteDone" style="display:none;margin:14px 0 4px;padding:16px 16px 14px;border:1px solid var(--line-2);border-radius:16px;background:#fff;text-align:left">
+          <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#111">✅ 상담 신청이 접수됐습니다</p>
+          <p style="margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--muted)" id="noteDoneMsg"></p>
+          <div style="display:grid;gap:8px">
+            <a class="btn btn-red" href="tel:+821030804241" style="height:52px">📞 전화 통화 <span>010-3080-4241</span></a>
+            <a class="btn btn-line" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener" style="height:52px">💬 카톡 1:1 상담</a>
+          </div>
+        </div>
         <button class="btn btn-quiet" id="btnReset">새 상담노트 쓰기</button>
       </div>
     </div>
-    <p class="hint" style="margin:12px 4px 0">위 빨간 버튼 한 번이면 상담노트가 <b>과장님 메일(woqja11@gmail.com)</b>로 접수되고, 카톡 1:1 창이 바로 열립니다. 메일 발송이 막히는 환경(미니앱)에서도 노트는 클립보드에 복사되고 카톡은 그대로 열립니다.</p>
+    <p class="hint" style="margin:12px 4px 0">위 빨간 버튼 한 번이면 상담노트가 <b>과장님 구글시트와 메일로 바로 접수</b>되고, 카톡 1:1 창이 열립니다. 접수가 막히는 환경(미니앱)에서도 노트는 클립보드에 복사되고 카톡은 그대로 열립니다.</p>
   </div>
 </section>
 
@@ -780,7 +788,8 @@ footer b{color:var(--muted);font-weight:600}
 <footer>
   <div class="wrap">
     <b>박재범</b> · KCC오토리움 아우디 서초전시장 · 서울 서초구 반포대로 81<br>
-    <a href="https://woqja11-cyber.github.io/audi_desk/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin:10px 0 6px;padding:9px 14px;border:1px solid var(--line-2);border-radius:10px;font-size:12px;font-weight:600;color:var(--muted)">업무 허브 🔒 <span style="color:var(--muted-2);font-weight:400">직원 전용 · 비밀번호</span></a><br>
+    <a href="https://woqja11-cyber.github.io/audi_desk/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin:10px 0 6px;padding:9px 14px;border:1px solid var(--line-2);border-radius:10px;font-size:12px;font-weight:600;color:var(--muted)">업무 허브 🔒 <span style="color:var(--muted-2);font-weight:400">직원 전용 · 비밀번호</span></a>
+    <a href="#" id="btnAdminOpen" style="display:inline-flex;align-items:center;gap:6px;margin:10px 0 6px 6px;padding:9px 14px;border:1px solid var(--line-2);border-radius:10px;font-size:12px;font-weight:600;color:var(--muted)">상담노트 관리 🔒 <span style="color:var(--muted-2);font-weight:400">비밀번호</span></a><br>
     표시 가격은 아우디 코리아 공식 소비자가격이며, 실제 계약 조건과 재고는 상담 시 확정됩니다. 색상은 공식 색상표 기준입니다.
   </div>
 </footer>
@@ -857,6 +866,7 @@ footer b{color:var(--muted);font-weight:600}
     <li><a href="#showroom">전시장 · 명함 <span>SHOWROOM</span></a></li>
     <li><a href="#note">고객 상담노트 <span>NOTE</span></a></li>
     <li><a href="https://woqja11-cyber.github.io/audi_desk/" target="_blank" rel="noopener">업무 허브 🔒 <span>STAFF</span></a></li>
+    <li><a href="#" id="btnAdminOpen2">상담노트 관리 🔒 <span>STAFF</span></a></li>
   </ul>
 </div>
 
@@ -881,6 +891,28 @@ footer b{color:var(--muted);font-weight:600}
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- ============ 상담노트 관리 (직원 전용) ============ -->
+<div class="sheet" id="adminSheet" role="dialog" aria-modal="true">
+  <div class="scrim" id="adminScrim"></div>
+  <div class="sbody" style="max-height:86svh">
+    <div class="sbar">
+      <h2>상담노트 관리 <span style="font-size:12px;font-weight:500;color:var(--muted-2)">직원 전용</span></h2>
+      <button class="x2" id="adminClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="ssec">
+      <div style="display:flex;gap:8px;align-items:flex-end">
+        <label class="field" style="margin:0;flex:1"><span>비밀번호</span>
+          <input class="inp" id="adminPin" type="password" inputmode="numeric" autocomplete="off" placeholder="숫자 4자리"></label>
+        <button class="btn btn-primary" id="adminLoad" style="height:46px;padding:0 18px">조회</button>
+      </div>
+      <p class="hint" id="adminHint" style="margin:10px 2px 0">접수된 상담노트를 구글시트에서 바로 불러옵니다.</p>
+      <div id="adminList" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
 
 <script>
 var MODELS = [{"cat":"sedan","name":"A3","en":"Audi A3","sub":"40 TFSI · 컴팩트 세단","line":"도심의 매일을 위해 다듬어진 컴팩트 세단. 처음 아우디를 고르는 분께 권하는 한 대.","url":"https://www.audi.co.kr/ko/models/A3/","label":"아우디 코리아 A3","id":"a3","img":"assets/a3.webp","trims":[{"n":"A3 40 TFSI (5.0%) NP","p":4780,"body":"","disp":"40 TFSI","codes":["NP"],"qty":1,"ext":[["맨해튼 그레이","#9C9C98"]],"int":[["파치먼트 베이지","#DED3C0"]],"loc":"PDI","p2":4780},{"n":"A3 40 TFSI Premium (5.0%) NP","p":5210,"body":"","disp":"40 TFSI Premium","codes":["NP"],"qty":9,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"PDI","p2":5210}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":4},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"맨해튼 그레이","h":"#9C9C98","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":3},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"탱고 레드","h":"#B01B24","q":0},{"n":"아톨 블루","h":"#3A6FA0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":9},{"n":"파치먼트 베이지","h":"#DED3C0","q":1},{"n":"로터 그레이","h":"#8A8D8F","q":0}],"qty":10,"immediate":2},{"cat":"sedan","name":"A5","en":"Audi A5","sub":"40 / 45 TFSI quattro","line":"낮게 흐르는 실루엣과 스포티한 균형. 운전하는 시간이 즐거운 세단.","url":"https://www.audi.co.kr/ko/models/a5/a5-saloon-2025/","label":"아우디 코리아 A5","id":"a5","img":"assets/a5.webp","trims":[{"n":"A5 40 TFSI Advanced HEAD-UP (5.0%)","p":6146,"body":"","disp":"40 TFSI Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"송파대로지점","p2":6146},{"n":"A5 40 TFSI S-line (5.0%)","p":6590,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"PDI","p2":6590},{"n":"A5 40 TFSI S-line (IP) (5.0%)","p":6631,"body":"","disp":"40 TFSI S-line","codes":["IP"],"qty":1,"ext":[["피르마멘트 블루","#4B5D8D"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"송파대로지점","p2":6631}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"피르마멘트 블루","h":"#4B5D8D","q":1},{"n":"크로노스 그레이","h":"#83868A","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":1},{"n":"아라스 레드","h":"#6E1B24","q":0}],"qty":3,"immediate":3},{"cat":"sedan","name":"A6","en":"Audi A6","sub":"40 TFSI – 55 TFSI quattro","line":"비즈니스와 가족의 시간을 함께 담는 대표 세단. 조용하고 단단한 주행.","url":"https://www.audi.co.kr/ko/models/a6/a6-sedan-2026/","label":"아우디 코리아 A6","id":"a6","img":"assets/a6.webp","trims":[{"n":"A6 40 TFSI Comfort (3.5%)","p":6519,"body":"","disp":"40 TFSI Comfort","codes":[],"qty":6,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"PDI","p2":6519},{"n":"A6 40 TFSI Advanced (5.0%)","p":6880,"body":"","disp":"40 TFSI Advanced","codes":[],"qty":6,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"],["펄 베이지","#D7C8AE"]],"loc":"PDI·송파대로지점","p2":6880},{"n":"A6 40 TFSI Advanced (IP) (5.0%)","p":6933,"body":"","disp":"40 TFSI Advanced","codes":["IP"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"송파대로지점","p2":6933},{"n":"A6 40 TFSI Advanced DISPLAY (5.0%)","p":7028,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"PDI","p2":7028},{"n":"A6 40 TFSI Advanced DISPLAY (IP) (5.0%)","p":7081,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":["IP"],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"PDI","p2":7081},{"n":"A6 40 TFSI S-line (5.0%)","p":7330,"body":"","disp":"40 TFSI S-line","codes":[],"qty":2,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"PDI·송파대로지점","p2":7330},{"n":"A6 40 TFSI S-line DISPLAY (3.5%)","p":7351,"body":"","disp":"40 TFSI S-line DISPLAY","codes":[],"qty":16,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"PDI·서대구지점","p2":7478},{"n":"A6 40 TDI qu. S-line DISPLAY (5.0%)","p":8468,"body":"","disp":"40 TDI qu. S-line DISPLAY","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"PDI","p2":8468},{"n":"A6 45 TFSI qu. S-line DISPLAY (3.5%)","p":8686,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":[],"qty":63,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["미드나잇 그린","#23382F"]],"int":[["블랙","#17171B"]],"loc":"PDI·송파대로지점·서대구지점","p2":8838},{"n":"A6 45 TFSI qu. S-line DISPLAY (9WA2) (3.5%)","p":8807,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":["9WA2"],"qty":3,"ext":[["아스카리 블루","#2C5C9F"]],"int":[["블랙","#17171B"]],"loc":"송파대로지점·서대구지점·PDI","p2":8807},{"n":"A6 55 TFSI qu. S-line (3.5%)","p":9718,"body":"","disp":"55 TFSI qu. S-line","codes":[],"qty":7,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"송파대로지점","p2":9890}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":23},{"n":"글레이셔 화이트","h":"#E9EBEB","q":66},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":2},{"n":"크로노스 그레이","h":"#83868A","q":3},{"n":"데이토나 그레이","h":"#6D7175","q":14},{"n":"아스카리 블루","h":"#2C5C9F","q":3}],"int":[{"n":"블랙","h":"#17171B","q":102},{"n":"펄 베이지","h":"#D7C8AE","q":5},{"n":"너트메그 브라운","h":"#6D4A33","q":4}],"qty":111,"immediate":11},{"cat":"sedan","name":"A8 L","en":"Audi A8","sub":"50 TDI · 55 TFSI LWB","line":"아우디의 플래그십 럭셔리 세단. 뒷자리까지 배려한 롱휠베이스.","url":"https://www.audi.co.kr/ko/models/a8/a8-l-2023/","label":"아우디 코리아 A8 L","id":"a8","img":"assets/a8.webp","trims":[{"n":"A8 55 TFSI LWB qu. Premium (5.0%)","p":16830,"body":"","disp":"55 TFSI LWB qu. Premium","codes":[],"qty":2,"ext":[["세브링 블랙","#131417"],["미소스 블랙","#1B1B1E"]],"int":[["코냑 브라운","#9A5B32"],["블랙","#17171B"]],"loc":"송파대로지점","p2":16830}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"세브링 블랙","h":"#131417","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"베수비우스 그레이","h":"#4E5257","q":0},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"코냑 브라운","h":"#9A5B32","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0}],"qty":2,"immediate":1},{"cat":"suv","name":"Q3","en":"Audi Q3","sub":"TFSI qu. 190kW","line":"도심에 맞는 컴팩트 SUV. Q3와 Q3 Sportback 두 가지 실루엣.","url":"https://www.audi.co.kr/ko/models/q3/q3_2026/","label":"아우디 코리아 Q3","id":"q3","img":"assets/q3.webp","trims":[{"n":"Q3 TFSI qu. 190kW Advanced (3.5%)","p":6080,"body":"","disp":"TFSI qu. 190kW Advanced","codes":[],"qty":2,"ext":[["글레이셔 화이트","#E9EBEB"],["탐보라 그레이","#7E7C77"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"PDI","p2":6080},{"n":"Q3 TFSI qu. 190kW Advanced (JI) (3.5%)","p":6118,"body":"","disp":"TFSI qu. 190kW Advanced","codes":["JI"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"송파대로지점","p2":6118},{"n":"Q3 TFSI qu. 190kW S-line (3.5%)","p":6374,"body":"","disp":"TFSI qu. 190kW S-line","codes":[],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"PDI·서대구지점","p2":6374},{"n":"Q3 TFSI qu. 190kW S-line BLACK EDITION (3.5%)","p":6472,"body":"","disp":"TFSI qu. 190kW S-line BLACK EDITION","codes":[],"qty":7,"ext":[["데이토나 그레이","#6D7175"],["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"PDI","p2":6590},{"n":"Q3 Sportback TFSI qu. 190kW S-line 42T (3.5%)","p":6767,"body":"Sportback","disp":"TFSI qu. 190kW S-line","codes":["42T"],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"PDI·서대구지점","p2":6767}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":6},{"n":"글레이셔 화이트","h":"#E9EBEB","q":6},{"n":"데이토나 그레이","h":"#6D7175","q":3},{"n":"탐보라 그레이","h":"#7E7C77","q":1},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"탱고 레드","h":"#B01B24","q":0},{"n":"아톨 블루","h":"#3A6FA0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":13},{"n":"펄 베이지","h":"#D7C8AE","q":2},{"n":"너트메그 브라운","h":"#6D4A33","q":1}],"qty":16,"immediate":5},{"cat":"suv","name":"Q5","en":"Audi Q5","sub":"40 / 45 TFSI quattro","line":"일상과 주말의 범위를 넓히는 중형 SUV. S-line에는 어댑티브 에어 서스펜션 기본.","url":"https://www.audi.co.kr/ko/models/q5/q5-suv-2025/","label":"아우디 코리아 Q5","id":"q5","img":"assets/q5.webp","trims":[{"n":"Q5 40 TFSI qu. Advanced HEAD-UP (OV) (3.5%)","p":7078,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":["OV"],"qty":1,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["무리요 브라운","#7A5238"]],"loc":"서대구지점","p2":7078},{"n":"Q5 40 TFSI qu. Advanced HEAD-UP (5.0%)","p":7158,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"PDI","p2":7158},{"n":"Q5 Sportback 40 TFSI qu. Advanced HEAD-UP (3.5%)","p":7329,"body":"Sportback","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"PDI","p2":7329},{"n":"Q5 40 TFSI qu. S-line DISPLAY+21W (OV) (5.0%)","p":8107,"body":"","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["무리요 브라운","#7A5238"]],"loc":"송파대로지점","p2":8107},{"n":"Q5 Sportback 40 TFSI qu. S-line DISPLAY+21W (5.0%)","p":8363,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"송파대로지점","p2":8363},{"n":"Q5 Sportback 40 TFSI qu. S-line DISPLAY+21W (OV) (5.0%)","p":8407,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["무리요 브라운","#7A5238"]],"loc":"PDI","p2":8407}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":5},{"n":"울트라 블루","h":"#3B6EA5","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":2},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"무리요 브라운","h":"#7A5238","q":3}],"qty":6,"immediate":6},{"cat":"suv","name":"Q7","en":"Audi Q7","sub":"50 TDI · 55 TFSI quattro","line":"가족과 짐을 함께 싣는 대형 SUV. 3열까지 넉넉한 공간.","url":"https://www.audi.co.kr/ko/models/q7/","label":"아우디 코리아 Q7","id":"q7","img":"assets/q7.webp","trims":[{"n":"Q7 55 TFSI qu. Premium (3.5%)","p":12452,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"송파대로지점·서대구지점·PDI","p2":12452}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":2},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"오르카 블랙","h":"#101012","q":0},{"n":"베수비우스 그레이","h":"#4E5257","q":0}],"int":[{"n":"블랙","h":"#17171B","q":3},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"코냑 브라운","h":"#9A5B32","q":0}],"qty":3,"immediate":1},{"cat":"suv","name":"Q8","en":"Audi Q8","sub":"50 TDI · 55 TFSI quattro","line":"SUV의 정점, 쿠페형 실루엣의 럭셔리 SUV.","url":"https://www.audi.co.kr/ko/models/q8/","label":"아우디 코리아 Q8","id":"q8","img":"assets/q8.webp","trims":[{"n":"Q8 50 TDI qu. Premium (3.5%)","p":12762,"body":"","disp":"50 TDI qu. Premium","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"송파대로지점","p2":12762},{"n":"Q8 55 TFSI qu. Premium (5.0%)","p":13250,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"송파대로지점·서대구지점·PDI","p2":13250}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"드래곤 오렌지","h":"#C4562A","q":0},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":4},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"사바나 베이지","h":"#C4A882","q":0}],"qty":4,"immediate":2},{"cat":"ev","name":"A6 e-tron","en":"Audi A6 e-tron","sub":"performance S-line+","line":"전기로 달라진 아우디의 얼굴. 매끈한 실루엣과 정숙한 주행.","url":"https://www.audi.co.kr/ko/models/a-6-e-tron/a6-e-tron-performance-2025/","label":"아우디 코리아 A6 e-tron","id":"a6etron","img":"assets/a6etron.webp","trims":[{"n":"A6 e-tron performance S-line+ (5.0%)","p":11390,"body":"","disp":"performance S-line+","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"송파대로지점","p2":11390}],"ext":[{"n":"마그넷 그레이","h":"#5C6066","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"플라즈마 블루","h":"#2E4E8F","q":0},{"n":"시암 베이지","h":"#CFC2A8","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0},{"n":"아르코나 화이트","h":"#F3F2EE","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"qty":1,"immediate":1},{"cat":"rs","name":"RS Q8","en":"RS Q8 performance","sub":"performance 640ps","line":"초고성능 SUV. V8 트윈터보와 RS 전용 섀시.","url":"https://www.audi.co.kr/ko/models/q8/rs-q8-suv-performance-2025/","label":"아우디 코리아 RS Q8","id":"rsq8","img":"assets/rsq8.webp","trims":[{"n":"RSQ8 performance (3.5%)","p":19692,"body":"","disp":"performance","codes":[],"qty":3,"ext":[["새틀라이트 실버","#B9BCC0"],["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙/레드","#2A1114"]],"loc":"송파대로지점·서대구지점","p2":19692}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"나르도 그레이","h":"#B7B8B4","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":1},{"n":"탱고 레드","h":"#B01B24","q":0}],"int":[{"n":"블랙/레드","h":"#2A1114","q":3},{"n":"블랙","h":"#17171B","q":0},{"n":"펄 베이지","h":"#D7C8AE","q":0}],"qty":3,"immediate":1}];
@@ -1359,14 +1391,17 @@ document.getElementById("btnTdShare").addEventListener("click", function(){
   a.addEventListener("click", function(){
     var txt = tdText();
     tryCopy(txt);
-    sendToMail("[아우디 서초 시승신청] " + (S.name || "고객") + " · " + (S.tdModel || "차량 미선택"), {
-      "이름": S.name || "-", "연락처": S.phone || "-",
-      "시승 차종": S.tdModel || "-",
-      "희망 일시": (S.tdDate || "-") + " " + (S.tdTime || ""),
-      "전시장": DEALER.showroom + " " + DEALER.addr,
-      "담당": DEALER.name + " " + DEALER.tel,
-      "접수 시각": new Date().toLocaleString("ko-KR")
-    }, txt);
+    sendToSheet({
+      kind: "시승",
+      name: S.name || "",
+      phone: S.phone || "",
+      model: S.tdModel || "",
+      td: ((S.tdDate || "") + " " + (S.tdTime || "")).trim(),
+      memo: S.memo || "",
+      note: txt
+    }).then(function(res){
+      if(res && res.ok) toast("시승 신청이 접수됐습니다");
+    }).catch(function(){});
   });
 })();
 function tdText(){
@@ -1404,8 +1439,8 @@ function goStep(id, msg){
   });
 })();
 
-/* ---------------- 메일 접수(FormSubmit) + 클립보드 ---------------- */
-var MAIL_ENDPOINT = "https://formsubmit.co/ajax/woqja11@gmail.com";
+/* ---------------- 접수: Google 시트 + Gmail 직통(Apps Script) + 클립보드 ---------------- */
+var SHEET_API = "https://script.google.com/macros/s/AKfycbweQMYIG-xyOPajYUu09UPYap4f3Un4YO1qzTs0iBCFuonfTGRJdtrMJZqu3DUp3Va2zA/exec";
 function tryCopy(txt){
   try{
     var ta = document.createElement("textarea");
@@ -1418,66 +1453,97 @@ function tryCopy(txt){
     navigator.clipboard.writeText(txt).catch(function(){});
   }
 }
-function sendToMail(subject, fields, bodyText){
-  /* CORS·Cloudflare 영향을 받지 않도록 숨은 iframe 으로 네이티브 form POST */
+/* 과장님 Google Apps Script 웹앱으로 상담노트를 보낸다.
+   Content-Type 을 text/plain 으로 두면 브라우저 예비요청(OPTIONS) 없이 바로 POST 된다. */
+function sendToSheet(payload){
+  if(!SHEET_API || SHEET_API.indexOf("__SHEET_API_ID__") >= 0) return Promise.reject(new Error("endpoint not set"));
   try{
-    var FRAME = "mailFrame";
-    var fr = document.getElementById(FRAME);
-    if(!fr){
-      fr = document.createElement("iframe");
-      fr.id = FRAME; fr.name = FRAME;
-      fr.style.cssText = "position:absolute;width:0;height:0;border:0;left:-9999px;";
-      document.body.appendChild(fr);
-    }
-    var data = {_subject: subject, _template: "table", _captcha: "false", "본문": bodyText};
-    for(var k in fields){ if(fields.hasOwnProperty(k)) data[k] = fields[k]; }
-    var form = document.createElement("form");
-    form.method = "POST";
-    form.action = MAIL_ENDPOINT;
-    form.target = FRAME;
-    form.acceptCharset = "UTF-8";
-    form.style.display = "none";
-    for(var key in data){
-      if(!data.hasOwnProperty(key)) continue;
-      var inp = document.createElement("input");
-      inp.type = "hidden"; inp.name = key; inp.value = data[key];
-      form.appendChild(inp);
-    }
-    document.body.appendChild(form);
-    form.submit();
-    setTimeout(function(){ try{ form.parentNode.removeChild(form); }catch(e){} }, 4000);
-    markMailSent();
-  }catch(e){ markMailBlocked(); }
+    return fetch(SHEET_API, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(payload || {})
+    }).then(function(r){ return r.text().then(function(t){ try{ return JSON.parse(t); }catch(e){ return { ok: true, unconfirmed: true }; } }); });
+  }catch(e){ return Promise.reject(e); }
 }
 function markMailSent(){
   var el = document.getElementById("noteSendHint");
-  if(el) el.innerHTML = "카톡 1:1 창에서 <b>전송</b>만 눌러주세요. 상담노트도 과장님께 함께 전달됩니다.";
+  if(el) el.innerHTML = "카톡 1:1 창에서 <b>전송</b>만 눌러주세요. 상담노트는 <b>과장님 시트와 메일로 접수</b>됐습니다.";
 }
 function markMailBlocked(){
   var el = document.getElementById("noteSendHint");
   if(el) el.innerHTML = "상담노트가 <b>클립보드에 복사</b>됐습니다. 카톡 1:1 창에 붙여넣어 보내주세요.";
 }
-/* 상담노트: 메일 접수 + 카톡 1:1 동시에 */
+/* 상담노트: 구글시트·Gmail 접수 → 접수 완료 카드(전화 / 카톡 선택) */
+/* 중고차 대차 사진 6장을 긴 변 1000px · JPEG 75%로 줄여 base64 로 만든다 */
+function collectPhotos(){
+  var items = [];
+  (S.photos || []).forEach(function(p,i){
+    if(p && p.data) items.push({ label: (typeof SHOT_LABELS !== "undefined" && SHOT_LABELS[i]) || ("사진" + (i + 1)), src: p.data });
+  });
+  if(!items.length) return Promise.resolve([]);
+  return Promise.all(items.map(function(it){
+    return new Promise(function(res){
+      var img = new Image();
+      var raw = String(it.src || "");
+      var fallback = raw.indexOf(",") >= 0 ? raw.split(",")[1] : "";
+      img.onload = function(){
+        try{
+          var max = 1000, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var sc = Math.min(1, max / Math.max(w, h));
+          var cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+          var cx = cv.getContext("2d");
+          cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+          cx.drawImage(img, 0, 0, cv.width, cv.height);
+          var out = cv.toDataURL("image/jpeg", 0.75);
+          res({ label: it.label, data: out.split(",")[1] || "" });
+        }catch(e){ res({ label: it.label, data: fallback }); }
+      };
+      img.onerror = function(){ res({ label: it.label, data: fallback }); };
+      img.src = raw;
+    });
+  }));
+}
+function showNoteDone(ok){
+  var box = document.getElementById("noteDone");
+  var msg = document.getElementById("noteDoneMsg");
+  var el = document.getElementById("noteSendHint");
+  if(box) box.style.display = "block";
+  if(msg) msg.innerHTML = ok
+    ? "상담노트가 <b>과장님께 접수</b>됐습니다. 급하시면 전화, 편하실 때 카톡으로 연락 주세요."
+    : "상담노트가 <b>클립보드에 복사</b>됐습니다. 아래 전화·카톡으로 보내 주시면 바로 확인하겠습니다.";
+  if(el) el.innerHTML = ok ? "접수 완료 · 아래에서 편한 방법을 골라 주세요." : "접수가 지연되고 있습니다.";
+  if(box && box.scrollIntoView) setTimeout(function(){ try{ box.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){} }, 120);
+}
 (function(){
   var a = document.getElementById("btnSendNote");
   if(!a) return;
-  a.addEventListener("click", function(){
+  a.addEventListener("click", function(e){
+    if(e && e.preventDefault) e.preventDefault();
     var txt = noteText();
     tryCopy(txt);
-    toast("상담 신청이 완료됐습니다 · 카톡 1:1 창에서 전송만 눌러주세요");
+    var hintEl = document.getElementById("noteSendHint");
+    if(hintEl) hintEl.innerHTML = "접수 중입니다...";
     var m = modelById(S.model), t = m ? trimOf(m, S.trim) : null;
-    sendToMail("[아우디 서초 상담노트] " + (S.name || "고객") + " · " + (m ? m.name + " " + (t ? t.disp : "") : "차량 미선택"), {
-      "이름": S.name || "-", "연락처": S.phone || "-",
-      "관심 차량": m ? (m.name + " " + (t ? t.disp + (t.body ? " " + t.body : "") : S.trim) + " / " + (t ? man(t.p) + "만원" : "")) : "-",
-      "외장": S.ext || "-", "시트": S.int || "-",
-      "결제 방식": S.pay || "-",
-      "중고차": [S.plate, S.car, S.year && S.year + "년", S.km && S.km + "km"].filter(Boolean).join(" / ") || "-",
-      "시승 희망": (S.tdDate || "-") + " " + (S.tdTime || ""),
-      "사진": photoCount() + "장",
-      "전시장": DEALER.showroom + " " + DEALER.addr,
-      "담당": DEALER.name + " " + DEALER.tel,
-      "접수 시각": new Date().toLocaleString("ko-KR")
-    }, txt);
+    var payload = {
+      kind: "상담",
+      name: S.name || "",
+      phone: S.phone || "",
+      model: m ? (m.name + " " + (t ? t.disp + (t.body ? " " + t.body : "") : S.trim) + (t ? " / " + man(t.p) + "만원" : "")) : (S.trim || ""),
+      ext: S.ext || "",
+      int: S.int || "",
+      pay: S.pay || "",
+      trade: [S.plate, S.car, S.year && S.year + "년", S.km && S.km + "km"].filter(Boolean).join(" / "),
+      td: ((S.tdDate || "") + " " + (S.tdTime || "")).trim(),
+      memo: S.memo || "",
+      note: txt
+    };
+    collectPhotos().then(function(ph){
+      payload.photos = ph;
+      return sendToSheet(payload);
+    }).then(function(res){
+      showNoteDone(!!(res && res.ok));
+    }).catch(function(){ showNoteDone(false); });
   });
 })();
 
@@ -1506,6 +1572,7 @@ document.getElementById("btnReset").addEventListener("click", function(){
   });
   tdSel.value = "";
   document.getElementById("tdCard").classList.remove("on");
+  var nd = document.getElementById("noteDone"); if(nd) nd.style.display = "none";
   paintShots(); render();
   toast("새 상담노트를 시작합니다");
 });
@@ -1537,6 +1604,74 @@ document.getElementById("btnReset").addEventListener("click", function(){
     });
   }, {rootMargin:"-45% 0px -50% 0px"});
   secs.forEach(function(s){ if(s) io.observe(s); });
+})();
+
+/* ---------------- 상담노트 관리 (직원 전용 · 구글시트 조회) ---------------- */
+(function(){
+  var sheet = document.getElementById("adminSheet");
+  if(!sheet) return;
+  var pinEl = document.getElementById("adminPin");
+  var listEl = document.getElementById("adminList");
+  var hintEl = document.getElementById("adminHint");
+  var btn = document.getElementById("adminLoad");
+  var busy = false;
+  function open(){
+    sheet.classList.add("open");
+    requestAnimationFrame(function(){ sheet.classList.add("in"); });
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ if(pinEl) pinEl.focus(); }, 320);
+  }
+  function close(){
+    sheet.classList.remove("in");
+    setTimeout(function(){ sheet.classList.remove("open"); document.body.style.overflow = ""; }, 250);
+  }
+  function itemCard(it){
+    var d = document.createElement("div");
+    d.style.cssText = "border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff";
+    var h = "<div style='display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted-2)'><span>" + esc(it.at || "") + "</span><span>" + esc(it.kind || "") + "</span></div>";
+    h += "<div style='margin-top:3px;font-size:14px;font-weight:700'>" + esc(it.name || "-") + "</div>";
+    h += "<div style='font-size:12.5px;color:var(--muted)'>" + esc(it.phone || "-") + " · " + esc(it.model || "-") + "</div>";
+    if(it.td && it.td !== "-") h += "<div style='font-size:12px;color:var(--muted);margin-top:2px'>시승 " + esc(it.td) + "</div>";
+    if(it.pay && it.pay !== "-") h += "<div style='font-size:12px;color:var(--muted)'>결제 " + esc(it.pay) + "</div>";
+    if(it.trade && it.trade !== "-") h += "<div style='font-size:12px;color:var(--muted)'>중고차 " + esc(it.trade) + "</div>";
+    if(it.photos && it.photos !== "-") h += "<div style='font-size:12px;color:var(--muted)'>사진 " + esc(it.photos) + "</div>";
+    if(it.memo && it.memo !== "-") h += "<div style='font-size:12px;color:var(--muted);margin-top:2px'>메모 " + esc(it.memo) + "</div>";
+    d.innerHTML = h;
+    if(it.note){
+      var det = document.createElement("details");
+      det.style.marginTop = "6px";
+      det.innerHTML = "<summary style='cursor:pointer;font-size:12px;color:var(--muted-2)'>상담노트 전문</summary><div style='white-space:pre-wrap;font-size:12px;margin-top:6px;color:#3B3B40'></div>";
+      det.querySelector("div").textContent = it.note;
+      d.appendChild(det);
+    }
+    return d;
+  }
+  function load(){
+    if(busy) return;
+    var pin = (pinEl.value || "").trim();
+    if(!pin){ hintEl.textContent = "비밀번호를 입력해 주세요."; return; }
+    busy = true; btn.disabled = true;
+    hintEl.textContent = "불러오는 중...";
+    listEl.innerHTML = "";
+    fetch(SHEET_API + "?pin=" + encodeURIComponent(pin) + "&t=" + Date.now())
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        busy = false; btn.disabled = false;
+        if(!res || res.ok !== true){ hintEl.innerHTML = "비밀번호가 맞지 않습니다."; return; }
+        if(!res.items || !res.items.length){ hintEl.innerHTML = "아직 접수된 상담노트가 없습니다."; return; }
+        hintEl.innerHTML = "최근 <b>" + res.items.length + "건</b> · 전체 " + esc(res.count) + "건";
+        res.items.forEach(function(it){ listEl.appendChild(itemCard(it)); });
+      })
+      .catch(function(){ busy = false; btn.disabled = false; hintEl.innerHTML = "불러오지 못했습니다. 잠시 후 다시 시도해 주세요."; });
+  }
+  btn.addEventListener("click", load);
+  pinEl.addEventListener("keydown", function(e){ if(e.key === "Enter") load(); });
+  document.getElementById("adminClose").addEventListener("click", close);
+  document.getElementById("adminScrim").addEventListener("click", close);
+  ["btnAdminOpen", "btnAdminOpen2"].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener("click", function(e){ e.preventDefault(); open(); });
+  });
 })();
 
 /* init */
