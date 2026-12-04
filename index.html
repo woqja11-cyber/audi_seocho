@@ -435,7 +435,14 @@ footer b{color:var(--muted);font-weight:600}
       <p class="sub">서울 서초구 반포대로 81 · 12월 프로모션 상담 · 당일 시승 가능</p>
       <div class="hero-btns">
         <a class="btn btn-light" href="#garage">내 아우디 고르기</a>
-        <a class="btn btn-glass" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">12월 프로모션 카톡 상담</a>
+        <a class="btn btn-glass" href="tel:010-3080-4241">
+          <svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.2l1.6 4-2 1.3a12.3 12.3 0 0 0 6.8 6.8l1.3-2 4 1.6v2.2a2.4 2.4 0 0 1-2.6 2.4C10.4 19.2 4.8 13.6 4.2 6.1A2.4 2.4 0 0 1 6.6 3.5Z"/></svg>
+          전화 상담
+        </a>
+        <a class="btn btn-glass" href="https://myslice.is/@8BuHrAmP" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9.5h4M7 13h7M16.5 9.5h.01"/></svg>
+          e명함
+        </a>
       </div>
     </div>
   </div>
@@ -652,7 +659,7 @@ footer b{color:var(--muted);font-weight:600}
           <svg viewBox="0 0 24 24"><path d="M3 5.5h18v12H7l-4 3.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>
           상담 신청하기
         </a>
-        <p class="hint" style="margin:10px 2px 0;text-align:center">누르면 상담노트가 과장님께 바로 접수되고, 카톡 1:1 창이 열립니다.</p>
+        <p class="hint" id="noteSendHint" style="margin:10px 2px 0;text-align:center">누르면 상담노트가 과장님께 바로 접수되고, 카톡 1:1 창이 열립니다.</p>
         <button class="btn btn-quiet" id="btnReset">새 상담노트 쓰기</button>
       </div>
     </div>
@@ -1401,7 +1408,7 @@ function goStep(id, msg){
 })();
 
 /* ---------------- 메일 접수(FormSubmit) + 클립보드 ---------------- */
-var MAIL_ENDPOINT = "https://formsubmit.co/ajax/woqja11@gmail.com";
+var MAIL_ENDPOINT = "https://formsubmit.co/ajax/bb3fb5ef13ce5fdb7880dd27e80522aa";
 function tryCopy(txt){
   try{
     var ta = document.createElement("textarea");
@@ -1416,15 +1423,30 @@ function tryCopy(txt){
 }
 function sendToMail(subject, fields, bodyText){
   try{
-    var payload = {_subject: subject, _template: "table", _captcha: "false", "본문": bodyText};
-    for(var k in fields){ if(fields.hasOwnProperty(k)) payload[k] = fields[k]; }
+    /* application/x-www-form-urlencoded + Accept(단순 헤더) → CORS preflight 없이 전송 */
+    var p = new URLSearchParams();
+    p.append("_subject", subject);
+    p.append("_template", "table");
+    p.append("_captcha", "false");
+    p.append("본문", bodyText);
+    for(var k in fields){ if(fields.hasOwnProperty(k)) p.append(k, fields[k]); }
     fetch(MAIL_ENDPOINT, {
       method: "POST",
-      headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify(payload),
+      headers: {"Accept": "application/json"},
+      body: p,
       keepalive: true
-    }).catch(function(){});
-  }catch(e){}
+    }).then(function(r){ return r.json(); })
+      .then(function(res){ if(res && res.success === "true") markMailSent(); else markMailBlocked(); })
+      .catch(function(){ markMailBlocked(); });
+  }catch(e){ markMailBlocked(); }
+}
+function markMailSent(){
+  var el = document.getElementById("noteSendHint");
+  if(el) el.innerHTML = "과장님께 접수됐습니다. 카톡 1:1 창에서 <b>전송</b>만 눌러주세요.";
+}
+function markMailBlocked(){
+  var el = document.getElementById("noteSendHint");
+  if(el) el.innerHTML = "상담노트가 <b>클립보드에 복사</b>됐습니다. 카톡 1:1 창에 붙여넣어 보내주세요.";
 }
 /* 상담노트: 메일 접수 + 카톡 1:1 동시에 */
 (function(){
