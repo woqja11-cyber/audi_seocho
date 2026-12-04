@@ -807,9 +807,11 @@
         </div>
 
         <figure class="hero-media">
-          <video id="heroFilm" src="assets/hero-video.mp4" poster="assets/hero-card.jpg"
+          <video id="heroFilm" poster="assets/hero-card.jpg"
                  autoplay muted loop playsinline preload="metadata"
-                 aria-label="KCC오토리움 아우디 서초전시장에 전시된 2026년식 아우디 A6 55 TFSI 실차 영상"></video>
+                 aria-label="KCC오토리움 아우디 서초전시장에 전시된 2026년식 아우디 A6 55 TFSI 실차 영상">
+            <source src="assets/hero-video.m4a" type="video/mp4">
+          </video>
           <figcaption class="film-cap"><i aria-hidden="true"></i>SEOCHO · A6 55 TFSI<span class="live">Showroom film</span></figcaption>
           <div class="hero-quick-m">
             <a class="q-red" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">프로모션 상담 ↗</a>
@@ -1343,21 +1345,35 @@
   onScrollHead();
   window.addEventListener("scroll", onScrollHead, {passive:true});
 
-  /* hero film — 자동재생이 막히면 포스터가 그대로 남고, 화면 밖에서는 멈춘다 */
+  /* hero film — 자동재생이 막히면 포스터가 남고, 영상을 못 읽으면 정지 이미지로 바꾼다 */
   var film = document.getElementById("heroFilm");
   if(film){
     var filmOK = false;
     function filmPlay(){
-      if(reduce || filmOK) return;
+      if(reduce || filmOK || !film || !film.play) return;
       var p = film.play();
       if(p && p.then){ p.then(function(){ filmOK = true; }).catch(function(){ filmOK = false; }); }
       else { filmOK = true; }
     }
+    function filmStill(){
+      if(!film || !film.parentNode) return;
+      var img = document.createElement("img");
+      img.className = "hero-still";
+      img.src = "assets/hero-card.jpg";
+      img.alt = film.getAttribute("aria-label") || "아우디 서초 전시장 실차";
+      film.parentNode.replaceChild(img, film);
+      film = null;
+    }
+    var srcEl = film.querySelector("source");
+    if(srcEl) srcEl.addEventListener("error", filmStill);
+    film.addEventListener("error", filmStill);
+    window.setTimeout(function(){ if(film && film.readyState < 1) filmStill(); }, 4000);
     filmPlay();
     film.addEventListener("playing", function(){ filmOK = true; });
     if("IntersectionObserver" in window){
       new IntersectionObserver(function(es){
         es.forEach(function(e){
+          if(!film) return;
           if(e.isIntersecting){ filmPlay(); }
           else { try{ if(filmOK) film.pause(); }catch(err){} }
         });
