@@ -119,8 +119,8 @@
   .hero-media::after{
     content:"";position:absolute;inset:0;
     background:
-      linear-gradient(180deg,rgba(10,10,12,.66) 0%,rgba(10,10,12,.14) 32%,rgba(10,10,12,.62) 70%,rgba(10,10,12,.97) 100%),
-      linear-gradient(90deg,rgba(10,10,12,.88) 0%,rgba(10,10,12,.42) 46%,rgba(10,10,12,.02) 80%);
+      linear-gradient(180deg,rgba(10,10,12,.74) 0%,rgba(10,10,12,.3) 30%,rgba(10,10,12,.72) 68%,rgba(10,10,12,.98) 100%),
+      linear-gradient(90deg,rgba(10,10,12,.93) 0%,rgba(10,10,12,.58) 44%,rgba(10,10,12,.24) 82%);
   }
   .hero-in{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);
     padding-bottom:clamp(26px,4.6vw,46px)}
@@ -590,7 +590,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
           어프로치북 보기
         </a>
-        <p>트림별 사양·색상·옵션을 정리한 아우디 어프로치북(PDF)입니다.</p>
+        <p>트림별 사양·색상·옵션을 정리한 PDF.</p>
       </div>
 
       <div class="g-tabs reveal" role="tablist" aria-label="차종 분류" id="gTabs"></div>
@@ -1198,7 +1198,7 @@
     }).join("");
 
     mainBox.innerHTML =
-        '<div class="g-main-head"><h3>02 · 트림과 정가</h3><span>' + m.trims.length + (m.trims.length === 1 ? ' trim' : ' trims') + ' · 정가 표시</span></div>'
+        '<div class="g-main-head"><h3>02 · 트림과 정가</h3><span>' + m.trims.length + '개 트림 · 정가순</span></div>'
       + '<ul class="g-trims" id="gTrims">' + rows + '</ul>'
       + (m.trims.length > LIMIT ? '<button class="g-more" type="button" id="gMore">' + (state.expanded ? '접기' : ('전체 ' + m.trims.length + '개 트림 보기')) + '</button>' : '')
       + '<div id="gDetail"></div>';
