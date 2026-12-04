@@ -79,6 +79,11 @@ h1,h2,h3,h4,p{margin:0}
   color:#fff;opacity:.9
 }
 .hero-tag::before{content:"";width:18px;height:1px;background:#BB0A30}
+.hero-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;margin:-6px 0 14px;
+  font-size:17.5px;font-weight:700;letter-spacing:-.015em;color:#fff;
+  text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.hero-name span{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;opacity:.8}
 .hero h1{
   font-size:clamp(1.9rem,5.4vw,3.9rem);line-height:1.1;font-weight:300;letter-spacing:-.035em;
   text-shadow:0 2px 24px rgba(0,0,0,.28);
@@ -414,14 +419,15 @@ footer b{color:var(--muted);font-weight:600}
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <img class="hero-anim" src="assets/hero-loop.webp" alt="아우디 A6 주행 장면">
+  <img class="hero-anim" src="assets/hero-loop.webp" alt="아우디 F1 2026 주행 장면">
   <video id="heroVideo" muted loop playsinline autoplay preload="auto">
     <source src="assets/hero-video.mp4" type="video/mp4">
   </video>
   <div class="hero-copy">
     <div class="inner">
       <p class="hero-tag">KCC오토리움 · 아우디 서초전시장</p>
-      <h1>당신이 갖게 될 존재감,<br><b>The new Audi A6</b></h1>
+      <p class="hero-name">박재범 <b>과장</b><span>PARK JAE BUM</span></p>
+      <h1>트랙에서 완성된 기술,<br><b>도로 위의 아우디</b></h1>
       <p class="sub">서울 서초구 반포대로 81 · 12월 프로모션 상담 · 당일 시승 가능</p>
       <div class="hero-btns">
         <a class="btn btn-light" href="#garage">내 아우디 고르기</a>
