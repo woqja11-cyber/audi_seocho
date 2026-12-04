@@ -264,6 +264,10 @@ textarea.inp{height:auto;min-height:76px;padding:12px 14px;line-height:1.6;resiz
 .stepbtns{display:grid;gap:7px;margin-top:16px}
 .stepbtns .btn{width:100%}
 .stepbtns .btn-quiet{height:40px;text-decoration:underline;text-underline-offset:3px}
+/* 상담노트: 마지막 메인 버튼 하나 */
+#btnSendNote{width:100%;height:58px;font-size:16px;font-weight:700;border-radius:16px;
+  box-shadow:0 10px 24px -14px rgba(187,10,48,.75)}
+.note-ft #btnReset{margin:8px auto 0;color:var(--muted-2);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:760px){.svc{grid-template-columns:1fr 1fr}}
 .show{background:linear-gradient(180deg,#131315,#0C0C0E);color:#F6F4EF;border-radius:26px;padding:26px 22px;margin-top:14px;overflow:hidden;position:relative}
 .show::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
@@ -616,10 +620,10 @@ footer b{color:var(--muted);font-weight:600}
         <div class="tdcard-bd" id="tdcRows"></div>
         <div class="tdcard-ft">
           <div class="row">
-            <button class="btn btn-primary" id="btnTdShare">한 번에 공유하기</button>
-            <a class="btn btn-line" id="btnTdKakao" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">복사 후 카톡 전송</a>
+            <a class="btn btn-red" id="btnSendTd" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">박재범 과장에게 시승 신청 &amp; 카톡 보내기</a>
+            <button class="btn btn-line" id="btnTdShare">요약 복사 후 공유</button>
           </div>
-          <p class="hint">과장님이 카톡으로 확인 후 시승 일정을 확정해 드립니다.</p>
+          <p class="hint">빨간 버튼이면 시승 신청 내용이 과장님 메일로 접수되고 카톡 1:1 창이 열립니다.</p>
         </div>
       </div>
     </div>
@@ -644,19 +648,15 @@ footer b{color:var(--muted);font-weight:600}
       </div>
       <dl class="note-bd" id="noteBody"></dl>
       <div class="note-ft">
-        <button class="btn btn-primary" id="btnShareNote">
-          <svg viewBox="0 0 24 24"><path d="M12 16V5m0 0L8 9m4-4 4 4"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5V14"/></svg>
-          상담노트 한 번에 공유하기
-        </button>
-        <a class="btn btn-red" id="btnKakaoNote" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M20 12.5a8 8 0 1 1-3.2-6.4"/><path d="M4 20l1.2-3.4"/></svg>
-          상담노트 복사 후 카톡 1:1 상담
+        <a class="btn btn-red" id="btnSendNote" href="https://open.kakao.com/o/suwolNZi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M3 5.5h18v12H7l-4 3.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>
+          상담 신청하기
         </a>
-        <button class="btn btn-line" id="btnCopyNote">상담노트 복사하기</button>
-        <button class="btn btn-quiet" id="btnReset">새 상담노트 쓰기 (초기화)</button>
+        <p class="hint" style="margin:10px 2px 0;text-align:center">누르면 상담노트가 과장님께 바로 접수되고, 카톡 1:1 창이 열립니다.</p>
+        <button class="btn btn-quiet" id="btnReset">새 상담노트 쓰기</button>
       </div>
     </div>
-    <p class="hint" style="margin:12px 4px 0">이름·연락처·차량·색상·결제방식이 위로 모입니다. 화면에서 바로 입력하고, 한 번에 과장님께 전달하세요.</p>
+    <p class="hint" style="margin:12px 4px 0">위 빨간 버튼 한 번이면 상담노트가 <b>과장님 메일(woqja11@gmail.com)</b>로 접수되고, 카톡 1:1 창이 바로 열립니다. 메일 발송이 막히는 환경(미니앱)에서도 노트는 클립보드에 복사되고 카톡은 그대로 열립니다.</p>
   </div>
 </section>
 
@@ -1228,6 +1228,7 @@ function render(){
   // 시승 카드
   var card = document.getElementById("tdCard");
   if(card.classList.contains("on")) paintTdCard();
+  paintShareBtn();
 }
 
 /* ---------------- share / copy ---------------- */
@@ -1300,9 +1301,12 @@ function shareFiles(files, txt, title){
 }
 
 /* ---------------- buttons ---------------- */
-document.getElementById("btnShareNote").addEventListener("click", function(){ shareText(noteText(), "아우디 서초 고객 상담노트"); });
-document.getElementById("btnCopyNote").addEventListener("click", function(){ copyText(noteText()); });
-document.getElementById("btnKakaoNote").addEventListener("click", function(){ copyText(noteText()); });
+var bShareNote = document.getElementById("btnShareNote");
+if(bShareNote) bShareNote.addEventListener("click", function(){ shareText(noteText(), "아우디 서초 고객 상담노트"); });
+var bCopyNote = document.getElementById("btnCopyNote");
+if(bCopyNote) bCopyNote.addEventListener("click", function(){ copyText(noteText()); });
+var bKakaoNote = document.getElementById("btnKakaoNote");
+if(bKakaoNote) bKakaoNote.addEventListener("click", function(){ copyText(noteText()); });
 
 document.getElementById("btnSharePhotos").addEventListener("click", function(){
   var files = S.photos.filter(function(p){ return !!p; }).map(function(p){ return p.file; }).filter(Boolean);
@@ -1344,7 +1348,23 @@ function paintTdCard(){
 document.getElementById("btnTdShare").addEventListener("click", function(){
   shareText(tdText(), "시승 예약 신청");
 });
-document.getElementById("btnTdKakao").addEventListener("click", function(){ copyText(tdText()); });
+/* 시승 신청: 메일 접수 + 카톡 1:1 동시에 */
+(function(){
+  var a = document.getElementById("btnSendTd");
+  if(!a) return;
+  a.addEventListener("click", function(){
+    var txt = tdText();
+    tryCopy(txt);
+    sendToMail("[아우디 서초 시승신청] " + (S.name || "고객") + " · " + (S.tdModel || "차량 미선택"), {
+      "이름": S.name || "-", "연락처": S.phone || "-",
+      "시승 차종": S.tdModel || "-",
+      "희망 일시": (S.tdDate || "-") + " " + (S.tdTime || ""),
+      "전시장": DEALER.showroom + " " + DEALER.addr,
+      "담당": DEALER.name + " " + DEALER.tel,
+      "접수 시각": new Date().toLocaleString("ko-KR")
+    }, txt);
+  });
+})();
 function tdText(){
   return "[아우디 서초 · 시승 예약 신청]\n· 고객: " + (S.name||"-") + " / " + (S.phone||"-")
     + "\n· 시승 차종: " + (S.tdModel || "-")
@@ -1380,16 +1400,74 @@ function goStep(id, msg){
   });
 })();
 
+/* ---------------- 메일 접수(FormSubmit) + 클립보드 ---------------- */
+var MAIL_ENDPOINT = "https://formsubmit.co/ajax/woqja11@gmail.com";
+function tryCopy(txt){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.setAttribute("readonly", "");
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ if(document.execCommand) document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }catch(e){}
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).catch(function(){});
+  }
+}
+function sendToMail(subject, fields, bodyText){
+  try{
+    var payload = {_subject: subject, _template: "table", _captcha: "false", "본문": bodyText};
+    for(var k in fields){ if(fields.hasOwnProperty(k)) payload[k] = fields[k]; }
+    fetch(MAIL_ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function(){});
+  }catch(e){}
+}
+/* 상담노트: 메일 접수 + 카톡 1:1 동시에 */
+(function(){
+  var a = document.getElementById("btnSendNote");
+  if(!a) return;
+  a.addEventListener("click", function(){
+    var txt = noteText();
+    tryCopy(txt);
+    toast("상담 신청이 완료됐습니다 · 카톡 1:1 창에서 전송만 눌러주세요");
+    var m = modelById(S.model), t = m ? trimOf(m, S.trim) : null;
+    sendToMail("[아우디 서초 상담노트] " + (S.name || "고객") + " · " + (m ? m.name + " " + (t ? t.disp : "") : "차량 미선택"), {
+      "이름": S.name || "-", "연락처": S.phone || "-",
+      "관심 차량": m ? (m.name + " " + (t ? t.disp + (t.body ? " " + t.body : "") : S.trim) + " / " + (t ? man(t.p) + "만원" : "")) : "-",
+      "외장": S.ext || "-", "시트": S.int || "-",
+      "결제 방식": S.pay || "-",
+      "중고차": [S.plate, S.car, S.year && S.year + "년", S.km && S.km + "km"].filter(Boolean).join(" / ") || "-",
+      "시승 희망": (S.tdDate || "-") + " " + (S.tdTime || ""),
+      "사진": photoCount() + "장",
+      "전시장": DEALER.showroom + " " + DEALER.addr,
+      "담당": DEALER.name + " " + DEALER.tel,
+      "접수 시각": new Date().toLocaleString("ko-KR")
+    }, txt);
+  });
+})();
+
+/* 공유 버튼은 중고차 사진이 있을 때만 강조 */
+function paintShareBtn(){
+  var b = document.getElementById("btnShareNote"); if(!b) return;
+  var lb = document.getElementById("btnShareLabel"); var pc = photoCount();
+  if(lb) lb.textContent = pc ? "중고차 사진까지 카톡에 넘기기 (" + pc + "장)" : "중고차 사진까지 카톡에 넘기기";
+  b.className = "btn " + (pc ? "btn-primary" : "btn-line");
+}
+
 /* reset */
 var resetArmed = false;
 document.getElementById("btnReset").addEventListener("click", function(){
   var b = this;
   if(!resetArmed){
     resetArmed = true; b.textContent = "한 번 더 누르면 모두 지워집니다";
-    setTimeout(function(){ resetArmed = false; b.textContent = "새 상담노트 쓰기 (초기화)"; }, 3200);
+    setTimeout(function(){ resetArmed = false; b.textContent = "새 상담노트 쓰기"; }, 3200);
     return;
   }
-  resetArmed = false; b.textContent = "새 상담노트 쓰기 (초기화)";
+  resetArmed = false; b.textContent = "새 상담노트 쓰기";
   KEYS.forEach(function(k){ localStorage.removeItem("aoh."+k); });
   S = {name:"",phone:"",plate:"",car:"",year:"",km:"",model:"",trim:"",ext:"",int:"",pay:"",tdModel:"",tdDate:"",tdTime:"",memo:"",photos:[]};
   ["fPlate","fCar","fYear","fKm","fNameA","fNameB","fPhoneA","fPhoneB","fMemo","fTdDate","fTdTime"].forEach(function(id){
