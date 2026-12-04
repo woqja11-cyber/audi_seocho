@@ -1574,28 +1574,27 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("is-on"); }, 2400);
   }
+  /* 미니앱 화면(iPhone/Android)에서는 클립보드 API 가 막혀 있어서,
+     예전 방식(빈 textarea + execCommand)으로 복사하고 결과를 그대로 알려준다.
+     둘 다 안 되면 요약 문구를 선택해 두어 길게 눌러 복사할 수 있게 한다. */
   function copyText(text){
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "0";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.focus();
       ta.select();
-      var ok = false;
-      try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
-      document.body.removeChild(ta);
-      return ok;
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){
-        if(fallback()) return true;
-        throw new Error("copy failed");
-      });
-    }
-    return fallback() ? Promise.resolve(true) : Promise.reject(new Error("copy failed"));
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return !!ok;
   }
   function selectSummary(){
     try{
@@ -1615,22 +1614,18 @@
   copyBtn.addEventListener("click", function(){
     var t = sentence();
     if(!t){ brandEl.focus(); flash("차량 정보를 먼저 입력해 주세요."); return; }
+    var ok = copyText(t);
     selectSummary();
-    copyText(t).then(function(){
-      flash("상담 문구를 복사했습니다. 카톡에 붙여넣어 주세요.");
-    }).catch(function(){
-      flash("문구를 선택했습니다. 길게 눌러 복사해 주세요.");
-    });
+    flash(ok ? "상담 문구를 복사했습니다. 카톡에 붙여넣어 주세요."
+             : "문구를 선택했습니다. 길게 눌러 복사해 주세요.");
   });
 
   if(kakao){
     kakao.addEventListener("click", function(){
       var t = sentence();
       if(!t) return;
+      if(copyText(t)) flash("문구를 복사했습니다. 카톡 창에 붙여넣어 주세요.");
       selectSummary();
-      copyText(t).then(function(){
-        flash("문구를 복사했습니다. 카톡 창에 붙여넣어 주세요.");
-      }).catch(function(){});
     });
   }
 
