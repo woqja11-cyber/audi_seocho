@@ -402,6 +402,11 @@ footer b{color:var(--muted);font-weight:600}
 .rtvWarn{margin:7px 0 0;font-size:10.5px;line-height:1.55;color:#98541c;background:#fff6e9;border:1px solid #f0dfc5;border-radius:9px;padding:6px 9px}
 .rtvSwatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .ssec{padding:20px 18px 0}
+/* 뷰어 바로 아래 색상 선택: 뷰어와 한 화면에 들어오도록 간격을 줄인다 */
+.ssec.is-first{padding-top:13px}
+.ssec-colors{padding-top:15px}
+.ssec-colors h3{margin-bottom:0}
+.ssec-colors .chips{margin-top:7px}
 .ssec h3{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink);margin-bottom:4px}
 .ssec h3 em{font-style:normal;font-weight:400;color:var(--muted-2);margin-left:6px;font-size:11.5px}
 .trims{margin-top:8px;display:flex;flex-direction:column;gap:6px}
@@ -1080,17 +1085,17 @@ footer b{color:var(--muted);font-weight:600}
       <p class="rtvWarn" id="rtvWarn" hidden></p>
       <p class="rtvNote">이미지는 아우디 코리아 공식 컨피규레이터 기준이며, 휠·블랙패키지는 해당 트림 기본 사양입니다. 좌우로 밀거나 각도 버튼을 눌러 돌려보고, 두 손가락(또는 ＋)으로 확대해 휠·시트 디테일을 확인하세요.</p>
     </div>
-    <div class="ssec">
-      <h3>01 트림 <em>공식 소비자가</em></h3>
-      <div class="trims" id="shTrims"></div>
-    </div>
-    <div class="ssec">
-      <h3>02 외장 색상 <em>전체 공식 색상 · 즉시출고 표시</em></h3>
+    <div class="ssec ssec-colors is-first">
+      <h3>01 외장 색상 <em>누르면 위 사진이 바로 바뀝니다</em></h3>
       <div class="chips" id="shExt"></div>
     </div>
-    <div class="ssec">
-      <h3>03 시트 (내장) <em>전체 공식 색상</em></h3>
+    <div class="ssec ssec-colors">
+      <h3>02 시트 (내장) <em>누르면 실내 사진으로 바뀝니다</em></h3>
       <div class="chips" id="shInt"></div>
+    </div>
+    <div class="ssec">
+      <h3>03 트림 <em>공식 소비자가 · 즉시출고</em></h3>
+      <div class="trims" id="shTrims"></div>
     </div>
     <div class="ssec" style="padding-bottom:0">
       <p class="hint" id="shNote">가격은 아우디 코리아 공식 소비자가격입니다. 즉시출고 표시는 CRM4U 가용 재고 기준입니다.</p>
@@ -1375,8 +1380,8 @@ function rtvPaint(){
   if(RTV.data && !picked){
     warn.hidden=false;
     warn.textContent = (RTV.mode==="int")
-      ? "선택한 시트 색상("+(sh.int||"")+")의 실내 렌더는 준비 중이라 대표 시트 이미지로 보여 드립니다."
-      : "선택한 색상("+(sh.ext||"")+")의 공식 실차 렌더는 준비 중이라 대표 색상 이미지로 보여 드립니다. 정확한 색상은 오른쪽 위 「공식 3D」에서 그대로 확인하실 수 있습니다.";
+      ? "선택한 시트 색의 공식 실내 렌더는 준비 중이라 대표 시트 이미지로 보여 드립니다."
+      : "선택한 색의 공식 실차 렌더는 준비 중이라 대표 이미지로 보여 드립니다. 오른쪽 위 「공식 3D」에서 정확한 색을 확인하실 수 있습니다.";
   } else { warn.hidden=true; }
   if(RTV.data&&RTV.data.deeplink){
     var ec=(extSet&&extSet.code)||"", ic=(intSet&&intSet.code)||"";
@@ -1434,17 +1439,22 @@ document.getElementById("rtvReset").addEventListener("click", rtvReset);
   rtvStage.addEventListener("dblclick", function(e){ if(RTV.z>1.01) rtvReset(); else rtvZoom(2.2, e.clientX, e.clientY); });
 })();
 
+function renderDefault(m, list, kind){
+  var seed=RENDER_SEED&&RENDER_SEED[m.id];
+  var keys=(seed&&seed[kind])?Object.keys(seed[kind]):[];
+  for(var i=0;i<list.length;i++){ if(keys.indexOf(list[i].n)>=0) return list[i].n; }
+  return (list[0]||{}).n;
+}
 function openModel(id){
   var m = modelById(id); if(!m) return;
   sh.model = m;
   var t = (S.model===id && trimOf(m, S.trim)) ? trimOf(m, S.trim) : m.trims[0];
   sh.trim = t.k;
-  sh.ext = (S.model===id && S.ext) ? S.ext : (m.ext[0]||{}).n;
-  sh.int = (S.model===id && S.int) ? S.int : (m.int[0]||{}).n;
+  sh.ext = (S.model===id && S.ext) ? S.ext : renderDefault(m, m.ext, "ext");
+  sh.int = (S.model===id && S.int) ? S.int : renderDefault(m, m.int, "int");
   document.getElementById("shName").textContent = m.en;
   document.getElementById("shImg").src = m.img;
   document.getElementById("shImg").alt = m.en;
-  sh.int = (S.model===id && S.int) ? S.int : (m.int[0]||{}).n;
   paintSheet();
   RTV.mode = "ext"; RTV.ai = 0; rtvReset(); rtvLoad(m.id); rtvPaint();
   sheet.classList.add("open");
@@ -1484,11 +1494,15 @@ document.getElementById("shTrims").addEventListener("click", function(e){
 });
 document.getElementById("shExt").addEventListener("click", function(e){
   var b = e.target.closest(".chip"); if(!b) return;
-  sh.ext = b.getAttribute("data-ext"); paintSheet();
+  sh.ext = b.getAttribute("data-ext");
+  if(RTV.mode!=="ext"){ RTV.mode="ext"; RTV.ai=0; }   /* 색을 고르면 위 뷰어가 외관으로 */
+  paintSheet();
 });
 document.getElementById("shInt").addEventListener("click", function(e){
   var b = e.target.closest(".chip"); if(!b) return;
-  sh.int = b.getAttribute("data-int"); paintSheet();
+  sh.int = b.getAttribute("data-int");
+  if(RTV.mode!=="int"){ RTV.mode="int"; RTV.ai=0; }   /* 시트를 고르면 위 뷰어가 실내로 */
+  paintSheet();
 });
 
 function specLine(){
