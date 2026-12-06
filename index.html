@@ -3165,6 +3165,14 @@ function notePhotoSet(){
   }
   return out.slice(0, 4);
 }
+function notePhotoMiss(im){
+  /* CDN 실패 → 로컬 사본, 그것도 없으면 타일을 숨긴다(깨진 이미지 대신) */
+  var fb = im.getAttribute("data-fb");
+  if(fb && im.getAttribute("data-fb2") !== "1"){ im.setAttribute("data-fb2","1"); im.onerror = null; im.src = fb;
+    im.onerror = function(){ var b = im.closest(".npi"); if(b) b.style.display = "none"; };
+    return; }
+  var b2 = im.closest(".npi"); if(b2) b2.style.display = "none";
+}
 function paintNotePhotos(){
   var box = document.getElementById("notePhotos"); if(!box) return;
   var items = notePhotoSet();
@@ -3176,7 +3184,7 @@ function paintNotePhotos(){
   box.innerHTML = '<div class="npg">' + items.map(function(it, i){
       return '<button type="button" class="npi" data-i="' + i + '" aria-label="' + esc(it.label) + ' 크게 보기">'
         + '<img src="' + esc(it.src) + '" alt="' + esc(it.label) + '" loading="lazy" data-fb="' + esc(it.fb) + '"'
-        + ' onerror="this.onerror=null;this.src=this.getAttribute(\'data-fb\')">'
+        + ' onerror="notePhotoMiss(this)">'
         + '<span>' + esc(it.label) + '</span></button>';
     }).join("") + '</div>'
     + '<div class="npbar"><p>' + esc(notePhotoCaption()) + '<br>선택하신 차량 사진 4장 · 탭하면 크게 보실 수 있습니다</p>'
@@ -3252,7 +3260,13 @@ function notePhotoCard(){
       loaded++; if(loaded === items.length) finish();
     }
     img.onload = draw;
-    img.onerror = function(){ var im2 = new Image(); im2.onload = draw; im2.onerror = function(){ loaded++; if(loaded === items.length) finish(); }; im2.src = it.fb; };
+    img.onerror = function(){ var im2 = new Image(); im2.onload = draw;
+      im2.onerror = function(){
+        g.fillStyle = "#F1ECE3"; g.fillRect(x, y, cw, ch);
+        g.fillStyle = "#A39C94"; g.font = '500 24px "Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif';
+        g.fillText(it.label, x + 26, y + ch / 2);
+        loaded++; if(loaded === items.length) finish();
+      }; im2.src = it.fb; };
     img.src = it.src;
   });
 }
