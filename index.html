@@ -1464,6 +1464,9 @@ function heroDots(el, n){
 var _warmed = {};
 function warmVideo(url){
   if(!url || _warmed[url] || !window.fetch) return;
+  /* 데이터 절약 모드·2G 에서는 미리 받지 않는다 (전환 시에는 포스터가 대신 보인다) */
+  var c = navigator.connection;
+  if(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return;
   _warmed[url] = 1;
   /* 미니앱처럼 외부 요청이 막힌 화면에서는 조용히 실패한다 */
   try{ var f = fetch(url, {cache: "force-cache"}); if(f && f.catch) f.catch(function(){}); }catch(e){}
