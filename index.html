@@ -2038,7 +2038,7 @@ function sha256hex(str){
             + (pay === "할부" ? " · 인지세 " + (q.stamp ? wonFmt(q.stamp) : "해당 없음") : "");
     var foot = "* 공식 정가 기준 예상치 · 지역·캐피탈 심사에 따라 달라질 수 있습니다."
              + ((pay === "리스" || pay === "장기렌트") ? " 잔존가치 " + wonFmt(q.rv) + "은 계약 종료 시 별도 정산됩니다." : "")
-             + (pay === "장기렌트" ? " 보험·정비 포함 조건에 따라 달라집니다." : "");
+             + (pay === "장기렌트" ? " 리스 잔가·금리 기준 예상치이며 보험·정비 포함 조건에 따라 달라집니다." : "");
     yEnd = cardBox(g, X, yEnd + 22, CW, SOFT, 22, false, function(c, w){
       var px = 40, half = px + (w - px * 2) / 2;
       T(c, totalLab, px, 48, .4, "left", f(12.5, 600), INK2);
@@ -2054,8 +2054,9 @@ function sha256hex(str){
       var dl = WR(c, reg, w - px * 2 - 78, f(12, 500)), i, fy = dy + 30;
       for (i = 0; i < dl.length; i++) T(c, dl[i], px + 78, dy + 30 + i * 19, 0, "left", f(12, 500), INK2);
       fy += (Math.max(dl.length, 1) - 1) * 19 + 30;
-      T(c, foot, px, fy, 0, "left", f(11, 500), INK3);
-      return fy + 26;
+      var fl = WR(c, foot, w - px * 2, f(11, 500));
+      for (i = 0; i < fl.length; i++) T(c, fl[i], px, fy + i * 16, 0, "left", f(11, 500), INK3);
+      return fy + (Math.max(fl.length, 1) - 1) * 16 + 26;
     });
 
     /* 담당자 — 서류처럼 아래쪽에 두고, 남는 여백은 그 위로 보낸다 */
