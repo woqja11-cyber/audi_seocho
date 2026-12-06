@@ -1257,7 +1257,7 @@ footer b{color:var(--muted);font-weight:600}
       <div class="tdetail" id="shTrimCard"></div>
     </div>
     <div class="ssec" style="padding-bottom:0">
-      <p class="hint" id="shNote">가격은 아우디 코리아 공식 소비자가격입니다. 즉시출고 표시는 CRM4U 가용 재고 기준입니다.</p>
+      <p class="hint" id="shNote">색상·트림을 고르면 위 사진이 바로 바뀝니다. 정확한 가격은 다음 단계 ‘견적·금융’과 상담노트에서 확인하실 수 있습니다.</p>
     </div>
     <div class="sfoot">
       <button class="btn btn-primary" id="shAdd">상담노트에 담고 다음 · 금융 선택</button>
@@ -3175,7 +3175,7 @@ function notePhotoLightbox(src, alt){
 function notePhotoCard(){
   var items = notePhotoSet();
   if(!items.length){ toast("사진을 준비하지 못했습니다"); return; }
-  var W = 1080, pad = 44, gap = 16, headH = 150, footH = 108;
+  var W = 1080, pad = 44, gap = 16, headH = 178, footH = 108;
   var cw = (W - pad * 2 - gap) / 2, ch = Math.round(cw * 0.75);
   var H = headH + ch * 2 + gap + footH + pad;
   var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -3184,8 +3184,13 @@ function notePhotoCard(){
   g.fillStyle = "#111"; g.font = '700 44px "Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif';
   g.fillText("아우디 서초 · 상담 차량", pad, 82);
   g.fillStyle = "#8A8580"; g.font = '400 25px "Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif';
-  var cap = notePhotoCaption();
-  g.fillText(cap.length > 46 ? cap.slice(0, 45) + "…" : cap, pad, 122);
+  var m0 = modelById(S.model), t0 = trimOf(m0, S.trim);
+  var line1 = [m0 ? m0.name : "", t0 ? (t0.disp + (t0.body ? " " + t0.body : "")) : ""].filter(Boolean).join(" · ");
+  var line2 = [S.ext ? S.ext : "", S.int ? "시트 " + S.int : ""].filter(Boolean).join(" · ");
+  function clip(t, n){ return t.length > n ? t.slice(0, n - 1) + "…" : t; }
+  g.fillText(clip(line1, 52), pad, 120);
+  g.fillStyle = "#A39C94"; g.font = '400 23px "Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif';
+  g.fillText(clip(line2, 58), pad, 152);
   g.fillStyle = "#D9D2C7"; g.fillRect(pad, headH - 16, W - pad * 2, 2);
   var loaded = 0, done = false;
   function finish(){
