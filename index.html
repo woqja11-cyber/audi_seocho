@@ -1895,7 +1895,10 @@ function rtvWarnRefresh(){
     /* 그 트림 라인(S-line/BLACK EDITION) 렌더를 아직 하나도 담지 못한 경우 */
     var lk0 = lineKeyOf(trimOf(sh.model, sh.trim));
     var hasLine = (RTV.data.lines||[]).some(function(l){ return l.key===lk0 && l.ext && Object.keys(l.ext).length; });
-    if(lk0!=="base" && !hasLine){
+    /* 기본 carline 자체가 그 라인(A6 e-tron performance S line+ 처럼)이면 기본 사진이 곷 그 라인이다. */
+    var _b=(RTV.data.lines||[]).filter(function(l){ return l.key==="base"; })[0];
+    var baseIsLine = _b ? (lineKeyOf({disp:_b.name||""})===lk0) : false;
+    if(lk0!=="base" && !hasLine && !baseIsLine){
       warn.hidden=false;
       warn.textContent = "이 트림 라인(" + (trimOf(sh.model, sh.trim).disp||"") + ")의 전용 휠·패키지 렌더는 준비 중이라 기본 라인 사진으로 보여 드립니다. 오른쪽 위 「공식 3D」에서 그 트림 그대로 확인하실 수 있습니다.";
       return;
