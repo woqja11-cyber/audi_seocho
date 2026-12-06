@@ -619,6 +619,43 @@ footer b{color:var(--muted);font-weight:600}
         </div>
       </div>
 
+      <div class="qc-opt off" id="qcDepWrap">
+        <div class="qc-lbrow"><p class="qc-lb">보증금</p><b id="qcDepV">0%</b></div>
+        <div class="qc-chips" id="qcDepChips">
+          <button type="button" data-dep="0" aria-pressed="true">0%</button>
+          <button type="button" data-dep="10" aria-pressed="false">10%</button>
+          <button type="button" data-dep="20" aria-pressed="false">20%</button>
+          <button type="button" data-dep="30" aria-pressed="false">30%</button>
+          <button type="button" data-dep="40" aria-pressed="false">40%</button>
+          <button type="button" data-dep="50" aria-pressed="false">50%</button>
+        </div>
+        <input type="range" class="qc-range" id="qcDepRange" min="0" max="50" step="1" value="0" aria-label="보증금 비율">
+        <div class="qc-wonrow">
+          <input class="inp" id="qcDepWon" inputmode="numeric" placeholder="0" aria-label="보증금 만원 단위 입력">
+          <span>만원 직접 입력</span>
+        </div>
+      </div>
+
+      <div class="qc-opt off" id="qcResWrap">
+        <div class="qc-lbrow"><p class="qc-lb">잔존가치</p><b id="qcResV">—</b></div>
+        <div class="qc-chips" id="qcResChips"></div>
+        <input type="range" class="qc-range" id="qcResRange" min="20" max="70" step="1" value="60" aria-label="잔존가치 비율">
+      </div>
+
+      <div class="qc-opt" id="qcDiscWrap">
+        <div class="qc-lbrow"><p class="qc-lb">할인금액</p><b id="qcDiscV">0원</b></div>
+        <div class="qc-wonrow">
+          <input class="inp" id="qcDiscWon" inputmode="numeric" placeholder="0" aria-label="할인금액 만원 단위 입력">
+          <span>만원 직접 입력</span>
+        </div>
+      </div>
+
+      <div class="qc-opt" id="qcRegionWrap">
+        <div class="qc-lbrow"><p class="qc-lb">등록지역</p><b id="qcRegionV">서울</b></div>
+        <select class="inp qc-sel" id="qcRegion" aria-label="등록지역"></select>
+        <p class="qc-base" id="qcBondNote"></p>
+      </div>
+
         </div>
         <div class="qc-right">
       <div class="qc-res" id="qcRes"></div>
@@ -1016,7 +1053,7 @@ footer b{color:var(--muted);font-weight:600}
 </div>
 
 <script>
-var MODELS = [{"cat":"sedan","name":"A3","en":"Audi A3","sub":"40 TFSI · 컴팩트 세단","line":"도심의 매일을 위해 다듬어진 컴팩트 세단. 처음 아우디를 고르는 분께 권하는 한 대.","url":"https://www.audi.co.kr/ko/models/A3/","label":"아우디 코리아 A3","id":"a3","img":"assets/a3.webp","trims":[{"n":"40 TFSI NP","p":4780,"body":"","disp":"40 TFSI","codes":["NP"],"qty":1,"ext":[["맨해튼 그레이","#9C9C98"]],"int":[["파치먼트 베이지","#DED3C0"]],"loc":"","p2":4780,"k":"t1"},{"n":"40 TFSI Premium NP","p":5210,"body":"","disp":"40 TFSI Premium","codes":["NP"],"qty":9,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":5210,"k":"t2"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":4},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"맨해튼 그레이","h":"#9C9C98","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":3},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"탱고 레드","h":"#B01B24","q":0},{"n":"아톨 블루","h":"#3A6FA0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":9},{"n":"파치먼트 베이지","h":"#DED3C0","q":1},{"n":"로터 그레이","h":"#8A8D8F","q":0}],"qty":10,"immediate":2},{"cat":"sedan","name":"A5","en":"Audi A5","sub":"40 / 45 TFSI quattro","line":"낮게 흐르는 실루엣과 스포티한 균형. 운전하는 시간이 즐거운 세단.","url":"https://www.audi.co.kr/ko/models/a5/a5-saloon-2025/","label":"아우디 코리아 A5","id":"a5","img":"assets/a5.webp","trims":[{"n":"40 TFSI Advanced HEAD-UP","p":6146,"body":"","disp":"40 TFSI Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":6146,"k":"t1"},{"n":"40 TFSI S-line","p":6590,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"k":"t2"},{"n":"40 TFSI S-line IP","p":6631,"body":"","disp":"40 TFSI S-line","codes":["IP"],"qty":1,"ext":[["피르마멘트 블루","#4B5D8D"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6631,"k":"t3"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"피르마멘트 블루","h":"#4B5D8D","q":1},{"n":"크로노스 그레이","h":"#83868A","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":1},{"n":"아라스 레드","h":"#6E1B24","q":0}],"qty":3,"immediate":3},{"cat":"sedan","name":"A6","en":"Audi A6","sub":"40 TFSI – 55 TFSI quattro","line":"비즈니스와 가족의 시간을 함께 담는 대표 세단. 조용하고 단단한 주행.","url":"https://www.audi.co.kr/ko/models/a6/a6-sedan-2026/","label":"아우디 코리아 A6","id":"a6","img":"assets/a6.webp","trims":[{"n":"40 TFSI Comfort","p":6519,"body":"","disp":"40 TFSI Comfort","codes":[],"qty":6,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":6519,"k":"t1"},{"n":"40 TFSI Advanced","p":6880,"body":"","disp":"40 TFSI Advanced","codes":[],"qty":6,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"],["펄 베이지","#D7C8AE"]],"loc":"","p2":6880,"k":"t2"},{"n":"40 TFSI Advanced IP","p":6933,"body":"","disp":"40 TFSI Advanced","codes":["IP"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6933,"k":"t3"},{"n":"40 TFSI Advanced DISPLAY","p":7028,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7028,"k":"t4"},{"n":"40 TFSI Advanced DISPLAY IP","p":7081,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":["IP"],"qty":2,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":7081,"k":"t5"},{"n":"40 TFSI S-line","p":7330,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"","p2":7330,"k":"t6"},{"n":"40 TFSI S-line DISPLAY","p":7351,"body":"","disp":"40 TFSI S-line DISPLAY","codes":[],"qty":16,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":7478,"k":"t7"},{"n":"40 TDI qu. S-line DISPLAY","p":8468,"body":"","disp":"40 TDI qu. S-line DISPLAY","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8468,"k":"t8"},{"n":"45 TFSI qu. S-line DISPLAY","p":8686,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":[],"qty":63,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["미드나잇 그린","#23382F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8838,"k":"t9"},{"n":"45 TFSI qu. S-line DISPLAY 9WA2","p":8807,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":["9WA2"],"qty":3,"ext":[["아스카리 블루","#2C5C9F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8807,"k":"t10"},{"n":"45 TFSI qu. S-line BLACK EDITION","p":9490,"body":"","disp":"45 TFSI qu. S-line BLACK EDITION","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":9490,"k":"t11"},{"n":"55 TFSI qu. S-line","p":9718,"body":"","disp":"55 TFSI qu. S-line","codes":[],"qty":7,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":9890,"k":"t12"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":22},{"n":"글레이셔 화이트","h":"#E9EBEB","q":65},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":2},{"n":"크로노스 그레이","h":"#83868A","q":3},{"n":"데이토나 그레이","h":"#6D7175","q":15},{"n":"아스카리 블루","h":"#2C5C9F","q":3}],"int":[{"n":"블랙","h":"#17171B","q":102},{"n":"펄 베이지","h":"#D7C8AE","q":5},{"n":"너트메그 브라운","h":"#6D4A33","q":3}],"qty":110,"immediate":12},{"cat":"sedan","name":"A8 L","en":"Audi A8","sub":"50 TDI · 55 TFSI LWB","line":"아우디의 플래그십 럭셔리 세단. 뒷자리까지 배려한 롱휠베이스.","url":"https://www.audi.co.kr/ko/models/a8/a8-l-2023/","label":"아우디 코리아 A8 L","id":"a8","img":"assets/a8.webp","trims":[{"n":"55 TFSI LWB qu. Premium","p":16830,"body":"","disp":"55 TFSI LWB qu. Premium","codes":[],"qty":2,"ext":[["세브링 블랙","#131417"],["미소스 블랙","#1B1B1E"]],"int":[["코냑 브라운","#9A5B32"],["블랙","#17171B"]],"loc":"","p2":16830,"k":"t1"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"세브링 블랙","h":"#131417","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"베수비우스 그레이","h":"#4E5257","q":0},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"코냑 브라운","h":"#9A5B32","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0}],"qty":2,"immediate":1},{"cat":"suv","name":"Q3","en":"Audi Q3","sub":"TFSI qu. 190kW","line":"도심에 맞는 컴팩트 SUV. Q3와 Q3 Sportback 두 가지 실루엣.","url":"https://www.audi.co.kr/ko/models/q3/q3_2026/","label":"아우디 코리아 Q3","id":"q3","img":"assets/q3.webp","trims":[{"n":"TFSI qu. 190kW Advanced","p":6080,"body":"","disp":"TFSI qu. 190kW Advanced","codes":[],"qty":1,"ext":[["탐보라 그레이","#7E7C77"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":6080,"k":"t1"},{"n":"TFSI qu. 190kW Advanced JI","p":6118,"body":"","disp":"TFSI qu. 190kW Advanced","codes":["JI"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6118,"k":"t2"},{"n":"TFSI qu. 190kW S-line","p":6374,"body":"","disp":"TFSI qu. 190kW S-line","codes":[],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"","p2":6374,"k":"t3"},{"n":"TFSI qu. 190kW S-line BLACK EDITION","p":6472,"body":"","disp":"TFSI qu. 190kW S-line BLACK EDITION","codes":[],"qty":7,"ext":[["데이토나 그레이","#6D7175"],["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"k":"t4"},{"n":"TFSI qu. 190kW S-line Sportback 42T","p":6767,"body":"Sportback","disp":"TFSI qu. 190kW S-line","codes":["42T"],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6767,"k":"t5"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":6},{"n":"글레이셔 화이트","h":"#E9EBEB","q":5},{"n":"데이토나 그레이","h":"#6D7175","q":3},{"n":"탐보라 그레이","h":"#7E7C77","q":1},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"탱고 레드","h":"#B01B24","q":0},{"n":"아톨 블루","h":"#3A6FA0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":13},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":1}],"qty":15,"immediate":5},{"cat":"suv","name":"Q5","en":"Audi Q5","sub":"40 / 45 TFSI quattro","line":"일상과 주말의 범위를 넓히는 중형 SUV. S-line에는 어댑티브 에어 서스펜션 기본.","url":"https://www.audi.co.kr/ko/models/q5/q5-suv-2025/","label":"아우디 코리아 Q5","id":"q5","img":"assets/q5.webp","trims":[{"n":"40 TFSI qu. Advanced HEAD-UP OV","p":7078,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":["OV"],"qty":1,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":7078,"k":"t1"},{"n":"40 TFSI qu. Advanced HEAD-UP","p":7158,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":7158,"k":"t2"},{"n":"40 TFSI qu. Advanced HEAD-UP Sportback","p":7329,"body":"Sportback","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7329,"k":"t3"},{"n":"40 TFSI qu. S-line DISPLAY+21W OV","p":8107,"body":"","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":8107,"k":"t4"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback","p":8363,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8363,"k":"t5"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback OV","p":8407,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":8407,"k":"t6"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":5},{"n":"울트라 블루","h":"#3B6EA5","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":2},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"무리요 브라운","h":"#7A5238","q":3}],"qty":6,"immediate":6},{"cat":"suv","name":"Q7","en":"Audi Q7","sub":"50 TDI · 55 TFSI quattro","line":"가족과 짐을 함께 싣는 대형 SUV. 3열까지 넉넉한 공간.","url":"https://www.audi.co.kr/ko/models/q7/","label":"아우디 코리아 Q7","id":"q7","img":"assets/q7.webp","trims":[{"n":"55 TFSI qu. Premium","p":12452,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12452,"k":"t1"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":2},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"오르카 블랙","h":"#101012","q":0},{"n":"베수비우스 그레이","h":"#4E5257","q":0}],"int":[{"n":"블랙","h":"#17171B","q":3},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"코냑 브라운","h":"#9A5B32","q":0}],"qty":3,"immediate":1},{"cat":"suv","name":"Q8","en":"Audi Q8","sub":"50 TDI · 55 TFSI quattro","line":"SUV의 정점, 쿠페형 실루엣의 럭셔리 SUV.","url":"https://www.audi.co.kr/ko/models/q8/","label":"아우디 코리아 Q8","id":"q8","img":"assets/q8.webp","trims":[{"n":"50 TDI qu. Premium","p":12762,"body":"","disp":"50 TDI qu. Premium","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12762,"k":"t1"},{"n":"55 TFSI qu. Premium","p":13250,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":13250,"k":"t2"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"드래곤 오렌지","h":"#C4562A","q":0},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":4},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"사바나 베이지","h":"#C4A882","q":0}],"qty":4,"immediate":2},{"cat":"ev","name":"A6 e-tron","en":"Audi A6 e-tron","sub":"performance S-line+","line":"전기로 달라진 아우디의 얼굴. 매끈한 실루엣과 정숙한 주행.","url":"https://www.audi.co.kr/ko/models/a-6-e-tron/a6-e-tron-performance-2025/","label":"아우디 코리아 A6 e-tron","id":"a6etron","img":"assets/a6etron.webp","trims":[{"n":"performance S-line+","p":11390,"body":"","disp":"performance S-line+","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":11390,"k":"t1"}],"ext":[{"n":"마그넷 그레이","h":"#5C6066","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"플라즈마 블루","h":"#2E4E8F","q":0},{"n":"시암 베이지","h":"#CFC2A8","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0},{"n":"아르코나 화이트","h":"#F3F2EE","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"qty":1,"immediate":1},{"cat":"rs","name":"RS Q8","en":"RS Q8 performance","sub":"performance 640ps","line":"초고성능 SUV. V8 트윈터보와 RS 전용 섀시.","url":"https://www.audi.co.kr/ko/models/q8/rs-q8-suv-performance-2025/","label":"아우디 코리아 RS Q8","id":"rsq8","img":"assets/rsq8.webp","trims":[{"n":"performance","p":19692,"body":"","disp":"performance","codes":[],"qty":3,"ext":[["새틀라이트 실버","#B9BCC0"],["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙/레드","#2A1114"]],"loc":"","p2":19692,"k":"t1"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"나르도 그레이","h":"#B7B8B4","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":1},{"n":"탱고 레드","h":"#B01B24","q":0}],"int":[{"n":"블랙/레드","h":"#2A1114","q":3},{"n":"블랙","h":"#17171B","q":0},{"n":"펄 베이지","h":"#D7C8AE","q":0}],"qty":3,"immediate":1}];
+var MODELS = [{"cat":"sedan","name":"A3","en":"Audi A3","sub":"40 TFSI · 컴팩트 세단","line":"도심의 매일을 위해 다듬어진 컴팩트 세단. 처음 아우디를 고르는 분께 권하는 한 대.","url":"https://www.audi.co.kr/ko/models/A3/","label":"아우디 코리아 A3","id":"a3","img":"assets/a3.webp","trims":[{"n":"40 TFSI NP","p":4780,"body":"","disp":"40 TFSI","codes":["NP"],"qty":1,"ext":[["맨해튼 그레이","#9C9C98"]],"int":[["파치먼트 베이지","#DED3C0"]],"loc":"","p2":4780,"k":"t1","cc":1984,"bk":"sedan"},{"n":"40 TFSI Premium NP","p":5210,"body":"","disp":"40 TFSI Premium","codes":["NP"],"qty":9,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":5210,"k":"t2","cc":1984,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":4},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"맨해튼 그레이","h":"#9C9C98","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":3},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"탱고 레드","h":"#B01B24","q":0},{"n":"아톨 블루","h":"#3A6FA0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":9},{"n":"파치먼트 베이지","h":"#DED3C0","q":1},{"n":"로터 그레이","h":"#8A8D8F","q":0}],"qty":10,"immediate":2},{"cat":"sedan","name":"A5","en":"Audi A5","sub":"40 / 45 TFSI quattro","line":"낮게 흐르는 실루엣과 스포티한 균형. 운전하는 시간이 즐거운 세단.","url":"https://www.audi.co.kr/ko/models/a5/a5-saloon-2025/","label":"아우디 코리아 A5","id":"a5","img":"assets/a5.webp","trims":[{"n":"40 TFSI Advanced HEAD-UP","p":6146,"body":"","disp":"40 TFSI Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":6146,"k":"t1","cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line","p":6590,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"k":"t2","cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line IP","p":6631,"body":"","disp":"40 TFSI S-line","codes":["IP"],"qty":1,"ext":[["피르마멘트 블루","#4B5D8D"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6631,"k":"t3","cc":1984,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"피르마멘트 블루","h":"#4B5D8D","q":1},{"n":"크로노스 그레이","h":"#83868A","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":1},{"n":"아라스 레드","h":"#6E1B24","q":0}],"qty":3,"immediate":3},{"cat":"sedan","name":"A6","en":"Audi A6","sub":"40 TFSI – 55 TFSI quattro","line":"비즈니스와 가족의 시간을 함께 담는 대표 세단. 조용하고 단단한 주행.","url":"https://www.audi.co.kr/ko/models/a6/a6-sedan-2026/","label":"아우디 코리아 A6","id":"a6","img":"assets/a6.webp","trims":[{"n":"40 TFSI Comfort","p":6519,"body":"","disp":"40 TFSI Comfort","codes":[],"qty":6,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":6519,"k":"t1","cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced","p":6880,"body":"","disp":"40 TFSI Advanced","codes":[],"qty":6,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"],["펄 베이지","#D7C8AE"]],"loc":"","p2":6880,"k":"t2","cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced IP","p":6933,"body":"","disp":"40 TFSI Advanced","codes":["IP"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6933,"k":"t3","cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced DISPLAY","p":7028,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7028,"k":"t4","cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced DISPLAY IP","p":7081,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":["IP"],"qty":2,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":7081,"k":"t5","cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line","p":7330,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"","p2":7330,"k":"t6","cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line DISPLAY","p":7351,"body":"","disp":"40 TFSI S-line DISPLAY","codes":[],"qty":16,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":7478,"k":"t7","cc":1984,"bk":"sedan"},{"n":"40 TDI qu. S-line DISPLAY","p":8468,"body":"","disp":"40 TDI qu. S-line DISPLAY","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8468,"k":"t8","cc":1968,"bk":"sedan"},{"n":"45 TFSI qu. S-line DISPLAY","p":8686,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":[],"qty":63,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["미드나잇 그린","#23382F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8838,"k":"t9","cc":1984,"bk":"sedan"},{"n":"45 TFSI qu. S-line DISPLAY 9WA2","p":8807,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":["9WA2"],"qty":3,"ext":[["아스카리 블루","#2C5C9F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8807,"k":"t10","cc":1984,"bk":"sedan"},{"n":"45 TFSI qu. S-line BLACK EDITION","p":9490,"body":"","disp":"45 TFSI qu. S-line BLACK EDITION","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":9490,"k":"t11","cc":1984,"bk":"sedan"},{"n":"55 TFSI qu. S-line","p":9718,"body":"","disp":"55 TFSI qu. S-line","codes":[],"qty":7,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":9890,"k":"t12","cc":2995,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":22},{"n":"글레이셔 화이트","h":"#E9EBEB","q":65},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":2},{"n":"크로노스 그레이","h":"#83868A","q":3},{"n":"데이토나 그레이","h":"#6D7175","q":15},{"n":"아스카리 블루","h":"#2C5C9F","q":3}],"int":[{"n":"블랙","h":"#17171B","q":102},{"n":"펄 베이지","h":"#D7C8AE","q":5},{"n":"너트메그 브라운","h":"#6D4A33","q":3}],"qty":110,"immediate":12},{"cat":"sedan","name":"A8 L","en":"Audi A8","sub":"50 TDI · 55 TFSI LWB","line":"아우디의 플래그십 럭셔리 세단. 뒷자리까지 배려한 롱휠베이스.","url":"https://www.audi.co.kr/ko/models/a8/a8-l-2023/","label":"아우디 코리아 A8 L","id":"a8","img":"assets/a8.webp","trims":[{"n":"55 TFSI LWB qu. Premium","p":16830,"body":"","disp":"55 TFSI LWB qu. Premium","codes":[],"qty":2,"ext":[["세브링 블랙","#131417"],["미소스 블랙","#1B1B1E"]],"int":[["코냑 브라운","#9A5B32"],["블랙","#17171B"]],"loc":"","p2":16830,"k":"t1","cc":2995,"bk":"sedan"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"세브링 블랙","h":"#131417","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"베수비우스 그레이","h":"#4E5257","q":0},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"코냑 브라운","h":"#9A5B32","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0}],"qty":2,"immediate":1},{"cat":"suv","name":"Q3","en":"Audi Q3","sub":"TFSI qu. 190kW","line":"도심에 맞는 컴팩트 SUV. Q3와 Q3 Sportback 두 가지 실루엣.","url":"https://www.audi.co.kr/ko/models/q3/q3_2026/","label":"아우디 코리아 Q3","id":"q3","img":"assets/q3.webp","trims":[{"n":"TFSI qu. 190kW Advanced","p":6080,"body":"","disp":"TFSI qu. 190kW Advanced","codes":[],"qty":1,"ext":[["탐보라 그레이","#7E7C77"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":6080,"k":"t1","cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW Advanced JI","p":6118,"body":"","disp":"TFSI qu. 190kW Advanced","codes":["JI"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6118,"k":"t2","cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line","p":6374,"body":"","disp":"TFSI qu. 190kW S-line","codes":[],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"","p2":6374,"k":"t3","cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line BLACK EDITION","p":6472,"body":"","disp":"TFSI qu. 190kW S-line BLACK EDITION","codes":[],"qty":7,"ext":[["데이토나 그레이","#6D7175"],["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"k":"t4","cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line Sportback 42T","p":6767,"body":"Sportback","disp":"TFSI qu. 190kW S-line","codes":["42T"],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6767,"k":"t5","cc":1984,"bk":"suv"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":6},{"n":"글레이셔 화이트","h":"#E9EBEB","q":5},{"n":"데이토나 그레이","h":"#6D7175","q":3},{"n":"탐보라 그레이","h":"#7E7C77","q":1},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"탱고 레드","h":"#B01B24","q":0},{"n":"아톨 블루","h":"#3A6FA0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":13},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":1}],"qty":15,"immediate":5},{"cat":"suv","name":"Q5","en":"Audi Q5","sub":"40 / 45 TFSI quattro","line":"일상과 주말의 범위를 넓히는 중형 SUV. S-line에는 어댑티브 에어 서스펜션 기본.","url":"https://www.audi.co.kr/ko/models/q5/q5-suv-2025/","label":"아우디 코리아 Q5","id":"q5","img":"assets/q5.webp","trims":[{"n":"40 TFSI qu. Advanced HEAD-UP OV","p":7078,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":["OV"],"qty":1,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":7078,"k":"t1","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. Advanced HEAD-UP","p":7158,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":7158,"k":"t2","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. Advanced HEAD-UP Sportback","p":7329,"body":"Sportback","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7329,"k":"t3","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W OV","p":8107,"body":"","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":8107,"k":"t4","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback","p":8363,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8363,"k":"t5","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback OV","p":8407,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":8407,"k":"t6","cc":1984,"bk":"suv"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":5},{"n":"울트라 블루","h":"#3B6EA5","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":2},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"무리요 브라운","h":"#7A5238","q":3}],"qty":6,"immediate":6},{"cat":"suv","name":"Q7","en":"Audi Q7","sub":"50 TDI · 55 TFSI quattro","line":"가족과 짐을 함께 싣는 대형 SUV. 3열까지 넉넉한 공간.","url":"https://www.audi.co.kr/ko/models/q7/","label":"아우디 코리아 Q7","id":"q7","img":"assets/q7.webp","trims":[{"n":"55 TFSI qu. Premium","p":12452,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12452,"k":"t1","cc":2995,"bk":"rv7"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":2},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"오르카 블랙","h":"#101012","q":0},{"n":"베수비우스 그레이","h":"#4E5257","q":0}],"int":[{"n":"블랙","h":"#17171B","q":3},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"코냑 브라운","h":"#9A5B32","q":0}],"qty":3,"immediate":1},{"cat":"suv","name":"Q8","en":"Audi Q8","sub":"50 TDI · 55 TFSI quattro","line":"SUV의 정점, 쿠페형 실루엣의 럭셔리 SUV.","url":"https://www.audi.co.kr/ko/models/q8/","label":"아우디 코리아 Q8","id":"q8","img":"assets/q8.webp","trims":[{"n":"50 TDI qu. Premium","p":12762,"body":"","disp":"50 TDI qu. Premium","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12762,"k":"t1","cc":2967,"bk":"suv"},{"n":"55 TFSI qu. Premium","p":13250,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":13250,"k":"t2","cc":2995,"bk":"suv"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"드래곤 오렌지","h":"#C4562A","q":0},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":4},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"사바나 베이지","h":"#C4A882","q":0}],"qty":4,"immediate":2},{"cat":"ev","name":"A6 e-tron","en":"Audi A6 e-tron","sub":"performance S-line+","line":"전기로 달라진 아우디의 얼굴. 매끈한 실루엣과 정숙한 주행.","url":"https://www.audi.co.kr/ko/models/a-6-e-tron/a6-e-tron-performance-2025/","label":"아우디 코리아 A6 e-tron","id":"a6etron","img":"assets/a6etron.webp","trims":[{"n":"performance S-line+","p":11390,"body":"","disp":"performance S-line+","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":11390,"k":"t1","cc":0,"bk":"ev"}],"ext":[{"n":"마그넷 그레이","h":"#5C6066","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"플라즈마 블루","h":"#2E4E8F","q":0},{"n":"시암 베이지","h":"#CFC2A8","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0},{"n":"아르코나 화이트","h":"#F3F2EE","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"qty":1,"immediate":1},{"cat":"rs","name":"RS Q8","en":"RS Q8 performance","sub":"performance 640ps","line":"초고성능 SUV. V8 트윈터보와 RS 전용 섀시.","url":"https://www.audi.co.kr/ko/models/q8/rs-q8-suv-performance-2025/","label":"아우디 코리아 RS Q8","id":"rsq8","img":"assets/rsq8.webp","trims":[{"n":"performance","p":19692,"body":"","disp":"performance","codes":[],"qty":3,"ext":[["새틀라이트 실버","#B9BCC0"],["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙/레드","#2A1114"]],"loc":"","p2":19692,"k":"t1","cc":3996,"bk":"suv"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"나르도 그레이","h":"#B7B8B4","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":1},{"n":"탱고 레드","h":"#B01B24","q":0}],"int":[{"n":"블랙/레드","h":"#2A1114","q":3},{"n":"블랙","h":"#17171B","q":0},{"n":"펄 베이지","h":"#D7C8AE","q":0}],"qty":3,"immediate":1}];
 var KAKAO = "https://open.kakao.com/o/suwolNZi";
 var DEALER = {
   name: "박재범 과장",
@@ -1027,7 +1064,7 @@ var DEALER = {
 };
 /* 견적기 기초값 — build.py 가 work/quick-quote(긿리스 실측)에서 계산해 넣는다.
    고객용 페이지이므로 정가·세금·금리·잔가만 쓰고 내부 할인/프로모션 금액은 절대 쓰지 않는다. */
-var QC = {"acq":0.07,"evCut":1400000,"fee":100000,"bondPct":0.13,"bondBuy":0.12,"inst":{"60":5.71,"48":5.75,"36":5.75},"lease":{"a3":{"res":{"36":60,"48":54,"60":48},"rate":{"36":6.35,"48":6.2,"60":6.12}},"a5":{"res":{"36":61,"48":55,"60":49},"rate":{"36":6.34,"48":6.19,"60":6.11}},"a6":{"res":{"36":68,"48":62,"60":56},"rate":{"36":6.44,"48":6.29,"60":6.21}},"a8":{"res":{"36":57,"48":51,"60":45},"rate":{"36":7.27,"48":7.12,"60":7.04}},"q3":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.78,"48":6.63,"60":6.55}},"q5":{"res":{"36":67,"48":61,"60":55},"rate":{"36":6.76,"48":6.61,"60":6.53}},"q7":{"res":{"36":63,"48":57,"60":51},"rate":{"36":6.83,"48":6.68,"60":6.6}},"q8":{"res":{"36":63,"48":57,"60":51},"rate":{"36":6.83,"48":6.68,"60":6.6}},"a6etron":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.78,"48":6.63,"60":6.55}},"rsq8":{"res":{"36":57,"48":51,"60":45},"rate":{"36":6.83,"48":6.68,"60":6.6}}},"ev":["a6etron"]};
+var QC = {"acq":0.07,"evCut":1400000,"fee":100000,"bondPct":0.13,"bondBuy":0.12,"bond":{"_설명":"자동차 등록 공채(도시철도채권·지역개발채권) 매입률 + 즉시매도 할인율. build.py 가 이 파일을 읽어 DATA.bond 로 넣는다. 매일 동기화 때 이 파일의 base_date/rates 를 갱신하고 build.py 를 다시 돌리면 1초 재고·견적(quote)과 개인 홈페이지(audi_seocho)가 함께 최신값으로 바뀐다.","base_date":"2026-10-22","checked_at":"2026-12-06","source":"국가법령정보센터 현행 자치법규(서울·부산·대구·인천·경기·울산·세종·대전·제주 조례 별표) · 굿리스(goodls.co.kr) 서울 매입률 12% 실측 대조","basis":"비사업용 승용(승차정원 6인승 이하) 신규등록 · 취득세 과세표준 = 최종차량가 ÷ 1.1","discount":{"lease":0.13,"installment":0.16,"note":"굿리스 공채할인 기본값(리스 13% · 할부 16%). 공채를 즉시매도할 때의 할인율로, 공채 부담액 = 매입액 × 이 비율."},"rates":{"서울":{"bond":"도시철도공채","small":0.0,"mid":0.12,"large":0.2,"suv":0.05,"rv7_fixed":390000,"ev":0.12,"ev_credit":2500000,"confidence":"확인","memo":"소형(1,000~1,600cc) 2028-12-31까지 면제 · 중형 12% · 2,000cc 이상 20% · 다목적형(SUV) 5% · 7인승 이상 39만원 정액. 굿리스 서울 12% 실측 일치"},"경기":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 초과 8% · 2,000cc 초과 12% · 5,000원 미만 절사 · 전기차 면제"},"인천":{"bond":"지역개발채권","small":0.0,"mid":0.0,"large":0.05,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"2,000cc 이상 일반형만 5%, 나머지는 2026-12-31까지 면제"},"부산":{"bond":"도시철도채권","small":0.0,"mid":0.0,"large":0.0,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"비사업용 신규등록 전부 면제(2026-12-31까지)"},"대구":{"bond":"도시철도채권","small":0.0,"mid":0.0,"large":0.05,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"2,000cc 이상 5%, 나머지 2029-12-31까지 면제"},"대전":{"bond":"지역개발채권","small":0.0,"mid":0.04,"large":0.05,"suv":0.04,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 4% · 2,000cc 이상 5%"},"세종":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 8% · 2,000cc 이상 12%"},"울산":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 8% · 2,000cc 이상 12%"},"광주":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 초과 8% · 2,000cc 초과 12% (조례 원문 재확인 필요)"},"강원":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"충북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"충남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"전북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"전남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 초과 8% · 2,000cc 초과 12% (조례 원문 재확인 필요)"},"경북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"경남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"제주":{"bond":"지역개발채권","small":0.0,"mid":0.0,"large":0.0,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"비사업용 신규등록 매입 면제(2026-12-31까지)"}},"mileage":{"_설명":"약정거리별 최대잔가 보정(%p). 2026-12-06 굿리스 실측(A3 40 TFSI 60개월 · 하나캐피탈) → 10,000km 49% / 20,000km 48% / 30,000km 44%. 20,000km 기준값에 이 보정을 더한다.","10000":1.0,"20000":0.0,"30000":-4.0},"auto_tax":{"_설명":"자동차세를 리스료에 포함할 때 월 부담 = 배기량 × 200원 × 1.3(지방교육세) ÷ 12. A3 1,984cc 실측 +43,000원/월과 일치","per_cc_year":200,"edu_rate":1.3},"deposit_credit":{"_설명":"보증금을 넣으면 월 납입금이 줄어드는 비율(실측). A3 60개월 하나캐피탈: 보증금 4,150,000원 → 월 19,500원 할인(574,300 → 554,800), 8,310,000원 → 39,100원 할인. 금리에 비례하므로 연금리 × 0.92 로 계산한다.","rate_factor":0.92}},"min":{"60":20,"48":25,"36":30},"inst":{"60":5.71,"48":5.75,"36":5.75},"lease":{"a3":{"res":{"36":60,"48":54,"60":48},"rate":{"36":6.35,"48":6.2,"60":6.12}},"a5":{"res":{"36":61,"48":55,"60":49},"rate":{"36":6.34,"48":6.19,"60":6.11}},"a6":{"res":{"36":68,"48":62,"60":56},"rate":{"36":6.44,"48":6.29,"60":6.21}},"a8":{"res":{"36":57,"48":51,"60":45},"rate":{"36":7.27,"48":7.12,"60":7.04}},"q3":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.78,"48":6.63,"60":6.55}},"q5":{"res":{"36":67,"48":61,"60":55},"rate":{"36":6.76,"48":6.61,"60":6.53}},"q7":{"res":{"36":63,"48":57,"60":51},"rate":{"36":6.83,"48":6.68,"60":6.6}},"q8":{"res":{"36":63,"48":57,"60":51},"rate":{"36":6.83,"48":6.68,"60":6.6}},"a6etron":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.78,"48":6.63,"60":6.55}},"rsq8":{"res":{"36":57,"48":51,"60":45},"rate":{"36":6.83,"48":6.68,"60":6.6}}},"ev":["a6etron"]};
 
 /* ---------------- state ---------------- */
 var S = {
@@ -1035,9 +1072,10 @@ var S = {
   model:"", trim:"", ext:"", int:"",
   pay:"", tdModel:"", tdDate:"", tdTime:"", memo:"",
   qcModel:"", qcTrim:"", qcTerm:"60", qcDown:"0",
+  qcDep:"0", qcDepFix:"", qcRes:"", qcDisc:"", qcRegion:"서울",
   photos:[]
 };
-var KEYS = ["name","phone","plate","car","year","km","model","trim","ext","int","pay","tdModel","tdDate","tdTime","memo","qcModel","qcTrim","qcTerm","qcDown"];
+var KEYS = ["name","phone","plate","car","year","km","model","trim","ext","int","pay","tdModel","tdDate","tdTime","memo","qcModel","qcTrim","qcTerm","qcDown","qcDep","qcDepFix","qcRes","qcDisc","qcRegion"];
 
 function load(){
   KEYS.forEach(function(k){
@@ -1299,22 +1337,54 @@ function qcCar(){
   var d = qcDefaultCar() || { m: MODELS[0], t: MODELS[0].trims[0] };
   return d;
 }
+function qcBondOf(base, m, t){
+  var cfg = QC.bond || {}, rates = cfg.rates || {};
+  var r = rates[S.qcRegion || "서울"] || rates["서울"] || {};
+  var kind = (t && t.bk) || ((m && m.cat === "ev") ? "ev" : ((m && m.cat === "suv") ? "suv" : "sedan"));
+  var cc = (t && t.cc) || (m && m.cc) || 0;
+  var taxBase = base / 1.1, buy;
+  if (kind === "rv7" && r.rv7_fixed != null){
+    buy = r.rv7_fixed;
+  } else {
+    var pct = kind === "ev" ? (r.ev != null ? r.ev : (r.mid || 0))
+            : kind === "suv" ? (r.suv != null ? r.suv : (r.mid || 0))
+            : (cc >= 2000 ? (r.large || 0) : (cc >= 1600 ? (r.mid || 0) : (r.small || 0)));
+    buy = taxBase * (pct || 0);
+    if (kind === "ev" && r.ev_credit) buy = Math.max(0, buy - r.ev_credit);
+  }
+  var disc = ((cfg.discount || {})[S.pay === "리스" ? "lease" : "installment"]);
+  if (typeof disc !== "number") disc = 0.13;
+  return Math.round(buy * disc / 10) * 10;
+}
+function qcLeaseRange(m, term){
+  var ls = (QC.lease || {})[m.id] || { res:{}, rate:{} };
+  var mx = (ls.res || {})[String(term)] || 50;
+  var mn = (QC.min || {})[String(term)] || 20;
+  return { min: mn, max: mx };
+}
 function qcCompute(){
   var c = qcCar(), m = c.m, t = c.t;
-  var base = (t.p || 0) * 10000;
+  var discMan = Math.max(0, Math.min(parseFloat(S.qcDisc) || 0, (t.p || 0)));
+  var base = Math.max(0, ((t.p || 0) - discMan) * 10000);
   var ev = (QC.ev || []).indexOf(m.id) >= 0;
   var acqRaw = Math.floor(base / 1.1 * QC.acq / 10) * 10;
   var cut = ev ? Math.min(acqRaw, QC.evCut) : 0;
   var acq = Math.max(0, acqRaw - cut);
-  var bond = Math.round(base / 1.1 * QC.bondBuy * QC.bondPct / 10) * 10;
+  var bond = qcBondOf(base, m, t);
   var fee = QC.fee || 0;
   var cost = base + acq + fee;
   var term = parseInt(S.qcTerm || "60", 10);
   var dp = Math.max(0, Math.min(60, parseFloat(S.qcDown) || 0));
   var downWon = Math.min(base, Math.round(base * dp / 100 / 10000) * 10000);
+  var depPct = Math.max(0, Math.min(50, parseFloat(S.qcDep) || 0));
+  var depWon = (S.qcDepFix !== "" && S.qcDepFix != null)
+    ? Math.min(base, Math.round((parseFloat(S.qcDepFix) || 0) * 10000 / 10000) * 10000)
+    : Math.round(base * depPct / 100 / 10000) * 10000;
   var q = { m:m, t:t, base:base, ev:ev, cut:cut, acq:acq, bond:bond, fee:fee, cost:cost,
             term:term, downPct:dp, downWon:downWon, pay:(S.pay || ""), res:0, rv:0, rate:0,
-            monthly:0, init:0, total:0, stamp:0, principal:0 };
+            monthly:0, init:0, total:0, stamp:0, principal:0,
+            discMan:discMan, discWon:Math.round(discMan * 10000), priceMsrp:(t.p || 0) * 10000,
+            depPct:depPct, depWon:depWon, depCut:0, resMin:0, resMax:0, region:(S.qcRegion || "서울") };
   if(q.pay === "현금"){ q.total = cost + bond; return q; }
   if(q.pay === "할부"){
     q.principal = Math.max(0, base - downWon);
@@ -1323,13 +1393,16 @@ function qcCompute(){
     q.monthly = Math.round(annuity(q.principal, q.rate, term) / 100) * 100;
     q.init = downWon + acq + bond + fee + q.stamp;
   } else if(q.pay === "리스" || q.pay === "장기렌트"){
+    var rg = qcLeaseRange(m, term);
+    q.resMin = rg.min; q.resMax = rg.max;
+    q.res = (S.qcRes === "" || S.qcRes == null) ? rg.max : Math.max(rg.min, Math.min(rg.max, parseFloat(S.qcRes) || rg.max));
     var ls = (QC.lease || {})[m.id] || { res:{}, rate:{} };
-    q.res = (ls.res || {})[String(term)] || 0;
     q.rate = (ls.rate || {})[String(term)] || 0;
     q.rv = Math.round(base * q.res / 100);
     q.principal = Math.max(0, cost - downWon);
-    q.monthly = Math.round(balloon(q.principal, q.rv, q.rate, term) / 100) * 100;
-    q.init = downWon + bond;
+    q.depCut = Math.round(depWon * (q.rate / 100 / 12) * 0.92 / 100) * 100;
+    q.monthly = Math.max(0, Math.round(balloon(q.principal, q.rv, q.rate, term) / 100) * 100 - q.depCut);
+    q.init = downWon + bond + depWon;
   }
   q.total = q.monthly * term;
   return q;
@@ -1340,8 +1413,10 @@ function qcSummary(){
   var q = qcCompute();
   var s = "견적 " + S.pay;
   if(S.pay !== "현금") s += " " + q.term + "개월·선수금 " + pctText(q.downPct);
+  if(S.pay === "리스" || S.pay === "장기렌트") s += "·보증금 " + pctText(q.depPct) + "·잔존가치 " + q.res + "%";
+  if(q.discMan) s += "·할인 " + man(q.discMan) + "만원";
   s += " · " + (S.pay === "현금" ? "총 " + won(q.total) : "월 " + won(q.monthly));
-  return s + " (공식 정가 기준)";
+  return s + " (공식 정가·" + q.region + " 등록 기준)";
 }
 function qcRow(k, v, hi){ return '<div class="qc-row' + (hi ? ' hi' : '') + '"><span>' + k + '</span><b>' + v + '</b></div>'; }
 function paintQuote(skipWon){
@@ -1384,36 +1459,97 @@ function paintQuote(skipWon){
     wEl.value = q.downWon ? String(Math.round(q.downWon / 10000)) : "";
   }
 
+  /* 보증금 · 잔존가치 · 할인금액 · 등록지역 */
+  var depW = document.getElementById("qcDepWrap"), resW = document.getElementById("qcResWrap");
+  var isLease = (q.pay === "리스" || q.pay === "장기렌트");
+  if(depW) depW.className = "qc-opt" + (isLease ? "" : " off");
+  if(resW) resW.className = "qc-opt" + (isLease ? "" : " off");
+  var depV = document.getElementById("qcDepV");
+  if(depV) depV.innerHTML = pctText(q.depPct) + (q.depWon ? '<em>' + won(q.depWon) + '</em>' : '');
+  [].forEach.call(document.querySelectorAll("#qcDepChips button"), function(b){
+    b.setAttribute("aria-pressed", Math.abs(parseFloat(b.getAttribute("data-dep")) - q.depPct) < 0.05 ? "true" : "false");
+  });
+  var dRng = document.getElementById("qcDepRange");
+  if(dRng && document.activeElement !== dRng) dRng.value = Math.round(q.depPct);
+  var dWon = document.getElementById("qcDepWon");
+  if(dWon && document.activeElement !== dWon) dWon.value = q.depWon ? String(Math.round(q.depWon / 10000)) : "";
+  var resV = document.getElementById("qcResV");
+  if(resV) resV.innerHTML = isLease ? (q.res + "%" + (won(q.rv) ? '<em>' + won(q.rv) + '</em>' : '')) : "—";
+  var rChips = document.getElementById("qcResChips");
+  if(rChips && isLease){
+    var need = [];
+    for(var rv = q.resMin; rv <= q.resMax; rv += 5) need.push(rv);
+    if(need.indexOf(q.resMax) < 0) need.push(q.resMax);
+    var sig = need.join(",");
+    if(rChips.getAttribute("data-sig") !== sig){
+      rChips.innerHTML = need.map(function(v){
+        return '<button type="button" data-res="' + v + '" aria-pressed="' + (v === q.res ? "true" : "false") + '">' + v + '%</button>';
+      }).join("");
+      rChips.setAttribute("data-sig", sig);
+    }
+    [].forEach.call(rChips.querySelectorAll("button"), function(b){
+      b.setAttribute("aria-pressed", String(parseFloat(b.getAttribute("data-res")) === q.res));
+    });
+    var rRng = document.getElementById("qcResRange");
+    if(rRng){ rRng.min = q.resMin; rRng.max = q.resMax; if(document.activeElement !== rRng) rRng.value = q.res; }
+  }
+  var discV = document.getElementById("qcDiscV");
+  if(discV) discV.innerHTML = q.discMan ? (man(q.discMan) + '만원') : '0원';
+  var discWon = document.getElementById("qcDiscWon");
+  if(discWon && document.activeElement !== discWon) discWon.value = q.discMan ? String(q.discMan) : "";
+  var rsel = document.getElementById("qcRegion");
+  if(rsel){
+    if(!rsel.getAttribute("data-built")){
+      rsel.innerHTML = Object.keys((QC.bond && QC.bond.rates) || {}).map(function(k){ return '<option value="' + k + '">' + k + '</option>'; }).join("");
+      rsel.setAttribute("data-built", "1");
+    }
+    if(rsel.value !== q.region) rsel.value = q.region;
+  }
+  var rv2 = document.getElementById("qcRegionV");
+  if(rv2) rv2.textContent = q.region;
+  var bnote = document.getElementById("qcBondNote");
+  if(bnote){
+    var rr = ((QC.bond && QC.bond.rates) || {})[q.region] || {};
+    bnote.innerHTML = (rr.bond || "공채") + " 매입률 기준 · 공채 " + won(q.bond) +
+      ((QC.bond && QC.bond.base_date) ? ' <span class="dim">(' + QC.bond.base_date + ' 기준)</span>' : '');
+  }
+
   var res = document.getElementById("qcRes"), head, sub, rows = [], basis = "";
   if(q.pay === "현금"){
     head = '<div class="qc-top"><p class="k">예상 총 구매액</p><p class="v">' + man(q.total) + '<span>원</span></p></div>';
     sub = "차량가 · 취득세 · 등록 부대비용 · 공채 매입을 합한 금액";
     rows.push(qcRow("공식 정가", man(c.t.p) + "만원"));
+    if(q.discMan) rows.push(qcRow("할인금액", "−" + man(q.discMan) + "만원"));
     rows.push(qcRow("취득세", won(q.acq) + (q.ev ? " (140만원 감면)" : "")));
     rows.push(qcRow("등록 부대비용", won(q.fee)));
-    rows.push(qcRow("공채 매입", won(q.bond)));
+    rows.push(qcRow("공채 매입 (" + q.region + ")", won(q.bond)));
     rows.push(qcRow("예상 총 구매액", won(q.total), true));
     basis = "취득세 7%(공급가액 기준) · 전기차 140만원 감면 · 부대비용 10만원 · 공채 매입 포함";
   } else if(q.pay === "할부"){
     head = '<div class="qc-top"><p class="k">예상 월 납입금</p><p class="v">' + man(q.monthly) + '<span>원</span></p></div>';
     sub = q.term + "개월 · 선수금 " + pctText(q.downPct) + " (" + won(q.downWon) + ")";
     rows.push(qcRow("공식 정가", man(c.t.p) + "만원"));
+    if(q.discMan) rows.push(qcRow("할인금액", "−" + man(q.discMan) + "만원"));
     rows.push(qcRow("선수금", pctText(q.downPct) + " · " + won(q.downWon)));
     rows.push(qcRow("할부원금", won(q.principal)));
     rows.push(qcRow("취득세", won(q.acq)));
     rows.push(qcRow("인지세", q.stamp ? won(q.stamp) : "해당 없음"));
-    rows.push(qcRow("공채 매입", won(q.bond)));
+    rows.push(qcRow("공채 매입 (" + q.region + ")", won(q.bond)));
     rows.push(qcRow("초기 납입 예상", won(q.init)));
     rows.push(qcRow("월 납입 예상", won(q.monthly), true));
     basis = "할부 금리 연 " + q.rate + "% 기준 · 취득세·공채·인지세는 초기 납입에 포함";
   } else if(q.pay === "리스" || q.pay === "장기렌트"){
     head = '<div class="qc-top"><p class="k">예상 월 납입금</p><p class="v">' + man(q.monthly) + '<span>원</span></p></div>';
-    sub = q.term + "개월 · 잔가 " + q.res + "% · 선수금 " + pctText(q.downPct) + " (" + won(q.downWon) + ")";
+    sub = q.term + "개월 · 잔존가치 " + q.res + "%" + (q.depWon ? " · 보증금 " + pctText(q.depPct) : "") + " · 선수금 " + pctText(q.downPct);
     rows.push(qcRow("공식 정가", man(c.t.p) + "만원"));
+    if(q.discMan) rows.push(qcRow("할인금액", "−" + man(q.discMan) + "만원"));
     rows.push(qcRow("취득원가", won(q.cost)));
     rows.push(qcRow("취득세", won(q.acq)));
     rows.push(qcRow("선수금", pctText(q.downPct) + " · " + won(q.downWon)));
-    rows.push(qcRow("잔가 (" + q.res + "%)", won(q.rv)));
+    rows.push(qcRow("보증금", q.depWon ? pctText(q.depPct) + " · " + won(q.depWon) : "없음"));
+    if(q.depCut) rows.push(qcRow("보증금 할인", "−" + won(q.depCut) + " /월"));
+    rows.push(qcRow("잔존가치 (" + q.res + "%)", won(q.rv)));
+    rows.push(qcRow("공채 매입 (" + q.region + ")", won(q.bond)));
     rows.push(qcRow("초기 납입 예상", won(q.init)));
     rows.push(qcRow("월 납입 예상", won(q.monthly), true));
     basis = q.pay === "리스"
@@ -1459,6 +1595,49 @@ function paintQuote(skipWon){
     S.qcDown = String(Math.round(pct * 10000) / 10000); save("qcDown");
     paintQuote(true); render();
   });
+
+  /* 보증금 */
+  var depChips = document.getElementById("qcDepChips");
+  if(depChips) depChips.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-dep]"); if(!b) return;
+    S.qcDep = b.getAttribute("data-dep"); S.qcDepFix = "";
+    save("qcDep"); save("qcDepFix"); paintQuote(); render();
+  });
+  var dR = document.getElementById("qcDepRange");
+  if(dR) dR.addEventListener("input", function(){
+    S.qcDep = String(dR.value); S.qcDepFix = "";
+    save("qcDep"); save("qcDepFix"); paintQuote(); render();
+  });
+  var dW = document.getElementById("qcDepWon");
+  if(dW) dW.addEventListener("input", function(){
+    var n = parseInt(String(dW.value).replace(/[^0-9]/g, ""), 10) || 0;
+    var q0 = qcCompute();
+    var pct = q0.base ? Math.min(50, n * 10000 / q0.base * 100) : 0;
+    S.qcDepFix = String(n); S.qcDep = String(Math.round(pct * 100) / 100);
+    save("qcDep"); save("qcDepFix"); paintQuote(true); render();
+  });
+  /* 잔존가치 */
+  var resChips = document.getElementById("qcResChips");
+  if(resChips) resChips.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-res]"); if(!b) return;
+    S.qcRes = b.getAttribute("data-res"); save("qcRes"); paintQuote(); render();
+  });
+  var rR = document.getElementById("qcResRange");
+  if(rR) rR.addEventListener("input", function(){
+    S.qcRes = String(rR.value); save("qcRes"); paintQuote(); render();
+  });
+  /* 할인금액 */
+  var disW = document.getElementById("qcDiscWon");
+  if(disW) disW.addEventListener("input", function(){
+    var n = parseInt(String(disW.value).replace(/[^0-9]/g, ""), 10) || 0;
+    var tp = (qcCompute().t || {}).p || 0;
+    S.qcDisc = String(Math.min(n, tp)); save("qcDisc"); paintQuote(true); render();
+  });
+  /* 등록지역 */
+  var regS = document.getElementById("qcRegion");
+  if(regS) regS.addEventListener("change", function(){
+    S.qcRegion = regS.value || "서울"; save("qcRegion"); paintQuote(); render();
+  });
 })();
 
 /* ---------------- note ---------------- */
@@ -1498,6 +1677,12 @@ function noteText(){
   if(S.pay && S.pay !== "현금"){
     L.push("· 기간/선수금: " + q.term + "개월 · 선수금 " + pctText(q.downPct) + " (" + won(q.downWon) + ")");
   }
+  if(S.pay === "리스" || S.pay === "장기렌트"){
+    L.push("· 보증금: " + pctText(q.depPct) + " (" + won(q.depWon) + ")");
+    L.push("· 잔존가치: " + q.res + "% (" + won(q.rv) + ")");
+  }
+  if(q.discMan) L.push("· 할인금액: " + man(q.discMan) + "만원 (협의 반영)");
+  L.push("· 등록지역/공채: " + q.region + " · " + won(q.bond));
   L.push("· 예상 취등록세: " + won(q.acq) + (q.ev ? " (전기차 140만원 감면 반영)" : ""));
   if(S.pay === "현금"){
     L.push("· 예상 총 구매액: " + won(q.total) + " (공채 매입·부대비용 포함)");
@@ -1532,7 +1717,7 @@ function noteRows(){
       : '<span class="dim">날짜·시간·차종</span>']);
   var qq = qcCompute();
   rows.push(['견적·금융', (S.pay
-      ? '<b>'+esc(S.pay)+'</b>' + (S.pay !== "현금" ? ' <span class="dim">· '+qq.term+'개월 · 선수금 '+esc(pctText(qq.downPct))+'</span>' : '')
+      ? '<b>'+esc(S.pay)+'</b>' + (S.pay !== "현금" ? ' <span class="dim">· '+qq.term+'개월 · 선수금 '+esc(pctText(qq.downPct))+(qq.pay === "리스" || qq.pay === "장기렌트" ? ' · 보증금 '+esc(pctText(qq.depPct))+' · 잔존 '+qq.res+'%' : '')+(qq.discMan ? ' · 할인 '+man(qq.discMan)+'만' : '')+'</span>' : '')
         + '<br>' + (S.pay === "현금" ? '총 <b>'+won(qq.total)+'</b> <span class="dim">예상</span>'
                                        : '월 <b>'+won(qq.monthly)+'</b> <span class="dim">예상</span>')
         + (S.memo? '<br><span class="dim">'+esc(S.memo)+'</span>' : '')
