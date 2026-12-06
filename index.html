@@ -120,15 +120,19 @@ h1,h2,h3,h4,p{margin:0}
   display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .25s var(--ease),background .25s}
 .hero-btns .btn:active{transform:scale(.985)}
 .btn-light{background:#fff;color:#141416}
-/* 모바일 첫 화면: 이름·문구·버튼 3개(내 아우디 고르기 / 전화 상담 / e명함 다운로드)가
-   한 줄에 들어오고 아래로 처지지 않도록 간격을 조인다. */
+/* 문구 두 벌: 넓은 화면(d-only)은 지점명 + 긴 제목, 모바일(m-only)은 한 줄 요약 + 짧은 제목 */
+.m-only{display:none}
+/* 모바일 첫 화면: 영상 위쪽·중앙을 비우고, 문구와 버튼 3개(내 아우디 고르기 / 전화 상담 /
+   e명함 다운로드)는 하단 흰색 퀵독 바로 위에 앉힌다. */
 @media (max-width:759px){
-  .hero-copy{top:54px;bottom:auto;padding:0 16px}
-  .hero-tag{margin-bottom:8px;font-size:10px;letter-spacing:.2em}
-  .hero-name{margin:-2px 0 8px;font-size:16px}
-  .hero h1{font-size:clamp(1.58rem,6.5vw,1.92rem);line-height:1.07;letter-spacing:-.04em}
-  .hero p.sub{margin-top:7px;font-size:11.5px;line-height:1.45;opacity:.92}
-  .hero-btns{margin-top:11px;gap:6px;flex-wrap:nowrap}
+  .hero-copy{top:auto;bottom:0;padding:0 16px 46px}
+  .d-only{display:none}
+  .m-only{display:inline}
+  .hero-tag{margin-bottom:7px;font-size:10px;letter-spacing:.18em}
+  .hero-name{display:none}
+  .hero h1{font-size:clamp(1.5rem,6.2vw,1.82rem);line-height:1.08;letter-spacing:-.04em}
+  .hero p.sub{display:none}
+  .hero-btns{margin-top:10px;gap:6px;flex-wrap:nowrap}
   .hero-btns .btn{flex:1 1 0;min-width:0;height:38px;padding:0 5px;font-size:11.6px;letter-spacing:-.04em;gap:0;white-space:nowrap}
   .hero-btns .btn svg{display:none}
   .hero-btns .btn-light{order:0}
@@ -144,6 +148,13 @@ h1,h2,h3,h4,p{margin:0}
 .hero.playing .hero-fs{top:116px}
 .hero-fs:active{transform:scale(.94);background:rgba(10,10,12,.62)}
 .hero-fs svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* 영상 인디케이터 — F1 • A6, 영상 중앙은 절대 가리지 않게 아주 작게 */
+.hero-dots{position:absolute;right:29px;top:169px;z-index:3;display:flex;gap:5px;pointer-events:none;
+  opacity:0;transition:opacity .4s var(--ease),top .2s var(--ease)}
+.hero.playing .hero-dots{opacity:1}
+.hero-dots i{display:block;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.40);
+  transition:background .35s,transform .35s}
+.hero-dots i.on{background:#fff;transform:scale(1.2)}
 /* 라이트박스 모달 */
 .vmod{position:fixed;inset:0;z-index:200;display:none}
 .vmod.open{display:block}
@@ -171,7 +182,12 @@ h1,h2,h3,h4,p{margin:0}
 .vmod-snd .i-on{display:none}
 .vmod-snd[aria-pressed="true"] .i-on{display:block}
 .vmod-snd[aria-pressed="true"] .i-off{display:none}
-@media (max-width:759px){.vmod-box{width:100vw}}
+.vmod-dots{position:absolute;left:0;right:0;bottom:14px;z-index:1;display:flex;justify-content:center;gap:6px;
+  pointer-events:none;opacity:0;transition:opacity .34s .12s}
+.vmod.in .vmod-dots{opacity:1}
+.vmod-dots i{display:block;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.34);transition:background .3s}
+.vmod-dots i.on{background:#fff}
+@media (max-width:759px){.vmod-box{width:100vw}.vmod-dots{bottom:10px}}
 @media (hover:none){.hero{cursor:pointer}}
 
 /* ---------- quickbar ---------- */
@@ -682,9 +698,11 @@ footer b{color:var(--muted);font-weight:600}
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <img class="hero-anim" src="assets/hero-loop.webp" alt="아우디 F1 2026 주행 장면">
-  <video id="heroVideo" muted loop playsinline autoplay preload="auto">
+  <!-- 한 편이 끝나면 다음 편(F1 → A6)으로 넘어간다. 재생 목록·전환은 아래 스크립트가 맡는다. -->
+  <video id="heroVideo" muted playsinline autoplay preload="auto" poster="assets/poster.jpg">
     <source src="assets/hero-video.mp4" type="video/mp4">
   </video>
+  <div class="hero-dots" id="heroDots" aria-hidden="true"></div>
   <button class="hero-fs" id="heroFs" type="button" aria-label="영상 전체 화면으로 보기" title="영상 전체 화면으로 보기">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
   </button>
@@ -694,10 +712,10 @@ footer b{color:var(--muted);font-weight:600}
   </button>
   <div class="hero-copy">
     <div class="inner">
-      <p class="hero-tag">KCC오토리움 · 아우디 서초전시장</p>
+      <p class="hero-tag"><span class="d-only">KCC오토리움 · 아우디 서초전시장</span><span class="m-only">박재범 과장 · 아우디 서초전시장</span></p>
       <p class="hero-name">박재범 <b>과장</b><span>PARK JAE BUM</span></p>
-      <h1>F1 트랙에서 검증한 기술,<br><b>도로 위의 아우디</b></h1>
-      <p class="sub">서울 서초구 반포대로 81 · 12월 프로모션 상담 · 당일 시승 가능</p>
+      <h1><span class="d-only">F1 트랙에서 검증한 기술,<br><b>도로 위의 아우디</b></span><span class="m-only">F1에서 검증한 기술,<br><b>도로 위의 아우디</b></span></h1>
+      <p class="sub d-only">서울 서초구 반포대로 81 · 12월 프로모션 상담 · 당일 시승 가능</p>
       <div class="hero-btns">
         <a class="btn btn-light" href="#garage">내 아우디 고르기</a>
         <a class="btn btn-glass" href="tel:010-3080-4241">
@@ -1324,9 +1342,10 @@ footer b{color:var(--muted);font-weight:600}
   <figure class="vmod-stage">
     <div class="vmod-box">
       <img src="assets/hero-loop.webp" alt="" aria-hidden="true">
-      <video id="vmodVideo" playsinline preload="none" loop poster="assets/poster.jpg">
+      <video id="vmodVideo" playsinline preload="none" poster="assets/poster.jpg">
         <source src="assets/hero-video.mp4" type="video/mp4">
       </video>
+      <div class="vmod-dots" id="vmodDots" aria-hidden="true"></div>
     </div>
   </figure>
   <div class="vmod-tools">
@@ -1398,26 +1417,86 @@ function toast(msg){
   toastT = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
 }
 
-/* ---------------- hero video ---------------- */
+/* ---------------- hero video: F1 → A6 연속 재생 ----------------
+   두 편을 순서대로 자동 전환하고, 마지막 편이 끝나면 처음으로 돌아온다.
+   소리 상태(무음/소리)는 영상이 바뀌어도 그대로 이어진다. */
+var HERO_LIST = ["assets/hero-video.mp4", "assets/hero-a6.mp4"];
+var HERO_POSTER = ["assets/poster.jpg", "assets/a6-poster-720.jpg"];
+
+/* <video> 하나로 재생 목록을 돌린다. 끝나면 다음 편을 같은 요소에 물려 이어 재생. */
+function HeroPlaylist(v, list, posters, hooks){
+  var P = { i: 0 };
+  P.src = function(){ return list[P.i]; };
+  function play(){
+    var pr = v.play();
+    if(pr && pr.catch) pr.catch(function(){
+      /* 소리를 켠 채로 넘어갈 때 브라우저가 막으면, 음소거로라도 이어서 재생한다 */
+      if(!v.muted){
+        v.muted = true;
+        if(hooks && hooks.muted) hooks.muted();
+        var q = v.play(); if(q && q.catch) q.catch(function(){});
+      }
+    });
+  }
+  P.play = play;
+  P.load = function(i, autoplay){
+    P.i = ((i % list.length) + list.length) % list.length;
+    if(posters && posters[P.i]) v.setAttribute("poster", posters[P.i]);
+    try{ v.src = list[P.i]; }catch(e){}
+    if(autoplay) play();
+    if(hooks && hooks.change) hooks.change(P.i);
+  };
+  P.next = function(){ P.load(P.i + 1, true); };
+  return P;
+}
+
+/* 인디케이터 점(• •) 생성·갱신 */
+function heroDots(el, n){
+  if(!el) return function(){};
+  for(var k = 0; k < n; k++) el.appendChild(document.createElement("i"));
+  return function(i){
+    for(var k = 0; k < el.children.length; k++) el.children[k].className = (k === i ? "on" : "");
+  };
+}
+
+/* 다음 편은 미리 받아 두어 전환 순간 멈춤을 줄인다. 아이폰은 동시에 두 <video> 를
+   두면 재생이 막히는 경우가 있어 화면 없이 캐시만 데운다. */
+var _warmed = {};
+function warmVideo(url){
+  if(!url || _warmed[url] || !window.fetch) return;
+  _warmed[url] = 1;
+  /* 미니앱처럼 외부 요청이 막힌 화면에서는 조용히 실패한다 */
+  try{ var f = fetch(url, {cache: "force-cache"}); if(f && f.catch) f.catch(function(){}); }catch(e){}
+}
+
+/* ---------------- 히어로 영상 ---------------- */
+var heroPl = null;
 (function(){
   var v = document.getElementById("heroVideo");
   var hero = document.getElementById("top");
   if(!v || !hero) return;
+  var paintHeroDots = heroDots(document.getElementById("heroDots"), HERO_LIST.length);
+  paintHeroDots(0);
   /* video가 실제로 재생을 시작하면 위로 페이드인. iOS WKWebView처럼 video를
      재생하지 못하는 환경에서는 영원히 opacity:0 이라 hero-loop.webp(움직이는 배경)가 보인다. */
   v.addEventListener("playing", function(){ hero.classList.add("playing"); });
-  v.addEventListener("error", function(){ hero.classList.add("novideo"); });
+  v.addEventListener("error", function(){
+    /* A6만 없는 경우엔 F1으로 되돌리고, F1부터 안 되면 움직이는 배경으로 대체 */
+    if(heroPl && heroPl.i > 0){ heroPl.load(0, true); return; }
+    hero.classList.add("novideo");
+  });
   setTimeout(function(){ if(v.readyState === 0){ hero.classList.add("novideo"); } }, 3500);
   var p = v.play(); if(p && p.catch) p.catch(function(){});
 
   /* 소리 토글: 브라우저 자동재생 정책 때문에 무음으로 시작하고, 누를 때만 소리를 켠다. */
   var snd = document.getElementById("heroSnd");
+  function label(on){
+    if(!snd) return;
+    snd.setAttribute("aria-pressed", on ? "true" : "false");
+    snd.setAttribute("aria-label", on ? "영상 소리 끄기" : "영상 소리 켜기");
+    snd.setAttribute("title", on ? "영상 소리 끄기" : "영상 소리 켜기");
+  }
   if(snd){
-    var label = function(on){
-      snd.setAttribute("aria-pressed", on ? "true" : "false");
-      snd.setAttribute("aria-label", on ? "영상 소리 끄기" : "영상 소리 켜기");
-      snd.setAttribute("title", on ? "영상 소리 끄기" : "영상 소리 켜기");
-    };
     v.addEventListener("volumechange", function(){ label(!v.muted && v.volume > 0); });
     snd.addEventListener("click", function(){
       var turnOn = v.muted || v.volume === 0;
@@ -1429,6 +1508,19 @@ function toast(msg){
       label(turnOn);
     });
   }
+
+  /* F1 → A6 → F1 … 한 편이 끝나면 다음 편으로 (음소거 여부 유지) */
+  heroPl = HeroPlaylist(v, HERO_LIST, HERO_POSTER, {
+    change: function(i){ paintHeroDots(i); },
+    muted: function(){ label(false); }
+  });
+  v.addEventListener("ended", function(){ heroPl.next(); });
+
+  /* 65%쯤 지나면 다음 편을 미리 받아 둔다 */
+  v.addEventListener("timeupdate", function(){
+    if(!v.duration) return;
+    if(v.currentTime / v.duration > 0.65) warmVideo(HERO_LIST[(heroPl.i + 1) % HERO_LIST.length]);
+  });
 })();
 
 /* ---------------- 히어로 영상 전체보기 (라이트박스) ----------------
@@ -1444,7 +1536,8 @@ function toast(msg){
   var sndBtn = document.getElementById("vmodSnd");
   var closeBtn = document.getElementById("vmodClose");
   var fsBtn = document.getElementById("heroFs");
-  var isOpen = false, prevMuted = true, closedT = null, loaded = false;
+  var isOpen = false, prevMuted = true, closedT = null, vmodPl = null;
+  var paintModDots = heroDots(document.getElementById("vmodDots"), HERO_LIST.length);
 
   function label(on){
     if(!sndBtn) return;
@@ -1456,7 +1549,8 @@ function toast(msg){
     if(isOpen) return;
     isOpen = true;
     clearTimeout(closedT);
-    if(!loaded){ try{ mv.load(); }catch(e){} loaded = true; }
+    /* 지금 히어로에서 돌던 편부터 처음부터 재생 */
+    vmodPl.load((heroPl && heroPl.i) || 0, false);
     /* 모달 소리와 겹치지 않게 배경 히어로는 잠시 무음만 (재생은 그대로) */
     if(hvid){ prevMuted = hvid.muted; hvid.muted = true; }
     try{ mv.currentTime = 0; }catch(e){}
@@ -1487,6 +1581,13 @@ function toast(msg){
     }, 320);
     try{ (fsBtn || hero).focus({preventScroll:true}); }catch(e){}
   }
+
+  /* 모달 안에서도 한 편이 끝나면 다음 편으로 이어서 무한 순환 */
+  vmodPl = HeroPlaylist(mv, HERO_LIST, HERO_POSTER, {
+    change: function(i){ paintModDots(i); },
+    muted: function(){ label(false); }
+  });
+  mv.addEventListener("ended", function(){ if(isOpen) vmodPl.next(); });
 
   /* CTA·소리 버튼 등 인터랙티브 요소는 기존 동작 유지, 나머지 히어로 영역은 전체보기 */
   hero.addEventListener("click", function(e){
