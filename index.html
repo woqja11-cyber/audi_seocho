@@ -419,6 +419,79 @@ footer b{color:var(--muted);font-weight:600}
 .tdcard-ft{padding:0 18px 16px;display:flex;flex-direction:column;gap:7px}
 .tdcard-ft .row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 
+/* ---------- 견적서 이미지 버튼 (결과 카드 · 딜러 전용) ---------- */
+.qc-shot{margin-top:13px;padding-top:13px;border-top:1px dashed var(--line-2)}
+.qc-shot button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;border-radius:12px;
+  border:1px solid rgba(187,10,48,.24);background:var(--red-soft);color:#8E1130;font-size:13px;font-weight:700;letter-spacing:-.01em}
+.qc-shot button:active{background:rgba(187,10,48,.13)}
+.qc-shot button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.qc-shot button em{font-style:normal;font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--line-2);
+  border-radius:5px;padding:2px 5px;background:rgba(255,255,255,.6);letter-spacing:0}
+.qc-shot small{display:block;margin-top:7px;text-align:center;font-size:10.5px;color:var(--muted-2);letter-spacing:-.01em}
+
+/* ---------- 견적서 이미지 / 딜러 잠금 모달 ---------- */
+.qshot{position:fixed;inset:0;z-index:95;display:none}
+.qshot.open{display:block}
+.qscrim{position:absolute;inset:0;background:rgba(12,12,14,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .28s}
+.qshot.in .qscrim{opacity:1}
+.qbody{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:94svh;
+  background:var(--bg);border-radius:24px 24px 0 0;transform:translateY(16px);opacity:.5;
+  transition:transform .3s var(--ease),opacity .3s;padding-bottom:env(safe-area-inset-bottom)}
+.qshot.in .qbody{transform:none;opacity:1}
+.qshot-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px 11px;border-bottom:1px solid var(--line)}
+.qshot-hd b{display:flex;align-items:baseline;gap:7px;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.qshot-hd b em{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--red)}
+.qshot-hd .lock{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:var(--muted);
+  border:1px solid var(--line-2);border-radius:5px;padding:2px 5px;letter-spacing:0}
+.qshot-hd .lock svg{width:9px;height:9px;stroke:currentColor;fill:none;stroke-width:2}
+.qx{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;
+  justify-content:center;flex:none;background:transparent}
+.qx svg{width:13px;height:13px;stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round}
+.qwho{display:flex;align-items:center;gap:10px;margin:11px 18px 0;padding:8px 12px;border-radius:12px;
+  background:var(--paper);border:1px solid var(--line)}
+.qwho span{flex:none;font-size:11px;font-weight:600;color:var(--muted-2)}
+.qwho input{flex:1;min-width:0;height:26px;border:0;background:transparent;text-align:right;font-size:14px;
+  font-weight:600;letter-spacing:-.01em;padding:0}
+.qwho input:focus{outline:none}
+.qshot-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 18px 6px}
+.qshot-stage img{max-width:100%;max-height:52svh;border-radius:13px;background:var(--paper);display:block;
+  box-shadow:0 18px 42px -26px rgba(20,20,22,.62)}
+.qhint{margin:0;padding:0 20px;text-align:center;font-size:11px;color:var(--muted-2);line-height:1.5}
+.qacts{display:flex;gap:7px;padding:11px 18px 14px}
+.qacts a,.qacts button{display:flex;align-items:center;justify-content:center;border:0;border-radius:14px;
+  padding:15px 12px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.qacts .qsave{flex:1;background:var(--red);color:#fff;box-shadow:0 12px 26px -16px rgba(187,10,48,.85)}
+.qacts .qsave:active{background:#9C0829}
+.qacts .qshare,.qacts .qclose{flex:none;background:var(--paper);border:1px solid var(--line-2);color:var(--ink);font-size:13.5px}
+.qacts .qshare{width:62px}
+.qacts .qclose{width:66px}
+
+/* 딜러 PIN */
+.qpin .qbody{max-height:none}
+.qpin-bd{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 22px 22px}
+.qpin-lock{width:52px;height:52px;border-radius:50%;background:var(--red-soft);display:flex;align-items:center;justify-content:center}
+.qpin-lock svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qpin-t{margin:13px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;letter-spacing:-.01em}
+.qpin-inp{margin-top:15px;width:174px;height:56px;border-radius:14px;border:1px solid var(--line-2);background:var(--paper);
+  text-align:center;font-size:26px;font-weight:700;letter-spacing:.42em;text-indent:.42em;padding:0
+  ;font-family:"Pretendard",-apple-system,sans-serif;-webkit-text-security:disc}
+.qpin-inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,22,.07)}
+.qpin-inp.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(187,10,48,.12);animation:qshake .3s}
+@keyframes qshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qpin-err{min-height:15px;margin:7px 0 0;font-size:11.5px;font-weight:600;color:var(--red)}
+.qpin-ok{margin-top:11px;width:100%;height:50px;border-radius:14px;background:var(--ink);color:#fff;
+  font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.qpin-ok:active{opacity:.86}
+@media (min-width:760px){
+  .qshot.open{display:flex;align-items:center;justify-content:center}
+  .qbody{position:relative;left:auto;right:auto;bottom:auto;top:auto;width:min(560px,92vw);max-height:90vh;
+    border-radius:20px;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.5)}
+  .qpin .qbody{width:min(420px,92vw)}
+  .qshot-stage img{max-height:56vh}
+}
+
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
   background:rgba(20,20,22,.94);color:#fff;font-size:12.5px;font-weight:500;padding:11px 16px;border-radius:12px;
@@ -1052,6 +1125,45 @@ footer b{color:var(--muted);font-weight:600}
   </div>
 </div>
 
+<!-- ============ 견적서 이미지 (딜러 전용) ============ -->
+<div class="qshot" id="shotSheet" role="dialog" aria-modal="true" aria-label="견적서 이미지">
+  <div class="qscrim" id="shotScrim"></div>
+  <div class="qbody">
+    <div class="qshot-hd">
+      <b><em>Quote</em>견적서 이미지<span class="lock"><svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/></svg>딜러 전용</span></b>
+      <button class="qx" id="shotClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="qwho"><span>고객명</span>
+      <input id="shotWho" type="text" autocomplete="off" maxlength="18" placeholder="고객님 귀중" aria-label="견적서에 넣을 고객명"></div>
+    <div class="qshot-stage"><img id="shotImg" alt="아우디 서초 예상 견적서"></div>
+    <p class="qhint">카톡으로 보내려면 [사진에 저장] 후 사진첩에서 전송하세요<br>이미지를 길게 눌러 ‘사진에 저장’을 선택해도 됩니다</p>
+    <div class="qacts">
+      <a class="qsave" id="shotSave" href="#" download="아우디_서초_견적서.jpg">📥 사진에 저장</a>
+      <button class="qshare" id="shotShare" type="button">공유</button>
+      <button class="qclose" id="shotClose2" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 딜러 전용 잠금 (4자리 PIN · 해시 비교) ============ -->
+<div class="qshot qpin" id="pinSheet" role="dialog" aria-modal="true" aria-label="딜러 전용 잠금">
+  <div class="qscrim" id="pinScrim"></div>
+  <div class="qbody">
+    <div class="qshot-hd">
+      <b><em>Dealer</em>딜러 전용</b>
+      <button class="qx" id="pinClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="qpin-bd">
+      <span class="qpin-lock"><svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/></svg></span>
+      <p class="qpin-t">견적서 이미지는 박재범 과장님만 쓰는 기능입니다.<br>4자리 비밀번호를 입력해 주세요.</p>
+      <input class="qpin-inp" id="pinInput" type="password" inputmode="numeric" autocomplete="off"
+        maxlength="4" placeholder="••••" aria-label="4자리 비밀번호">
+      <p class="qpin-err" id="pinErr"></p>
+      <button class="qpin-ok" id="pinOk" type="button">잠금 해제</button>
+    </div>
+  </div>
+</div>
+
 <script>
 var MODELS = [{"cat":"sedan","name":"A3","en":"Audi A3","sub":"40 TFSI · 컴팩트 세단","line":"도심의 매일을 위해 다듬어진 컴팩트 세단. 처음 아우디를 고르는 분께 권하는 한 대.","url":"https://www.audi.co.kr/ko/models/A3/","label":"아우디 코리아 A3","id":"a3","img":"assets/a3.webp","trims":[{"n":"40 TFSI NP","p":4780,"body":"","disp":"40 TFSI","codes":["NP"],"qty":1,"ext":[["맨해튼 그레이","#9C9C98"]],"int":[["파치먼트 베이지","#DED3C0"]],"loc":"","p2":4780,"k":"t1","cc":1984,"bk":"sedan"},{"n":"40 TFSI Premium NP","p":5210,"body":"","disp":"40 TFSI Premium","codes":["NP"],"qty":9,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":5210,"k":"t2","cc":1984,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":4},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"맨해튼 그레이","h":"#9C9C98","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":3},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"탱고 레드","h":"#B01B24","q":0},{"n":"아톨 블루","h":"#3A6FA0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":9},{"n":"파치먼트 베이지","h":"#DED3C0","q":1},{"n":"로터 그레이","h":"#8A8D8F","q":0}],"qty":10,"immediate":2},{"cat":"sedan","name":"A5","en":"Audi A5","sub":"40 / 45 TFSI quattro","line":"낮게 흐르는 실루엣과 스포티한 균형. 운전하는 시간이 즐거운 세단.","url":"https://www.audi.co.kr/ko/models/a5/a5-saloon-2025/","label":"아우디 코리아 A5","id":"a5","img":"assets/a5.webp","trims":[{"n":"40 TFSI Advanced HEAD-UP","p":6146,"body":"","disp":"40 TFSI Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":6146,"k":"t1","cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line","p":6590,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"k":"t2","cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line IP","p":6631,"body":"","disp":"40 TFSI S-line","codes":["IP"],"qty":1,"ext":[["피르마멘트 블루","#4B5D8D"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6631,"k":"t3","cc":1984,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"피르마멘트 블루","h":"#4B5D8D","q":1},{"n":"크로노스 그레이","h":"#83868A","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":1},{"n":"아라스 레드","h":"#6E1B24","q":0}],"qty":3,"immediate":3},{"cat":"sedan","name":"A6","en":"Audi A6","sub":"40 TFSI – 55 TFSI quattro","line":"비즈니스와 가족의 시간을 함께 담는 대표 세단. 조용하고 단단한 주행.","url":"https://www.audi.co.kr/ko/models/a6/a6-sedan-2026/","label":"아우디 코리아 A6","id":"a6","img":"assets/a6.webp","trims":[{"n":"40 TFSI Comfort","p":6519,"body":"","disp":"40 TFSI Comfort","codes":[],"qty":6,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":6519,"k":"t1","cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced","p":6880,"body":"","disp":"40 TFSI Advanced","codes":[],"qty":6,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"],["펄 베이지","#D7C8AE"]],"loc":"","p2":6880,"k":"t2","cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced IP","p":6933,"body":"","disp":"40 TFSI Advanced","codes":["IP"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6933,"k":"t3","cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced DISPLAY","p":7028,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7028,"k":"t4","cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced DISPLAY IP","p":7081,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":["IP"],"qty":2,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":7081,"k":"t5","cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line","p":7330,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"","p2":7330,"k":"t6","cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line DISPLAY","p":7351,"body":"","disp":"40 TFSI S-line DISPLAY","codes":[],"qty":16,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":7478,"k":"t7","cc":1984,"bk":"sedan"},{"n":"40 TDI qu. S-line DISPLAY","p":8468,"body":"","disp":"40 TDI qu. S-line DISPLAY","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8468,"k":"t8","cc":1968,"bk":"sedan"},{"n":"45 TFSI qu. S-line DISPLAY","p":8686,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":[],"qty":63,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["미드나잇 그린","#23382F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8838,"k":"t9","cc":1984,"bk":"sedan"},{"n":"45 TFSI qu. S-line DISPLAY 9WA2","p":8807,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":["9WA2"],"qty":3,"ext":[["아스카리 블루","#2C5C9F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8807,"k":"t10","cc":1984,"bk":"sedan"},{"n":"45 TFSI qu. S-line BLACK EDITION","p":9490,"body":"","disp":"45 TFSI qu. S-line BLACK EDITION","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":9490,"k":"t11","cc":1984,"bk":"sedan"},{"n":"55 TFSI qu. S-line","p":9718,"body":"","disp":"55 TFSI qu. S-line","codes":[],"qty":7,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":9890,"k":"t12","cc":2995,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":22},{"n":"글레이셔 화이트","h":"#E9EBEB","q":65},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":2},{"n":"크로노스 그레이","h":"#83868A","q":3},{"n":"데이토나 그레이","h":"#6D7175","q":15},{"n":"아스카리 블루","h":"#2C5C9F","q":3}],"int":[{"n":"블랙","h":"#17171B","q":102},{"n":"펄 베이지","h":"#D7C8AE","q":5},{"n":"너트메그 브라운","h":"#6D4A33","q":3}],"qty":110,"immediate":12},{"cat":"sedan","name":"A8 L","en":"Audi A8","sub":"50 TDI · 55 TFSI LWB","line":"아우디의 플래그십 럭셔리 세단. 뒷자리까지 배려한 롱휠베이스.","url":"https://www.audi.co.kr/ko/models/a8/a8-l-2023/","label":"아우디 코리아 A8 L","id":"a8","img":"assets/a8.webp","trims":[{"n":"55 TFSI LWB qu. Premium","p":16830,"body":"","disp":"55 TFSI LWB qu. Premium","codes":[],"qty":2,"ext":[["세브링 블랙","#131417"],["미소스 블랙","#1B1B1E"]],"int":[["코냑 브라운","#9A5B32"],["블랙","#17171B"]],"loc":"","p2":16830,"k":"t1","cc":2995,"bk":"sedan"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"세브링 블랙","h":"#131417","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"베수비우스 그레이","h":"#4E5257","q":0},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"코냑 브라운","h":"#9A5B32","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0}],"qty":2,"immediate":1},{"cat":"suv","name":"Q3","en":"Audi Q3","sub":"TFSI qu. 190kW","line":"도심에 맞는 컴팩트 SUV. Q3와 Q3 Sportback 두 가지 실루엣.","url":"https://www.audi.co.kr/ko/models/q3/q3_2026/","label":"아우디 코리아 Q3","id":"q3","img":"assets/q3.webp","trims":[{"n":"TFSI qu. 190kW Advanced","p":6080,"body":"","disp":"TFSI qu. 190kW Advanced","codes":[],"qty":1,"ext":[["탐보라 그레이","#7E7C77"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":6080,"k":"t1","cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW Advanced JI","p":6118,"body":"","disp":"TFSI qu. 190kW Advanced","codes":["JI"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6118,"k":"t2","cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line","p":6374,"body":"","disp":"TFSI qu. 190kW S-line","codes":[],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"","p2":6374,"k":"t3","cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line BLACK EDITION","p":6472,"body":"","disp":"TFSI qu. 190kW S-line BLACK EDITION","codes":[],"qty":7,"ext":[["데이토나 그레이","#6D7175"],["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"k":"t4","cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line Sportback 42T","p":6767,"body":"Sportback","disp":"TFSI qu. 190kW S-line","codes":["42T"],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6767,"k":"t5","cc":1984,"bk":"suv"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":6},{"n":"글레이셔 화이트","h":"#E9EBEB","q":5},{"n":"데이토나 그레이","h":"#6D7175","q":3},{"n":"탐보라 그레이","h":"#7E7C77","q":1},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"탱고 레드","h":"#B01B24","q":0},{"n":"아톨 블루","h":"#3A6FA0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":13},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":1}],"qty":15,"immediate":5},{"cat":"suv","name":"Q5","en":"Audi Q5","sub":"40 / 45 TFSI quattro","line":"일상과 주말의 범위를 넓히는 중형 SUV. S-line에는 어댑티브 에어 서스펜션 기본.","url":"https://www.audi.co.kr/ko/models/q5/q5-suv-2025/","label":"아우디 코리아 Q5","id":"q5","img":"assets/q5.webp","trims":[{"n":"40 TFSI qu. Advanced HEAD-UP OV","p":7078,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":["OV"],"qty":1,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":7078,"k":"t1","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. Advanced HEAD-UP","p":7158,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":7158,"k":"t2","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. Advanced HEAD-UP Sportback","p":7329,"body":"Sportback","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7329,"k":"t3","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W OV","p":8107,"body":"","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":8107,"k":"t4","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback","p":8363,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8363,"k":"t5","cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback OV","p":8407,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["무리요 브라운","#7A5238"]],"loc":"","p2":8407,"k":"t6","cc":1984,"bk":"suv"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":5},{"n":"울트라 블루","h":"#3B6EA5","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":2},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"무리요 브라운","h":"#7A5238","q":3}],"qty":6,"immediate":6},{"cat":"suv","name":"Q7","en":"Audi Q7","sub":"50 TDI · 55 TFSI quattro","line":"가족과 짐을 함께 싣는 대형 SUV. 3열까지 넉넉한 공간.","url":"https://www.audi.co.kr/ko/models/q7/","label":"아우디 코리아 Q7","id":"q7","img":"assets/q7.webp","trims":[{"n":"55 TFSI qu. Premium","p":12452,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12452,"k":"t1","cc":2995,"bk":"rv7"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":2},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"오르카 블랙","h":"#101012","q":0},{"n":"베수비우스 그레이","h":"#4E5257","q":0}],"int":[{"n":"블랙","h":"#17171B","q":3},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"코냑 브라운","h":"#9A5B32","q":0}],"qty":3,"immediate":1},{"cat":"suv","name":"Q8","en":"Audi Q8","sub":"50 TDI · 55 TFSI quattro","line":"SUV의 정점, 쿠페형 실루엣의 럭셔리 SUV.","url":"https://www.audi.co.kr/ko/models/q8/","label":"아우디 코리아 Q8","id":"q8","img":"assets/q8.webp","trims":[{"n":"50 TDI qu. Premium","p":12762,"body":"","disp":"50 TDI qu. Premium","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12762,"k":"t1","cc":2967,"bk":"suv"},{"n":"55 TFSI qu. Premium","p":13250,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":13250,"k":"t2","cc":2995,"bk":"suv"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"드래곤 오렌지","h":"#C4562A","q":0},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":0}],"int":[{"n":"블랙","h":"#17171B","q":4},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"사바나 베이지","h":"#C4A882","q":0}],"qty":4,"immediate":2},{"cat":"ev","name":"A6 e-tron","en":"Audi A6 e-tron","sub":"performance S-line+","line":"전기로 달라진 아우디의 얼굴. 매끈한 실루엣과 정숙한 주행.","url":"https://www.audi.co.kr/ko/models/a-6-e-tron/a6-e-tron-performance-2025/","label":"아우디 코리아 A6 e-tron","id":"a6etron","img":"assets/a6etron.webp","trims":[{"n":"performance S-line+","p":11390,"body":"","disp":"performance S-line+","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":11390,"k":"t1","cc":0,"bk":"ev"}],"ext":[{"n":"마그넷 그레이","h":"#5C6066","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"플라즈마 블루","h":"#2E4E8F","q":0},{"n":"시암 베이지","h":"#CFC2A8","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0},{"n":"아르코나 화이트","h":"#F3F2EE","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"qty":1,"immediate":1},{"cat":"rs","name":"RS Q8","en":"RS Q8 performance","sub":"performance 640ps","line":"초고성능 SUV. V8 트윈터보와 RS 전용 섀시.","url":"https://www.audi.co.kr/ko/models/q8/rs-q8-suv-performance-2025/","label":"아우디 코리아 RS Q8","id":"rsq8","img":"assets/rsq8.webp","trims":[{"n":"performance","p":19692,"body":"","disp":"performance","codes":[],"qty":3,"ext":[["새틀라이트 실버","#B9BCC0"],["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙/레드","#2A1114"]],"loc":"","p2":19692,"k":"t1","cc":3996,"bk":"suv"}],"ext":[{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"데이토나 그레이","h":"#6D7175","q":0},{"n":"나르도 그레이","h":"#B7B8B4","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":1},{"n":"탱고 레드","h":"#B01B24","q":0}],"int":[{"n":"블랙/레드","h":"#2A1114","q":3},{"n":"블랙","h":"#17171B","q":0},{"n":"펄 베이지","h":"#D7C8AE","q":0}],"qty":3,"immediate":1}];
 var KAKAO = "https://open.kakao.com/o/suwolNZi";
@@ -1562,9 +1674,14 @@ function paintQuote(skipWon){
     rows.push(qcRow("예상 취등록세", won(q.acq), true));
     basis = "취득세 7%(공급가액 기준)" + (q.ev ? " · 전기차 140만원 감면" : "");
   }
+  var shotBlock = q.pay ? '<div class="qc-shot"><button type="button" data-shot="1">'
+    + '<svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/></svg>'
+    + '견적서 이미지 보기<em>딜러 전용</em></button>'
+    + '<small>박재범 과장 전용 · 1080×1440 고화질 · 카톡 전송용</small></div>' : "";
   res.innerHTML = head + '<p class="qc-sub">' + sub + '</p>'
     + '<div class="qc-rows">' + rows.join("") + '</div>'
-    + (basis ? '<p class="qc-basis">' + basis + '</p>' : "");
+    + (basis ? '<p class="qc-basis">' + basis + '</p>' : "")
+    + shotBlock;
 }
 (function(){
   var sel = document.getElementById("qcTrim");
@@ -1637,6 +1754,461 @@ function paintQuote(skipWon){
   var regS = document.getElementById("qcRegion");
   if(regS) regS.addEventListener("change", function(){
     S.qcRegion = regS.value || "서울"; save("qcRegion"); paintQuote(); render();
+  });
+})();
+
+/* ================= 견적서 이미지 (1080×1440 · 딜러 전용) =================
+   - 고객용 페이지: 공식 소비자가·세금·금리·잔가만 쓴다.
+     내부 프로모션·특판·재고 수량·할인 근거는 이미지에 절대 넣지 않는다.
+   - 보기/저장은 박재범 과장 전용: 4자리 PIN 을 SHA-256 해시로만 비교한다(소스에 평문 없음).
+     한 번 풀면 그 탭(sessionStorage)에서는 다시 묻지 않는다. */
+var QSV = {
+  pin: "60cafa03272449d4129f58adaa38cc9604e1d4c9c74362084ac4fac09b4d6f0d",
+  key: "aoh.qsUnlock",
+  who: "", url: "", file: null, unlocked: false
+};
+function sha256hex(str){
+  function rotr(v, n){ return (v >>> n) | (v << (32 - n)); }
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+           0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+           0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+           0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+           0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+           0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+           0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+           0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var bytes = [], i, c;
+  for (i = 0; i < str.length; i++){
+    c = str.charCodeAt(i);
+    if (c < 0x80) bytes.push(c);
+    else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+    else bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+  }
+  var bits = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  var hi = Math.floor(bits / 4294967296), lo = bits >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+             (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var w = new Array(64);
+  for (var off = 0; off < bytes.length; off += 64){
+    for (i = 0; i < 16; i++)
+      w[i] = (bytes[off+i*4] << 24) | (bytes[off+i*4+1] << 16) | (bytes[off+i*4+2] << 8) | bytes[off+i*4+3];
+    for (i = 16; i < 64; i++){
+      var s0 = rotr(w[i-15], 7) ^ rotr(w[i-15], 18) ^ (w[i-15] >>> 3);
+      var s1 = rotr(w[i-2], 17) ^ rotr(w[i-2], 19) ^ (w[i-2] >>> 10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) | 0;
+    }
+    var a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f2 = H[5], gg = H[6], h = H[7];
+    for (i = 0; i < 64; i++){
+      var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      var ch = (e & f2) ^ (~e & gg);
+      var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      var maj = (a & b) ^ (a & cc) ^ (b & cc);
+      var t2 = (S0 + maj) | 0;
+      h = gg; gg = f2; f2 = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f2) | 0; H[6] = (H[6] + gg) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(function(x){ return ("00000000" + (x >>> 0).toString(16)).slice(-8); }).join("");
+}
+
+(function(){
+  var F_SANS = '"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var F_COND = '"Barlow Condensed","Pretendard",-apple-system,sans-serif';
+  var INK = "#141416", INK2 = "#57544D", INK3 = "#8E877B", RED = "#BB0A30";
+  var PAPER = "#F8F7F4", CARD = "#FFFFFF", SOFT = "#F2EDE3", LINE = "rgba(20,20,22,.10)";
+
+  function f(sz, wt, fam){ return (wt || 600) + " " + sz + "px " + (fam || F_SANS); }
+  function mw(g, text, font, sp){
+    g.font = font;
+    var s = String(text), w = 0, i;
+    for (i = 0; i < s.length; i++) w += g.measureText(s.charAt(i)).width + (sp && i < s.length - 1 ? sp : 0);
+    return w;
+  }
+  function T(g, text, x, y, sp, align, font, color){
+    g.font = font; g.fillStyle = color;
+    var s = String(text), w = mw(g, text, font, sp), px, i;
+    px = align === "right" ? x - w : (align === "center" ? x - w / 2 : x);
+    if (!sp){ g.fillText(s, px, y); return w; }
+    for (i = 0; i < s.length; i++){ g.fillText(s.charAt(i), px, y); px += g.measureText(s.charAt(i)).width + sp; }
+    return w;
+  }
+  function WR(g, text, maxW, font){
+    g.font = font;
+    var words = String(text).split(/\s+/), out = [], line = "", i, t;
+    for (i = 0; i < words.length; i++){
+      t = line ? line + " " + words[i] : words[i];
+      if (g.measureText(t).width > maxW && line){ out.push(line); line = words[i]; }
+      else line = t;
+    }
+    if (line) out.push(line);
+    return out;
+  }
+  function qsRound(g, x, y, w, h, r){
+    var rr = Math.min(r, w / 2, h / 2);
+    g.beginPath(); g.moveTo(x + rr, y);
+    g.lineTo(x + w - rr, y); g.arcTo(x + w, y, x + w, y + rr, rr);
+    g.lineTo(x + w, y + h - rr); g.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+    g.lineTo(x + rr, y + h); g.arcTo(x, y + h, x, y + h - rr, rr);
+    g.lineTo(x, y + rr); g.arcTo(x, y, x + rr, y, rr);
+    g.closePath();
+  }
+  function qsRings(g, x, y, r, sw, color){
+    g.save(); g.strokeStyle = color; g.lineWidth = sw;
+    var step = r * 1.52;
+    for (var i = 0; i < 4; i++){ g.beginPath(); g.arc(x + r + i * step, y + r, r, 0, Math.PI * 2); g.stroke(); }
+    g.restore();
+  }
+  function wonFmt(v){ return man(Math.round(v || 0)) + "원"; }
+  function wonNum(v){ return man(Math.round(v || 0)); }
+  function dateStr(){
+    var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function fileName(){
+    var c = qcCar(), nm = String((c.t && (c.t.disp || c.t.n)) || (c.m && c.m.name) || "견적");
+    nm = nm.replace(/[^0-9A-Za-z가-힣]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 34);
+    return "아우디_서초_" + (S.pay || "") + "견적서_" + nm + "_" + dateStr().replace(/-/g, "") + ".jpg";
+  }
+  function cardBox(g, x, y, w, bg, radius, shadow, draw){
+    var lay = document.createElement("canvas");
+    lay.width = w; lay.height = 820;
+    var c = lay.getContext("2d"); c.textBaseline = "alphabetic";
+    var h = draw(c, w);
+    if (shadow){
+      g.save();
+      g.shadowColor = "rgba(20,20,22,.08)"; g.shadowBlur = 26; g.shadowOffsetY = 9;
+      g.fillStyle = bg; qsRound(g, x, y, w, h, radius); g.fill();
+      g.restore();
+    } else {
+      g.fillStyle = bg; qsRound(g, x, y, w, h, radius); g.fill();
+    }
+    g.drawImage(lay, 0, 0, w, h, x, y, w, h);
+    return y + h;
+  }
+
+  /* ───── 1080×1440 견적서 ───── */
+  function buildSheet(){
+    var car = qcCar(), q = qcCompute();
+    var W = 1080, H = 1440, X = 80, CW = 920;
+    var pay = S.pay || "할부";
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var g = cv.getContext("2d");
+    g.textBaseline = "alphabetic";
+
+    /* 배경 */
+    g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+    var lg = g.createLinearGradient(0, 0, W * 0.55, H);
+    lg.addColorStop(0, "rgba(255,255,255,.92)");
+    lg.addColorStop(.45, "rgba(255,255,255,0)");
+    lg.addColorStop(1, "rgba(224,214,196,.5)");
+    g.fillStyle = lg; g.fillRect(0, 0, W, H);
+    var rg = g.createRadialGradient(W * 0.94, 20, 0, W * 0.94, 20, 620);
+    rg.addColorStop(0, "rgba(187,10,48,.07)");
+    rg.addColorStop(1, "rgba(187,10,48,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, W, 720);
+
+    /* 헤더 */
+    qsRings(g, X, 62, 13, 3, INK);
+    T(g, "KCC오토리움 · 아우디 서초전시장", X + 94, 84, .2, "left", f(16, 600), INK2);
+    T(g, "OFFICIAL QUOTE", X + CW, 84, 3, "right", f(11, 700), RED);
+
+    /* 고객명 · 발행일 */
+    var mx = X + CW;
+    T(g, "고객명", mx - 244, 170, .5, "right", f(11.5, 500), INK3);
+    T(g, QSV.who || "고객님 귀중", mx - 244, 198, 0, "right", f(19, 600), INK);
+    T(g, "발행일", mx, 170, .5, "right", f(11.5, 500), INK3);
+    T(g, dateStr(), mx, 198, .4, "right", f(19, 600), INK);
+
+    /* 제목 */
+    var title = pay + " 예상 견적서";
+    var tsz = 50;
+    while (tsz > 30 && mw(g, title, f(tsz, 700), 8) > 590) tsz -= 1;
+    T(g, title, X, 214, 8, "left", f(tsz, 700), INK);
+
+    /* 01 차량 */
+    var disc = q.discMan || 0;
+    var yEnd = cardBox(g, X, 246, CW, CARD, 26, true, function(c, w){
+      var px = 44, iw = w - px * 2;
+      T(c, "01", px, 58, 1.4, "left", f(14, 700, F_COND), RED);
+      T(c, "차량", px + 26, 58, .4, "left", f(15, 700), INK);
+      T(c, "VEHICLE", w - px, 58, 2.6, "right", f(11, 600), INK3);
+
+      var name = ((car.m && car.m.en) || "Audi") + " " + (car.t.disp || "") + (car.t.body ? " " + car.t.body : "");
+      var lines = WR(c, name, iw, f(31, 700)), i;
+      var yb = 116;
+      for (i = 0; i < lines.length; i++) T(c, lines[i], px, yb + i * 40, 0, "left", f(31, 700), INK);
+      yb += (lines.length - 1) * 40;
+
+      var dy = yb + 34;
+      c.strokeStyle = LINE; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(px, dy); c.lineTo(w - px, dy); c.stroke();
+
+      var ry = dy + 36, fy, big;
+      if (disc > 0){
+        T(c, "공식 소비자가", px, ry, 0, "left", f(16, 500), INK2);
+        T(c, wonFmt(q.priceMsrp), w - px, ry, 0, "right", f(19, 600), INK);
+        ry += 38;
+        T(c, "할인금액", px, ry, 0, "left", f(16, 500), INK2);
+        T(c, "-" + wonFmt(q.discWon), w - px, ry, 0, "right", f(19, 600), RED);
+        fy = ry + 60;
+        c.strokeStyle = "rgba(20,20,22,.07)"; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(px, fy - 38); c.lineTo(w - px, fy - 38); c.stroke();
+        T(c, "예상 차량가격", px, fy, 0, "left", f(17, 700), INK);
+        big = q.base;
+      } else {
+        /* 직접 입력한 할인이 없으면 정가 하나만 — 같은 금액을 두 번 쓰지 않는다 */
+        fy = ry;
+        T(c, "공식 소비자가", px, fy, 0, "left", f(17, 700), INK);
+        big = q.priceMsrp;
+      }
+      big = wonNum(big);
+      var uw = mw(c, "원", f(20, 600));
+      var bsz = 54, bw;
+      while (bsz > 30){ bw = mw(c, big, f(bsz, 600, F_COND)); if (bw <= iw - uw - 30) break; bsz -= 2; }
+      T(c, big, w - px - uw - 7, fy + 17, 0, "right", f(bsz, 600, F_COND), RED);
+      T(c, "원", w - px, fy + 17, 0, "right", f(20, 600), RED);
+      return fy + 46;
+    });
+
+    /* 02 계약 */
+    var specs, hero;
+    if (pay === "현금"){
+      specs = [["이용방식", "일시불", ""], ["등록지역", q.region, ""],
+               ["취득세", wonFmt(q.acq), q.ev ? "전기차 140만원 감면" : "공급가액 7% 기준"]];
+      hero = { label: "총 구매액", num: wonNum(q.total), sub: "취득세 · 공채 · 부대비용 포함" };
+    } else if (pay === "할부"){
+      specs = [["이용방식", "할부", ""], ["이용기간", q.term + "개월", ""],
+               ["선수금", pctText(q.downPct), wonFmt(q.downWon)], ["적용금리", "연 " + q.rate + "%", ""]];
+      hero = { label: "예상 월 납입금", num: wonNum(q.monthly),
+               sub: q.term + "개월 · 선수금 " + pctText(q.downPct) + (q.downWon ? " (" + wonFmt(q.downWon) + ")" : "") };
+    } else {
+      specs = [["이용방식", pay, ""], ["이용기간", q.term + "개월", ""], ["적용금리", "연 " + q.rate + "%", ""],
+               ["선수금", pctText(q.downPct), wonFmt(q.downWon)],
+               ["보증금", q.depWon ? pctText(q.depPct) : "없음", q.depWon ? wonFmt(q.depWon) : ""],
+               ["잔존가치", q.res + "%", wonFmt(q.rv)]];
+      hero = { label: "예상 월 납입금", num: wonNum(q.monthly),
+               sub: q.term + "개월 · 선수금 포함 총 납입 " + wonFmt(q.monthly * q.term + q.downWon) };
+    }
+    yEnd = cardBox(g, X, yEnd + 22, CW, CARD, 26, true, function(c, w){
+      var px = 44, iw = w - px * 2, i;
+      T(c, "02", px, 58, 1.4, "left", f(14, 700, F_COND), RED);
+      T(c, "계약", px + 26, 58, .4, "left", f(15, 700), INK);
+      T(c, "CONTRACT", w - px, 58, 2.6, "right", f(11, 600), INK3);
+
+      var cols = specs.length <= 3 ? 3 : (specs.length === 4 ? 4 : 3);
+      var colW = iw / cols, sy = 104;
+      for (i = 0; i < specs.length; i++){
+        var cx = px + (i % cols) * colW, yy = sy + Math.floor(i / cols) * 88;
+        T(c, specs[i][0], cx, yy, .4, "left", f(12, 500), INK3);
+        T(c, specs[i][1], cx, yy + 31, 0, "left", f(19, 600), INK);
+        if (specs[i][2]) T(c, specs[i][2], cx, yy + 52, 0, "left", f(12.5, 500), INK3);
+      }
+
+      var rows = Math.ceil(specs.length / cols);
+      var dy = sy + (rows - 1) * 88 + 66;
+      c.strokeStyle = LINE; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(px, dy); c.lineTo(w - px, dy); c.stroke();
+
+      T(c, hero.label, px, dy + 34, 1.4, "left", f(13, 600), INK3);
+      var uw = mw(c, "원", f(22, 600));
+      var bsz = 82, bw;
+      while (bsz > 40){ bw = mw(c, hero.num, f(bsz, 600, F_COND)); if (bw <= iw - uw - 20) break; bsz -= 2; }
+      var nb = dy + 34 + 80;
+      T(c, hero.num, px - 2, nb, 0, "left", f(bsz, 600, F_COND), RED);
+      T(c, "원", px - 2 + mw(c, hero.num, f(bsz, 600, F_COND)) + 8, nb - 2, 0, "left", f(23, 600), RED);
+      T(c, hero.sub, px, nb + 30, 0, "left", f(13, 500), INK3);
+      return nb + 62;
+    });
+
+    /* 03 등록비 · 합계 */
+    var isCash = (pay === "현금");
+    var totalAmt = isCash ? q.total : (q.downWon + q.monthly * q.term);
+    var initAmt = isCash ? q.total : q.init;
+    var totalLab = isCash ? "총 구매비용 (취득세·공채 포함)" : "총 납입액 (월 납입 합계·선수금 · 등록비 제외)";
+    var regTax = (pay === "리스" || pay === "장기렌트") ? "취득원가 포함"
+               : ("7%" + (q.ev ? " · 전기차 140만원 감면" : ""));
+    var reg = "취득세 " + wonFmt(q.acq) + " (" + regTax + ") · 공채 " + q.region + " " + wonFmt(q.bond)
+            + " · 부대비용 " + wonFmt(q.fee)
+            + (pay === "할부" ? " · 인지세 " + (q.stamp ? wonFmt(q.stamp) : "해당 없음") : "");
+    var foot = "* 공식 정가 기준 예상치 · 지역·캐피탈 심사에 따라 달라질 수 있습니다."
+             + ((pay === "리스" || pay === "장기렌트") ? " 잔존가치 " + wonFmt(q.rv) + "은 계약 종료 시 별도 정산됩니다." : "")
+             + (pay === "장기렌트" ? " 보험·정비 포함 조건에 따라 달라집니다." : "");
+    yEnd = cardBox(g, X, yEnd + 22, CW, SOFT, 22, false, function(c, w){
+      var px = 40, half = px + (w - px * 2) / 2;
+      T(c, totalLab, px, 48, .4, "left", f(12.5, 600), INK2);
+      T(c, wonFmt(totalAmt), px, 92, 0, "left", f(27, 700), INK);
+      T(c, isCash ? "초기납입금 (일시불 전액)" : "초기납입금", half, 48, .4, "left", f(12.5, 600), INK2);
+      T(c, wonFmt(initAmt), half, 92, 0, "left", f(27, 700), INK);
+
+      var dy = 116;
+      c.strokeStyle = "rgba(20,20,22,.09)"; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(px, dy); c.lineTo(w - px, dy); c.stroke();
+
+      T(c, "등록비용", px, dy + 30, 0, "left", f(13, 700), INK2);
+      var dl = WR(c, reg, w - px * 2 - 78, f(12, 500)), i, fy = dy + 30;
+      for (i = 0; i < dl.length; i++) T(c, dl[i], px + 78, dy + 30 + i * 19, 0, "left", f(12, 500), INK2);
+      fy += (Math.max(dl.length, 1) - 1) * 19 + 30;
+      T(c, foot, px, fy, 0, "left", f(11, 500), INK3);
+      return fy + 26;
+    });
+
+    /* 담당자 — 서류처럼 아래쪽에 두고, 남는 여백은 그 위로 보낸다 */
+    var y4 = Math.max(yEnd + 22, Math.min(H - 80 - 108 - 34, yEnd + 152)), dh = 108;
+    g.fillStyle = "#F1EBDF";
+    qsRound(g, X, y4, CW, dh, 22); g.fill();
+    g.fillStyle = RED;
+    qsRound(g, X, y4, 5, dh, 3); g.fill();
+    T(g, "박재범 과장", X + 34, y4 + 46, 0, "left", f(22, 700), INK);
+    T(g, "010-3080-4241", X + 34, y4 + 80, 0, "left", f(17, 700), RED);
+    T(g, "KCC오토리움 아우디 서초전시장", X + CW - 34, y4 + 52, 0, "right", f(13.5, 500), INK2);
+    T(g, "서울특별시 서초구 반포대로 81", X + CW - 34, y4 + 76, 0, "right", f(13.5, 500), INK2);
+
+    T(g, "공식 정가 기준 예상 견적이며, 12월 최대 혜택·금융 조건은 상담 시 개별 안내됩니다.",
+      W / 2, y4 + dh + 34, 0, "center", f(12, 500), INK3);
+
+    return cv;
+  }
+
+  /* ───── 미리보기 · 저장 ───── */
+  var shot = document.getElementById("shotSheet"), pin = document.getElementById("pinSheet");
+  var shotImg = document.getElementById("shotImg"), saveA = document.getElementById("shotSave");
+  var whoIn = document.getElementById("shotWho");
+  if (!shot || !pin) return;
+
+  function show(el){
+    el.classList.add("open");
+    requestAnimationFrame(function(){ el.classList.add("in"); });
+    document.body.style.overflow = "hidden";
+  }
+  function hide(el){
+    el.classList.remove("in");
+    setTimeout(function(){
+      el.classList.remove("open");
+      if (!document.querySelector(".qshot.open") && !document.querySelector(".sheet.open")) document.body.style.overflow = "";
+    }, 290);
+  }
+  function paint(){
+    var cv;
+    try { cv = buildSheet(); } catch(e){ toast("견적서 이미지를 만들지 못했어요"); return; }
+    var dataURL = cv.toDataURL("image/jpeg", 0.94);
+    var name = fileName();
+    var url = dataURL, blob = null;
+    try {
+      var bin = atob(dataURL.slice(dataURL.indexOf(",") + 1));
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      blob = new Blob([arr], { type: "image/jpeg" });
+      url = URL.createObjectURL(blob);
+      if (QSV.url && QSV.url !== url){ try { URL.revokeObjectURL(QSV.url); } catch(e){} }
+      QSV.url = url;
+    } catch(e){ QSV.url = ""; }
+    shotImg.src = url;
+    saveA.href = url;
+    saveA.setAttribute("download", name);
+    QSV.file = null;
+    if (blob){
+      try { QSV.file = new File([blob], name, { type: "image/jpeg" }); } catch(e){ QSV.file = blob; }
+    }
+  }
+  function defaultWho(){
+    var n = (S.name || "").trim();
+    if (!n) return "고객님 귀중";
+    return /님$/.test(n) ? n + " 귀중" : n + " 님 귀중";
+  }
+  function openShot(){
+    QSV.who = whoIn.value = QSV.who || defaultWho();
+    paint();
+    show(shot);
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then){
+      document.fonts.ready.then(function(){ if (shot.classList.contains("open")) paint(); });
+    }
+  }
+
+  /* PIN */
+  var pinIn = document.getElementById("pinInput"), pinErr = document.getElementById("pinErr");
+  function pinFail(msg){
+    pinErr.textContent = msg;
+    pinIn.classList.remove("err");
+    void pinIn.offsetWidth;
+    pinIn.classList.add("err");
+    pinIn.value = "";
+    try { pinIn.focus(); } catch(e){}
+  }
+  function unlockOk(){
+    QSV.unlocked = true;
+    try { sessionStorage.setItem(QSV.key, "1"); } catch(e){}
+    pinIn.value = ""; pinErr.textContent = "";
+    hide(pin);
+    setTimeout(openShot, 200);
+  }
+  function verifyPin(){
+    var v = String(pinIn.value || "").replace(/[^0-9]/g, "");
+    if (v.length !== 4){ pinFail("4자리 숫자를 입력해 주세요"); return; }
+    if (sha256hex(v) === QSV.pin) unlockOk();
+    else pinFail("비밀번호가 맞지 않습니다");
+  }
+  function openPin(){
+    pinErr.textContent = "";
+    pinIn.value = "";
+    pinIn.classList.remove("err");
+    show(pin);
+    setTimeout(function(){ try { pinIn.focus(); } catch(e){} }, 320);
+  }
+  function requestShot(){ if (QSV.unlocked) openShot(); else openPin(); }
+
+  try { QSV.unlocked = (sessionStorage.getItem(QSV.key) === "1"); } catch(e){}
+  if (QSV.unlocked) QSV.who = "";
+
+  document.getElementById("pinOk").addEventListener("click", verifyPin);
+  pinIn.addEventListener("input", function(){
+    var v = String(pinIn.value || "").replace(/[^0-9]/g, "");
+    if (v !== pinIn.value) pinIn.value = v;
+    if (v.length === 4) verifyPin();
+  });
+  pinIn.addEventListener("keydown", function(e){ if (e.key === "Enter") verifyPin(); });
+  document.getElementById("pinClose").addEventListener("click", function(){ hide(pin); });
+  document.getElementById("pinScrim").addEventListener("click", function(){ hide(pin); });
+
+  /* 견적서 이미지 */
+  document.getElementById("shotClose").addEventListener("click", function(){ hide(shot); });
+  document.getElementById("shotClose2").addEventListener("click", function(){ hide(shot); });
+  document.getElementById("shotScrim").addEventListener("click", function(){ hide(shot); });
+  var whoT;
+  whoIn.addEventListener("input", function(){
+    clearTimeout(whoT);
+    whoT = setTimeout(function(){ QSV.who = whoIn.value.trim() || "고객님 귀중"; paint(); }, 260);
+  });
+
+  /* 사진에 저장 — iOS 는 공유시트(이미지 저장)가 가장 확실하고, 안 되는 브라우저는 <a download> 로 내려받는다. */
+  function shareFile(){
+    if (!QSV.file || !navigator.share || !navigator.canShare) return false;
+    var can = false;
+    try { can = navigator.canShare({ files: [QSV.file] }); } catch(e){ can = false; }
+    if (!can) return false;
+    navigator.share({ files: [QSV.file], title: "아우디 서초 예상 견적서" }).catch(function(){});
+    return true;
+  }
+  saveA.addEventListener("click", function(e){
+    if (shareFile()) e.preventDefault();
+  });
+  document.getElementById("shotShare").addEventListener("click", function(){
+    if (shareFile()) return;
+    if (navigator.share && QSV.url){ navigator.share({ title: "아우디 서초 예상 견적서", url: QSV.url }).catch(function(){}); return; }
+    toast("이 브라우저에서는 공유를 쓸 수 없어요 · [사진에 저장]을 눌러 주세요");
+  });
+
+  /* 결과 카드의 버튼 (카드가 매번 다시 그려지므로 위임) */
+  var qcResEl = document.getElementById("qcRes");
+  if (qcResEl) qcResEl.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-shot]");
+    if (!b) return;
+    requestShot();
   });
 })();
 
