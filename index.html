@@ -1456,7 +1456,7 @@ function paintQuote(skipWon){
     var n = parseInt(String(wEl.value).replace(/[^0-9]/g, ""), 10) || 0;
     var base = qcCompute().base || 0;
     var pct = base ? Math.min(60, n * 10000 / base * 100) : 0;
-    S.qcDown = String(Math.round(pct * 10) / 10); save("qcDown");
+    S.qcDown = String(Math.round(pct * 10000) / 10000); save("qcDown");
     paintQuote(true); render();
   });
 })();
