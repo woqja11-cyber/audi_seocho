@@ -655,13 +655,13 @@ h1,h2,h3,p{margin:0}
     "VERSION:3.0",
     "N:박;재범;;;",
     "FN:박재범",
-    "ORG:아우디공식딜러 KCC오토리움(주);아우디 서초전시장 영업부",
+    "ORG:KCC오토리움(주);아우디 서초전시장 영업부",
     "TITLE:과장",
     "TEL;TYPE=CELL,VOICE:" + MOBILE_KR,
     "TEL;TYPE=WORK,VOICE:02-587-9110",
     "TEL;TYPE=FAX,WORK:02-6358-5000",
     "EMAIL;TYPE=WORK,INTERNET:jaebum_park@kcc.co.kr",
-    "ADR;TYPE=WORK:;;반포대로 81;서울특별시;서초구;06657;대한민국",
+    "ADR;TYPE=WORK:;;반포대로 81;서울특별시;서초구;06657;",
     "URL:https://www.kccautorium.co.kr",
     "URL:https://woqja11-cyber.github.io/audi_seocho/",
     "URL:" + PAGE_URL,
@@ -670,12 +670,26 @@ h1,h2,h3,p{margin:0}
     "END:VCARD"
   ];
   function foldLine(line){
+    // RFC 6350: 75옥텟 이하로 접고, 이어지는 줄은 공백으로 시작한다. 단어 중간에서
+    // 끊기지 않도록 가까운 공백을 먼저 찾는다.
     var enc = new TextEncoder();
+    var LIMIT = 73;
     var out = [], cur = "", len = 0;
+    function bytes(str){ var n = 0; for (var k = 0; k < str.length; k++) n += enc.encode(str[k]).length; return n; }
     for (var i = 0; i < line.length; i++){
       var ch = line[i];
       var b = enc.encode(ch).length;
-      if (len + b > 71){ out.push(cur); cur = " "; len = 1; }
+      if (len + b > LIMIT){
+        var cut = cur.lastIndexOf(" ");
+        if (cut > 20 && bytes(cur.slice(cut)) < 24){
+          out.push(cur.slice(0, cut + 1));
+          cur = " " + cur.slice(cut + 1);
+        } else {
+          out.push(cur);
+          cur = " ";
+        }
+        len = bytes(cur);
+      }
       cur += ch; len += b;
     }
     out.push(cur);
