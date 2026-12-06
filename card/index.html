@@ -189,6 +189,12 @@ h1,h2,h3,p{margin:0}
 .tile[data-brand="clip"] .tic{color:#03A94D}
 .tile[data-brand="kk"] .tic{color:#8A6A00}
 .tile[data-brand="mail"] .tic{color:var(--wine)}
+.tile.wide{grid-column:1/-1;padding:12px 13px}
+.tile.wide .ttx{flex:1}
+.tile .tgo{margin-left:auto;flex:none;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--muted);overflow:visible;transition:color .18s,transform .18s var(--ease)}
+.tile .tgo svg{width:14px;height:14px}
+.tile:hover .tgo{color:var(--wine);transform:translateX(2px)}
 
 /* ---------- location ---------- */
 .map-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
@@ -451,10 +457,6 @@ h1,h2,h3,p{margin:0}
         <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.2 4.8 2.8-4.8 2.8V9.2Z" fill="currentColor" stroke="none"/></svg></span>
         <span class="ttx"><b>꼬꼬차</b><span>실차 리뷰 · 쇼츠</span></span>
       </a>
-      <a class="tile" href="https://www.youtube.com/channel/UC3LSPofawrGDmuJTK-HXySg" target="_blank" rel="noopener" data-brand="yt">
-        <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.2 4.8 2.8-4.8 2.8V9.2Z" fill="currentColor" stroke="none"/></svg></span>
-        <span class="ttx"><b>아우디맨</b><span>아우디 이야기</span></span>
-      </a>
       <a class="tile" href="https://www.instagram.com/audi.kr/" target="_blank" rel="noopener" data-brand="ig">
         <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
         <span class="ttx"><b>@audi.kr</b><span>인스타그램 · 릴스</span></span>
@@ -475,9 +477,10 @@ h1,h2,h3,p{margin:0}
         <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 6.7 8.2 6 8.2-6"/></svg></span>
         <span class="ttx"><b>이메일</b><span>메일 보내기</span></span>
       </a>
-      <a class="tile" href="https://www.kccautorium.co.kr" target="_blank" rel="noopener" data-brand="kcc">
+      <a class="tile wide" href="https://www.kccautorium.co.kr" target="_blank" rel="noopener" data-brand="kcc">
         <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg></span>
         <span class="ttx"><b>KCC오토리움</b><span>아우디 공식딜러</span></span>
+        <span class="tgo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </a>
     </div>
   </section>
