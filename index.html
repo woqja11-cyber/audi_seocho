@@ -689,6 +689,10 @@ footer b{color:var(--muted);font-weight:600}
 .npbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
 .npbar p{margin:0;font-size:11.5px;color:var(--muted-2);line-height:1.5;letter-spacing:-.01em}
 .npbar .btn{height:42px;padding:0 14px;font-size:12.5px;border-radius:11px;flex:0 0 auto}
+@media (max-width:719px){
+  .npbar{display:block}
+  .npbar .btn{width:100%;margin-top:9px}
+}
 @media (min-width:720px){
   .nphotos{padding:18px 22px 6px}
   .npg{grid-template-columns:repeat(4,1fr);gap:10px}
@@ -2165,15 +2169,19 @@ function paintSheet(){
     + optBadgeHTML(t, true);
 
   var seed=(RENDER_SEED&&RENDER_SEED[m.id])||{};
+  /* 고른 트림 라인(S-line/BLACK EDITION)에만 있는 색도 칩에 사진 배지가 붙도록 */
+  var _lk = lineKeyOf(trimOf(m, sh.trim)), _ln = null;
+  (seed.lines||[]).forEach(function(l){ if(l.key===_lk) _ln=l; });
   var hasE=seed.ext||{}, hasI=seed.int||{};
+  function _has(set, nm){ return !!(set && set[nm]); }
   document.getElementById("shExt").innerHTML = m.ext.map(function(c){
-    var has=!!hasE[c.n];
+    var has=_has(hasE,c.n) || _has(_ln&&_ln.ext,c.n);
     return '<button class="chip'+(has?' hasr':'')+'" data-ext="'+esc(c.n)+'" aria-pressed="'+(c.n===sh.ext)+'"'
       + (has?' title="공식 렌더 있음"':'')+'>'
       + '<i style="background:'+c.h+'"></i>'+esc(c.n)+(c.q>0? '<u>즉시 '+c.q+'</u>':'')+'</button>';
   }).join("");
   document.getElementById("shInt").innerHTML = m.int.map(function(c){
-    var has=!!hasI[c.n];
+    var has=_has(hasI,c.n) || _has(_ln&&_ln.int,c.n);
     return '<button class="chip'+(has?' hasr':'')+'" data-int="'+esc(c.n)+'" aria-pressed="'+(c.n===sh.int)+'"'
       + (has?' title="공식 렌더 있음"':'')+'>'
       + '<i style="background:'+c.h+'"></i>'+esc(c.n)+(c.q>0? '<u>즉시 '+c.q+'</u>':'')+'</button>';
