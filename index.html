@@ -1406,13 +1406,13 @@ function rtvPreload(){
   if(s&&s.v&&s.v.f34){ var im=new Image(); im.src=RTV.src(s.v.f34); }
 }
 function rtvPaint(){
-  var m2=sh.model; if(!m2) return;
+  var m=sh.model; if(!m) return;
   [].forEach.call(rtvModeEl.querySelectorAll("button"), function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-mode")===RTV.mode?"true":"false"); });
   var set=rtvSet(), avail=rtvAvail(set);
   /* 외부 렌더가 막힌 화면(미니앱)에서는 같은 폴더에 받아 둔 각도만 보여 준다 */
   if(RTV.offline && set && set.code){
-    var have=(RC_SEED[m2.id]||{})[set.code]||[];
+    var have=(RC_SEED[m.id]||{})[set.code]||[];
     var keep=avail.filter(function(a){ return have.indexOf(a[0])>=0; });
     if(keep.length) avail=keep;
   }
@@ -1426,15 +1426,15 @@ function rtvPaint(){
     rtv3d.style.display="";
   } else { rtv3d.style.display="none"; }
   if(!avail.length){
-    rtvImg.src=m2.img; rtvImg.alt=m2.en; rtvDots.innerHTML=""; rtvReset(); rtvWarnRefresh(); return;
+    rtvImg.src=m.img; rtvImg.alt=m.en; rtvDots.innerHTML=""; rtvReset(); rtvWarnRefresh(); return;
   }
   if(RTV.ai>=avail.length) RTV.ai=0;
   var v=avail[RTV.ai];
   /* 외부 렌더가 막힌 화면(미니앱)에서는 앞서 실패한 뒤로는 바로 같은 폴더 사본을 쓴다 */
-  var url = RTV.offline ? "assets/rc/"+m2.id+"-"+set.code+"-"+v[0]+".jpg" : RTV.src(set.v[v[0]]);
+  var url = RTV.offline ? "assets/rc/"+m.id+"-"+set.code+"-"+v[0]+".jpg" : RTV.src(set.v[v[0]]);
   if(RTV.offline) rtvImg.dataset.fb="1";
   rtvWarnRefresh();
-  rtvImg.src=url; rtvImg.alt=m2.en+" "+v[1];
+  rtvImg.src=url; rtvImg.alt=m.en+" "+v[1];
   rtvDots.innerHTML=avail.map(function(a,i){
     return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===RTV.ai)+'">'+a[1]+'</button>'; }).join("");
 }
