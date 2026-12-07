@@ -1935,23 +1935,28 @@ function isRealCode(c){ return /^[A-Z0-9]{1,4}$/.test(String(c||"")); }
 /* 트림 → 외관 라인: S-line / BLACK EDITION 은 휠·범퍼가 다른 별도 렌더(lines[])를 쓴다. */
 function lineKeyOf(t){
   var d=(((t&&t.disp)||"")+" "+((t&&t.body)||"")).toUpperCase();
+  /* 라인(lines[])은 차종마다 있는 키가 다르다. A6만 파워트레인별로 나뉘어 있다. */
+  var mid=(typeof sh!=="undefined"&&sh&&sh.model)?sh.model.id:"";
   if(/BLACK\s*EDITION/.test(d)) return "black";
   if(/S[-\s]?LINE/.test(d)){
-    /* S-line이라도 엔진(파워트레인)마다 carline·기본 휠이 다르다 → 라인을 따로 둔다. */
-    if(/55\s*TFSI/.test(d)) return "sline55";
-    if(/45\s*TFSI/.test(d)) return "sline45";
+    /* A6는 S-line이라도 엔진(파워트레인)마다 carline·기본 휠이 다르다 → 라인을 따로 둔다. */
+    if(mid==="a6"){
+      if(/55\s*TFSI/.test(d)) return "sline55";
+      if(/45\s*TFSI/.test(d)) return "sline45";
+    }
     return "sline";                       /* 40 TFSI · 40 TDI qu. (20" 10스포크 트위스트) */
   }
-  if(/ADVANCED/.test(d)) return "adv";
+  if(/ADVANCED/.test(d) && mid==="a6") return "adv";
   return "base";
 }
 function lineLabel(k){
-  return k==="black"  ? "BLACK EDITION 외관 · 21인치 블랙 휠"
-       : k==="sline"  ? "S-line 외관 · 20인치 10스포크 트위스트 휠"
-       : k==="sline45"? "S-line 외관 · 20인치 멀티 스포크 휠"
-       : k==="sline55"? "S-line 외관 · 21인치 Audi Sport 휠"
-       : k==="adv"    ? "Advanced 외관 · 19인치 5트윈 스포크 휠"
-       : "";
+  var mid=(typeof sh!=="undefined"&&sh&&sh.model)?sh.model.id:"";
+  if(k==="black")  return mid==="a6" ? "BLACK EDITION 외관 · 21인치 블랙 휠" : "BLACK EDITION 외관 · 블랙 패키지";
+  if(k==="sline")  return mid==="a6" ? "S-line 외관 · 20인치 10스포크 트위스트 휠" : "S-line 외관 · 전용 휠";
+  if(k==="sline45") return "S-line 외관 · 20인치 멀티 스포크 휠";
+  if(k==="sline55") return "S-line 외관 · 21인치 Audi Sport 휠";
+  if(k==="adv")     return "Advanced 외관 · 19인치 5트윈 스포크 휠";
+  return "";
 }
 function rtvLine(){
   var d=RTV.data; if(!d||!d.lines||!d.lines.length||!sh.model) return null;
