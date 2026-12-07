@@ -1049,7 +1049,7 @@ footer b{color:var(--muted);font-weight:600}
       <div class="tdcard" id="tdCard">
         <div class="tdcard-hd">
           <b id="tdcTitle">시승 예약 안내</b>
-          <p>아래 내용으로 접수해 두었습니다. 담당자가 확인 후 연락드립니다.</p>
+          <p>아래 내용으로 시승 신청서를 만들었습니다. 문자로 보내주시면 바로 확인하겠습니다.</p>
         </div>
         <div class="tdcard-bd" id="tdcRows"></div>
         <div class="tdcard-ft">
@@ -1165,7 +1165,7 @@ footer b{color:var(--muted);font-weight:600}
         <p class="kicker">News &amp; Media</p>
         <h2>아우디 뉴스 · <b>소식</b></h2>
       </div>
-      <p class="stat">공식 · 팀장님 채널</p>
+      <p class="stat">공식 · 아우디 코리아</p>
     </div>
     <div class="news">
       <a href="https://www.audi.co.kr/ko/aboutaudi/audikoreanews/" target="_blank" rel="noopener">
@@ -1203,9 +1203,9 @@ footer b{color:var(--muted);font-weight:600}
       <div class="col">
         <div class="links">
           <a href="card/" target="_blank" rel="noopener">디지털 명함 <span>e-card</span></a>
-          <a href="https://www.audi.co.kr/ko/models/" target="_blank" rel="noopener">아우디 차종 안내 <span>models</span></a>
+          <a href="https://www.audi.co.kr/ko/models/" target="_blank" rel="noopener">차종 안내 <span>models</span></a>
           <a href="https://www.audi.co.kr/ko/tools/dealer-search/" target="_blank" rel="noopener">전시장 위치 <span>showroom</span></a>
-          <a href="https://www.audimedia.tv/" target="_blank" rel="noopener">아우디 공식 미디어 <span>media</span></a>
+          <a href="https://www.audimedia.tv/" target="_blank" rel="noopener">공식 미디어 <span>media</span></a>
           <a href="https://www.audi.co.kr/ko/aboutaudi/audikoreanews/" target="_blank" rel="noopener">아우디 뉴스 <span>news</span></a>
           <a href="#testdrive">시승 신청 <span>test drive</span></a>
         </div>
@@ -1216,7 +1216,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <b>조창희</b> · KCC오토리움 아우디 서초전시장 · 서울 서초구 반포대로 81<br>
+    <b>조창희 팀장</b> · KCC오토리움 아우디 서초전시장 · 서울 서초구 반포대로 81<br>
 <br>
     표시 가격은 아우디 코리아 공식 소비자가격이며, 실제 계약 조건과 재고는 상담 시 확정됩니다. 색상은 공식 색상표 기준입니다.
   </div>
@@ -3734,7 +3734,7 @@ function goStep(id, msg){
   });
 })();
 
-/* ---------------- 접수: Google 시트 + Gmail 직통(Apps Script) + 클립보드 ---------------- */
+/* ---------------- 상담노트: 복사 + 문자·메일 보내기 ---------------- */
 var SHEET_API = "";
 function tryCopy(txt){
   try{
@@ -3746,7 +3746,7 @@ function tryCopy(txt){
   }catch(e){}
   /* 클립보드 API 직접 호출은 미니앱에서 경고가 떠 쓰지 않는다(execCommand+선택으로 대체). */
 }
-/* 팀장님 Google Apps Script 웹앱으로 상담노트를 보낸다.
+/* 상담노트 접수 함수(본 사이트용). 조창희 팀장님 페이지에서는 접수 API를 비워 둔다.
    Content-Type 을 text/plain 으로 두면 브라우저 예비요청(OPTIONS) 없이 바로 POST 된다. */
 function sendToSheet(payload){
   if(!SHEET_API || SHEET_API.indexOf("__SHEET_API_ID__") >= 0) return Promise.reject(new Error("endpoint not set"));
@@ -3760,13 +3760,13 @@ function sendToSheet(payload){
 }
 function markMailSent(){
   var el = document.getElementById("noteSendHint");
-  if(el) el.innerHTML = "문자 앱에서 <b>전송</b>만 눌러주세요. 상담노트는 <b>팀장님 시트와 메일로 접수</b>됐습니다.";
+  if(el) el.innerHTML = "문자 앱에서 <b>전송</b>만 눌러주세요. 상담노트는 복사되어 있습니다.";
 }
 function markMailBlocked(){
   var el = document.getElementById("noteSendHint");
   if(el) el.innerHTML = "상담노트가 <b>클립보드에 복사</b>됐습니다. 문자 앱에 붙여넣어 보내주세요.";
 }
-/* 상담노트: 구글시트·Gmail 접수 → 접수 완료 카드(전화 / 문자 선택) */
+/* 상담노트: 복사 → 문자·메일로 보내기 */
 /* 중고차 대차 사진 6장을 긴 변 1000px · JPEG 75%로 줄여 base64 로 만든다 */
 function collectPhotos(){
   var items = [];
@@ -3839,11 +3839,11 @@ function showNoteDone(ok){
   a.addEventListener("click", function(e){
     if(e && e.preventDefault) e.preventDefault();
     if(sending || sentDone) return;         /* 전송 중 연타 · 접수 완료 후 재접수 차단 */
-    lockNoteBtn("접수 중…");
+    lockNoteBtn("복사 중…");
     var txt = noteText();
     tryCopy(txt);
     var hintEl = document.getElementById("noteSendHint");
-    if(hintEl) hintEl.innerHTML = "접수 중입니다...";
+    if(hintEl) hintEl.innerHTML = "복사 중입니다...";
     var m = modelById(S.model), t = m ? trimOf(m, S.trim) : null;
     var payload = {
       kind: "상담",
