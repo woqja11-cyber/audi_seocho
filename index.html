@@ -1947,6 +1947,8 @@ function lineKeyOf(t, mid){
     return "sline";                       /* 40 TFSI · 40 TDI qu. (20" 10스포크 트위스트) */
   }
   if(/ADVANCED/.test(d) && mid==="a6") return "adv";
+  /* A3는 Premium 트림이 별도 라인(18" 5-Y-스포크 · S라인 익스테리어)이라 렌더가 다르다. */
+  if(mid==="a3" && /PREMIUM/.test(d) && !/QUATTRO/.test(d)) return "premium";
   return "base";
 }
 function lineLabel(k){
@@ -1956,6 +1958,7 @@ function lineLabel(k){
   if(k==="sline45") return "S-line 외관 · 20인치 멀티 스포크 휠";
   if(k==="sline55") return "S-line 외관 · 21인치 Audi Sport 휠";
   if(k==="adv")     return "Advanced 외관 · 19인치 5트윈 스포크 휠";
+  if(k==="premium" && mid==="a3") return "Premium 외관 · 18인치 5-Y-스포크 휠 · S라인 익스테리어";
   return "";
 }
 function rtvLine(){
