@@ -1933,10 +1933,10 @@ function rtvLoad(id){
 /* 3D 딥링크에는 실제 색상 코드(대문자·숫자 1~4자리)만 쓴다. 코드를 모르는 색의 로컬 파일명 슬러그는 제외. */
 function isRealCode(c){ return /^[A-Z0-9]{1,4}$/.test(String(c||"")); }
 /* 트림 → 외관 라인: S-line / BLACK EDITION 은 휠·범퍼가 다른 별도 렌더(lines[])를 쓴다. */
-function lineKeyOf(t){
+function lineKeyOf(t, mid){
   var d=(((t&&t.disp)||"")+" "+((t&&t.body)||"")).toUpperCase();
   /* 라인(lines[])은 차종마다 있는 키가 다르다. A6만 파워트레인별로 나뉘어 있다. */
-  var mid=(typeof sh!=="undefined"&&sh&&sh.model)?sh.model.id:"";
+  if(mid==null) mid=(typeof sh!=="undefined"&&sh&&sh.model)?sh.model.id:"";
   if(/BLACK\s*EDITION/.test(d)) return "black";
   if(/S[-\s]?LINE/.test(d)){
     /* A6는 S-line이라도 엔진(파워트레인)마다 carline·기본 휠이 다르다 → 라인을 따로 둔다. */
@@ -3137,7 +3137,7 @@ function sha256hex(str){
 /* ---------------- 상담노트 사진 4장 (앞 3/4 · 측면 · 뒤 3/4 · 실내 시트) ---------------- */
 function notePhotoLineKey(){
   var m = modelById(S.model); if(!m) return "base";
-  var t = trimOf(m, S.trim); return t ? lineKeyOf(t) : "base";
+  var t = trimOf(m, S.trim); return t ? lineKeyOf(t, m.id) : "base";
 }
 function notePhotoCaption(){
   var m = modelById(S.model), t = trimOf(m, S.trim);
