@@ -83,8 +83,8 @@ h1,h2,h3,p{margin:0}
 /* ---------- header ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 0}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand img{width:78px;height:auto;opacity:.92}
-.brand .div{width:1px;height:22px;background:var(--line-2)}
+.brand svg.audi-mark{width:78px;height:auto;display:block;flex:none;color:var(--ink);opacity:.92}
+.brand .div{width:1px;height:26px;background:var(--line-2)}
 .brand .word{font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:.02em;color:var(--ink-2);white-space:nowrap}
 .top-act{display:flex;gap:4px}
 .icon-btn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
@@ -252,7 +252,7 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- footer ---------- */
 .foot{margin:26px 22px 0;padding:18px 0 24px;border-top:1px solid var(--line);text-align:center}
-.foot img{width:58px;margin:0 auto 10px;opacity:.34}
+.foot svg.audi-mark{width:58px;height:auto;display:block;margin:0 auto 10px;color:var(--ink);opacity:.34}
 .foot .l1{font-size:11px;color:var(--muted);letter-spacing:-.01em;line-height:1.6}
 .foot .l2{font-family:var(--serif);font-style:italic;font-size:11px;color:var(--line-2);margin-top:7px;letter-spacing:.04em}
 
@@ -348,7 +348,12 @@ h1,h2,h3,p{margin:0}
 
   <div class="top">
     <div class="brand">
-      <img src="assets/rings.png" alt="Audi" width="78" height="23">
+      <svg class="audi-mark" viewBox="0 0 282 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Audi">
+        <g fill="none" stroke="currentColor" stroke-width="10.5">
+          <circle cx="50" cy="50" r="44.75"/><circle cx="110.6" cy="50" r="44.75"/>
+          <circle cx="171.2" cy="50" r="44.75"/><circle cx="231.8" cy="50" r="44.75"/>
+        </g>
+      </svg>
       <span class="div" aria-hidden="true"></span>
       <span class="word">Seocho</span>
     </div>
@@ -364,7 +369,7 @@ h1,h2,h3,p{margin:0}
 
   <section class="id">
     <div>
-      <p class="kicker">KCC Autotorium · Seocho</p>
+      <p class="kicker">KCC Autorium · Seocho</p>
       <h1>박재범 <span class="role-tag">영업부 과장</span></h1>
       <p class="en">Park Jae Bum</p>
       <p class="org">아우디공식딜러 KCC오토리움(주)<br>아우디 서초전시장</p>
@@ -558,7 +563,12 @@ h1,h2,h3,p{margin:0}
   </section>
 
   <footer class="foot">
-    <img src="assets/rings.png" alt="" width="58" height="17" aria-hidden="true">
+    <svg class="audi-mark" viewBox="0 0 282 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="10.5">
+        <circle cx="50" cy="50" r="44.75"/><circle cx="110.6" cy="50" r="44.75"/>
+        <circle cx="171.2" cy="50" r="44.75"/><circle cx="231.8" cy="50" r="44.75"/>
+      </g>
+    </svg>
     <p class="l1">아우디공식딜러 KCC오토리움(주) 아우디 서초전시장<br>서울 서초구 반포대로 81 (서초동, 영림빌딩) 1층</p>
     <p class="l2">Digital Business Card</p>
   </footer>
