@@ -1812,7 +1812,7 @@ var heroPl = null;
     v.addEventListener("volumechange", syncLabel);
     v.addEventListener("timeupdate", function(){
       if(!isOpen || vmodPl.active() !== v || !v.duration) return;
-      if(v.currentTime / v.duration > 0.55) vmodPl.armNext();
+      if(v.currentTime / v.duration > 0.12) vmodPl.armNext();
     });
   });
 
