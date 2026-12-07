@@ -1648,10 +1648,11 @@ var heroPl = null;
     v.addEventListener("playing", function(){ hero.classList.add("playing"); });
     v.addEventListener("volumechange", syncLabel);
     v.addEventListener("ended", function(){ if(heroPl.active() === v) heroPl.next(); });
-    /* 다음 편 받아 두기: 지금 편이 절반을 지나면 숨은 슬롯에 물린다 */
+    /* 다음 편 받아 두기: 지금 편이 12%를 지나면 숨은 슬롯에 미리 물린다 (고화질 원본이 커져
+       전환 직전에 받기 시작하면 끝에서 마지막 프레임이 멈춰 보인다) */
     v.addEventListener("timeupdate", function(){
       if(heroPl.active() !== v || !v.duration) return;
-      if(v.currentTime / v.duration > 0.55) heroPl.armNext();
+      if(v.currentTime / v.duration > 0.12) heroPl.armNext();
     });
   });
 
@@ -1740,7 +1741,7 @@ var heroPl = null;
     v.addEventListener("volumechange", syncLabel);
     v.addEventListener("timeupdate", function(){
       if(!isOpen || vmodPl.active() !== v || !v.duration) return;
-      if(v.currentTime / v.duration > 0.55) vmodPl.armNext();
+      if(v.currentTime / v.duration > 0.12) vmodPl.armNext();
     });
   });
 
