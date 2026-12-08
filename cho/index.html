@@ -3146,9 +3146,11 @@ function paintQuote(skipWon){
   /* 할인금액 */
   var disW = document.getElementById("qcDiscWon");
   if(disW) disW.addEventListener("input", function(){
-    var n = parseInt(String(disW.value).replace(/[^0-9]/g, ""), 10) || 0;
+    var raw = String(disW.value).replace(/[^0-9]/g, "");
     var tp = (qcCompute().t || {}).p || 0;
-    S.qcDisc = String(Math.min(n, tp)); save("qcDisc"); paintQuote(true); render();
+    /* 빈 칸 = 자동 (장기렌트는 플러스렌터카 최대할인, 그 외 0) */
+    S.qcDisc = (raw === "") ? "" : String(Math.min(parseInt(raw, 10) || 0, tp));
+    save("qcDisc"); paintQuote(true); render();
   });
   /* 등록지역 */
   var regS = document.getElementById("qcRegion");
