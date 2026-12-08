@@ -571,6 +571,40 @@ footer b{color:var(--muted);font-weight:600}
 .chip.hasr::after{content:"사진";font-size:9px;color:#2e5e4e;font-weight:700;margin-left:-2px}
 .sfoot{margin-top:20px;padding:0 18px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
 .sfoot .row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+/* ---------- 선택한 내 아우디 — 시트 하단 큰 미리보기 (상담 버튼 바로 위) ---------- */
+.ssec-bvp{padding-top:17px}
+.bvp{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#fffdf8 0%,#f7f1e6 100%);
+  box-shadow:0 14px 30px -22px rgba(20,20,22,.45);padding:9px 9px 0}
+.bvpStage{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;
+  background:#fff;box-shadow:inset 0 0 0 1px rgba(20,20,22,.06)}
+.bvpStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  transition:opacity .22s ease}
+.bvpTag{position:absolute;left:9px;top:9px;display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:700;letter-spacing:.05em;color:#6b5a3a;background:rgba(255,255,255,.92);
+  border:1px solid #e8dcc4;border-radius:999px;padding:4px 9px;backdrop-filter:blur(6px)}
+.bvpTag::before{content:"";width:5px;height:5px;border-radius:50%;background:#2e5e4e;box-shadow:0 0 0 3px rgba(46,94,78,.16)}
+.bvpMini{position:absolute;right:8px;bottom:8px;width:92px;padding:3px 3px 0;border-radius:14px;
+  border:1px solid rgba(20,20,22,.12);background:rgba(255,255,255,.95);
+  box-shadow:0 8px 18px rgba(20,20,22,.18);cursor:pointer;transition:transform .16s ease;font:inherit}
+.bvpMini:active{transform:scale(.96)}
+.bvpMini img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:11px;
+  background:#fff;padding:2px}
+.bvpMini span{display:block;text-align:center;font-size:9.5px;font-weight:700;color:#5d574d;letter-spacing:-.01em;padding:3px 0 4px}
+.bvpMeta{padding:11px 7px 13px}
+.bvpTop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bvpTop b{font-size:17px;font-weight:600;letter-spacing:-.035em;line-height:1.2}
+.bvpTop em{font-style:normal;font-size:10px;color:var(--muted-2);white-space:nowrap}
+.bvpTop em i{font-style:normal;color:var(--red);font-weight:700}
+.bvpTrim{margin-top:3px;font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.02em;line-height:1.3}
+.bvpTrim span{font-weight:400;color:var(--muted-2);font-size:10.5px;margin-left:5px;letter-spacing:.02em}
+.bvpRows{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.bvpR{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.82);padding:7px 9px 8px}
+.bvpR>span{display:block;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--muted-2)}
+.bvpR>b{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:12px;font-weight:600;
+  letter-spacing:-.02em;color:var(--ink);line-height:1.2;overflow:hidden}
+.bvpR>b i{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(20,20,22,.16)}
+.bvpR>b u{text-decoration:none;flex:none;font:700 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;
+  color:#7d7466;background:rgba(20,20,22,.055);border-radius:4px;padding:2px 3px}
 
 /* ---------- test drive card ---------- */
 .tdcard{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden;margin-top:14px;display:none}
@@ -691,6 +725,17 @@ footer b{color:var(--muted);font-weight:600}
   text-align:right;padding:0 14px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .qfee-inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,22,.07)}
 .qfee-note{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted-2);letter-spacing:-.01em}
+/* 고객 견적서·문자 금리 표시 O / X (딜러 전용 · 모달 안에서만) */
+.qfee-sep{height:1px;background:var(--line);margin:18px 0 14px}
+.qfee-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:4px}
+.qfee-toggle p{margin:0;font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.qfee-toggle b{font-size:12px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.qfee-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px;width:100%}
+.qfee-seg button{display:flex;align-items:baseline;justify-content:center;gap:6px;height:42px;border-radius:11px;
+  border:1px solid var(--line-2);background:var(--paper);font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.qfee-seg button em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted-2)}
+.qfee-seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.qfee-seg button[aria-pressed="true"] em{color:rgba(255,255,255,.62)}
 
 .qpromo .qbody{max-height:94svh;background:var(--bg)}
 .qpromo-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);
@@ -1381,6 +1426,27 @@ footer b{color:var(--muted);font-weight:600}
       <h3>03 시트 (내장) <em>누르면 실내 사진으로 바뀝니다</em></h3>
       <div class="chips" id="shInt"></div>
     </div>
+    <div class="ssec ssec-bvp">
+      <h3>선택한 내 아우디 <em>고른 트림·색·시트 그대로, 크게</em></h3>
+      <div class="bvp" id="bvp">
+        <div class="bvpStage" id="bvpStage">
+          <img id="bvpBig" src="../assets/a6.webp" alt="">
+          <span class="bvpTag" id="bvpTag">외관</span>
+          <button class="bvpMini" id="bvpMini" type="button" aria-label="실내 사진 크게 보기">
+            <img id="bvpSmall" src="../assets/a6.webp" alt="">
+            <span id="bvpSmallLab">실내 보기</span>
+          </button>
+        </div>
+        <div class="bvpMeta">
+          <div class="bvpTop"><b id="bvpName">Audi</b><em id="bvpQty"></em></div>
+          <div class="bvpTrim" id="bvpTrim"></div>
+          <div class="bvpRows">
+            <div class="bvpR"><span>외장 색상</span><b id="bvpExt"></b></div>
+            <div class="bvpR"><span>시트 (내장)</span><b id="bvpInt"></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="ssec" style="padding-bottom:0">
       <p class="hint" id="shNote">색상·트림을 고르면 위 사진이 바로 바뀝니다. 정확한 가격은 다음 단계 ‘견적·금융’과 상담노트에서 확인하실 수 있습니다.</p>
     </div>
@@ -1479,10 +1545,10 @@ var S = {
   model:"", trim:"", ext:"", int:"",
   pay:"", tdModel:"", tdDate:"", tdTime:"", memo:"",
   qcModel:"", qcTrim:"", qcTerm:"60", qcDown:"0", qcRate:"",
-  qcDep:"0", qcDepFix:"", qcRes:"", qcDisc:"", qcFee:"", qcRegion:"서울",
+  qcDep:"0", qcDepFix:"", qcRes:"", qcDisc:"", qcFee:"", qcRateShow:"O", qcRegion:"서울",
   photos:[]
 };
-var KEYS = ["name","phone","plate","car","year","km","model","trim","ext","int","pay","tdModel","tdDate","tdTime","memo","qcModel","qcTrim","qcTerm","qcDown","qcDep","qcDepFix","qcRes","qcDisc","qcFee","qcRegion"];
+var KEYS = ["name","phone","plate","car","year","km","model","trim","ext","int","pay","tdModel","tdDate","tdTime","memo","qcModel","qcTrim","qcTerm","qcDown","qcDep","qcDepFix","qcRes","qcDisc","qcFee","qcRateShow","qcRegion"];
 
 function load(){
   KEYS.forEach(function(k){
@@ -1498,6 +1564,9 @@ function trimOf(m, key){ if(!m) return null; for(var i=0;i<m.trims.length;i++){ 
 function man(n){ return (n||0).toLocaleString("ko-KR"); }
 function won(n){ return Math.round(n||0).toLocaleString("ko-KR") + "원"; }
 function pctText(p){ var v = Math.round((parseFloat(p)||0)*10)/10; return (v % 1 === 0 ? String(Math.round(v)) : v.toFixed(1)) + "%"; }
+/* 딜러가 ‘금리 표시 X(숨김)’로 두면 고객 화면·견적서 이미지·문자 문구에서 금리를 빼다.
+   (기본값 O = 지금처럼 표시) */
+function rateShown(){ return (S.qcRateShow || "O") !== "X"; }
 function annuity(P, rate, n){ var i = (rate||0)/100/12; if(i <= 0) return P/n; var f = Math.pow(1+i, n); return P*i*f/(f-1); }
 function balloon(P, rv, rate, n){ var i = (rate||0)/100/12; if(i <= 0) return (P-rv)/n; var f = Math.pow(1+i, n); return (P*i*f - rv*i)/(f-1); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
@@ -2170,7 +2239,8 @@ function rtvPaint(){
   /* 색상 코드를 모르면 3D 딥링크로 그 색을 바로 열 수 없다 → 안내 문구도 바꾼다. */
   RTV.codeKnown = !!(RTV.data && ((RTV.mode==="int" ? (CI[sh.int]||intSet) : (CE[sh.ext]||extSet))));
   if(!avail.length){
-    rtvImg.src=m.img; rtvImg.alt=m.en; rtvDots.innerHTML=""; rtvReset(); rtvWarnRefresh(); return;
+    rtvImg.src=m.img; rtvImg.alt=m.en; rtvDots.innerHTML=""; rtvReset(); rtvWarnRefresh();
+    if(typeof paintBigPreview==="function") paintBigPreview(); return;
   }
   if(RTV.ai>=avail.length) RTV.ai=0;
   var v=avail[RTV.ai];
@@ -2183,6 +2253,7 @@ function rtvPaint(){
   rtvImg.src=url; rtvImg.alt=m.en+" "+v[1];
   rtvDots.innerHTML=avail.map(function(a,i){
     return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===RTV.ai)+'">'+a[1]+'</button>'; }).join("");
+  if(typeof paintBigPreview==="function") paintBigPreview();
 }
 function rtvStep(n){
   var avail=rtvAvail(rtvSet()); if(!avail.length) return;
@@ -2367,7 +2438,104 @@ function paintSheet(){
       + '<i style="background:'+c.h+'"></i>'+_cx(_ci,c.n)+esc(c.n)+(q>0? '<u>즉시 '+q+'</u>':'')+'</button>';
   }).join("");
   if(typeof rtvPaint==="function") rtvPaint();
+  if(typeof paintBigPreview==="function") paintBigPreview();
 }
+/* ---------------- 선택한 내 아우디 · 하단 큰 미리보기 (위 뷰어와 1:1 동기화) ----------------
+   paintSheet() → rtvPaint() 를 거쳐 트림·색·시트를 누를 때마다 같이 다시 그린다.
+   그림 주소는 위 뷰어와 같은 mediaservice 토큰(같은 wid)이라 캐시에서 바로 떠 깜빡이지 않는다. */
+var BVP = { mode:"ext" };
+var BVP_ANG = { f34:"3/4 앞", s:"측면", f:"정면", r34:"3/4 뒤", r:"후면", w:"휠",
+                front:"앞좌석", dash:"대시보드", rear:"뒷좌석" };
+function bvpLineOf(){
+  var m=sh.model; if(!m) return null;
+  var t=trimOf(m, sh.trim); if(!t) return null;
+  var seed=(RENDER_SEED&&RENDER_SEED[m.id])||{}, k=lineKeyOf(t), ln=null;
+  (seed.lines||[]).forEach(function(l){ if(l.key===k) ln=l; });
+  return ln;
+}
+function bvpPick(mode){
+  var d=RTV.data; if(!d||!sh.model) return null;
+  if(RTV.id && RTV.id!==sh.model.id) return null;   /* 차종을 바꾼 직후 옛 렌더가 잠깐 비치지 않게 */
+  var nm=(mode==="int")?sh.int:sh.ext;
+  function pick(o){ return (o&&o[mode]&&o[mode][nm])||null; }
+  var t=trimOf(sh.model, sh.trim), k=t?lineKeyOf(t):"base", ln=null;
+  (d.lines||[]).forEach(function(l){
+    if(l.key===k && ((l.ext&&Object.keys(l.ext).length)||(l.int&&Object.keys(l.int).length))) ln=l; });
+  if(ln){ var s=pick(ln); if(s) return s; }
+  var b=pick(d); if(b) return b;
+  var lines=d.lines||[];
+  for(var i=0;i<lines.length;i++){ var x=pick(lines[i]); if(x) return x; }
+  return null;
+}
+function bvpAng(mode){
+  var set=bvpPick(mode); if(!set||!set.v) return null;
+  var order=(mode==="int")?["front","dash","rear"]:["f34","s","f","r34","r","w"];
+  for(var i=0;i<order.length;i++) if(set.v[order[i]]) return {ang:order[i], tok:set.v[order[i]], code:String(set.code||"")};
+  return null;
+}
+function bvpUrl(mode){
+  var m=sh.model; if(!m) return "";
+  var a=bvpAng(mode); if(!a) return m.img;
+  var rcKey=rcId(), rcHas=RC_SEED[rcKey]||RC_SEED[m.id]||{}, code=a.code;
+  if(RTV.offline && code && rcHas[code] && rcHas[code].indexOf(a.ang)>=0)
+    return "../assets/rc/"+rcKey+"-"+code+"-"+a.ang+".jpg";
+  return RTV.src(a.tok);
+}
+function bvpCode(mode, nm){
+  var m=sh.model; if(!m) return "";
+  var seed=(RENDER_SEED&&RENDER_SEED[m.id])||{}, ln=bvpLineOf();
+  var map=Object.assign({}, (seed.codes&&seed.codes[mode])||{}, (ln&&ln.codes&&ln.codes[mode])||{});
+  var d=RTV.data||{};
+  var more=Object.assign({}, (d.codes&&d.codes[mode])||{}, (RTV.lineUse&&RTV.lineUse.codes&&RTV.lineUse.codes[mode])||{});
+  for(var k in more){ if(!map[k]) map[k]=more[k]; }
+  var c=String(map[nm]||"");
+  if(!/^[A-Z0-9]{2,4}$/.test(c)){ var a=bvpAng(mode); c=a?a.code:""; }
+  return /^[A-Z0-9]{2,4}$/.test(c) ? c.slice(0,2) : "";
+}
+function bvpSwatch(list, nm){
+  for(var i=0;i<(list||[]).length;i++){ if(list[i].n===nm) return list[i].h||""; }
+  return "";
+}
+function bvpCell(list, nm, mode){
+  var sw=bvpSwatch(list, nm), c=bvpCode(mode, nm);
+  return '<i style="background:'+(sw||"transparent")+'"></i>'+esc(nm||"—")+(c? '<u>'+esc(c)+'</u>' : '');
+}
+function paintBigPreview(){
+  var m=sh.model; if(!m) return;
+  var big=document.getElementById("bvpBig"), small=document.getElementById("bvpSmall");
+  if(!big||!small) return;
+  var t=trimOf(m, sh.trim)||m.trims[0], showInt=(BVP.mode==="int");
+  var bMode=showInt?"int":"ext", sMode=showInt?"ext":"int";
+  var bu=bvpUrl(bMode), su=bvpUrl(sMode);
+  if(big.getAttribute("data-src")!==bu){ big.setAttribute("data-src",bu); big.dataset.fb=""; big.src=bu; }
+  if(small.getAttribute("data-src")!==su){ small.setAttribute("data-src",su); small.src=su; }
+  var ba=bvpAng(bMode);
+  document.getElementById("bvpTag").textContent=(showInt?"실내 · ":"외관 · ")+((ba&&BVP_ANG[ba.ang])||"");
+  document.getElementById("bvpSmallLab").textContent=showInt?"외관 보기":"실내 보기";
+  document.getElementById("bvpMini").setAttribute("aria-label", showInt?"외관 사진 크게 보기":"실내 사진 크게 보기");
+  document.getElementById("bvpName").textContent=m.en;
+  document.getElementById("bvpTrim").innerHTML=esc(t.disp+(t.body? " "+t.body:""))
+    + (t.codes&&t.codes.length? '<span>'+esc(t.codes.join(" "))+'</span>' : '');
+  document.getElementById("bvpQty").innerHTML='즉시출고 <i>'+t.qty+'대</i>';
+  document.getElementById("bvpExt").innerHTML=bvpCell(m.ext, sh.ext, "ext");
+  document.getElementById("bvpInt").innerHTML=bvpCell(m.int, sh.int, "int");
+}
+(function(){
+  var mini=document.getElementById("bvpMini"), big=document.getElementById("bvpBig");
+  if(!mini||!big) return;
+  mini.addEventListener("click", function(){ BVP.mode=(BVP.mode==="int")?"ext":"int"; paintBigPreview(); });
+  big.addEventListener("error", function(){
+    var m=sh.model; if(!m) return;
+    if(this.dataset.fb!=="1"){
+      var a=bvpAng(BVP.mode), rcKey=rcId();
+      if(a && a.code){ this.dataset.fb="1";
+        var u="../assets/rc/"+rcKey+"-"+a.code+"-"+a.ang+".jpg";
+        this.setAttribute("data-src",u); this.src=u; return; }
+    }
+    this.dataset.fb="2"; this.setAttribute("data-src",m.img); this.src=m.img;
+  });
+  document.getElementById("bvpSmall").addEventListener("error", function(){ var m=sh.model; if(m) this.src=m.img; });
+})();
 document.getElementById("shTrims").addEventListener("click", function(e){
   var g = e.target.closest(".tgrp");
   if(g){ var m=sh.model, key=g.getAttribute("data-g");
@@ -2788,7 +2956,7 @@ function paintQuote(skipWon){
     rows.push(qcRow("공채 매입 (" + q.region + ")", won(q.bond)));
     rows.push(qcRow("초기 납입 예상", won(q.init)));
     rows.push(qcRow("월 납입 예상", won(q.monthly), true));
-    basis = "할부 금리 연 " + q.rate + "% 기준 · 취득세·공채·인지세는 초기 납입에 포함";
+    basis = (rateShown() ? "할부 금리 연 " + q.rate + "% 기준 · " : "") + "취득세·공채·인지세는 초기 납입에 포함";
   } else if(q.pay === "리스" || q.pay === "장기렌트"){
     head = '<div class="qc-top"><p class="k">예상 월 납입금</p><p class="v">' + man(q.monthly) + '<span>원</span></p></div>';
     sub = q.term + "개월 · 잔존가치 " + q.res + "%" + (q.depWon ? " · 보증금 " + pctText(q.depPct) : "") + " · 선수금 " + pctText(q.downPct);
@@ -2804,8 +2972,9 @@ function paintQuote(skipWon){
     rows.push(qcRow("초기 납입 예상", won(q.init)));
     rows.push(qcRow("월 납입 예상", won(q.monthly), true));
     basis = q.pay === "리스"
-      ? "리스 금리 연 " + q.rate + "% · 잔가율은 " + (c.m.id === "rsq8" ? "최저 월납 캐피탈(KDB)" : "최대잔가") + " 기준 · 취득세는 취득원가에 포함"
-      : "리스 잔가·금리 기준 예상치 · 렌트사 심사와 보험·정비 포함 조건에 따라 달라집니다";
+      ? ((rateShown() ? "리스 금리 연 " + q.rate + "% · " : "") + "잔가율은 " + (c.m.id === "rsq8" ? "최저 월납 캐피탈(KDB)" : "최대잔가") + " 기준 · 취득세는 취득원가에 포함")
+      : (rateShown() ? "리스 잔가·금리 기준 예상치 · 렌트사 심사와 보험·정비 포함 조건에 따라 달라집니다"
+                     : "리스 잔가 기준 예상치 · 렌트사 심사와 보험·정비 포함 조건에 따라 달라집니다");
   } else {
     head = '<div class="qc-top"><p class="k">예상 견적</p><p class="v dash">—</p></div>';
     sub = "결제 · 이용 방식을 고르면 취등록세와 월 납입금이 바로 계산됩니다.";
@@ -3145,14 +3314,16 @@ function sha256hex(str){
       hero = { label: "총 구매액", num: wonNum(q.total), sub: "취득세 · 공채 · 부대비용 포함" };
     } else if (pay === "할부"){
       specs = [["이용방식", "할부", ""], ["이용기간", q.term + "개월", ""],
-               ["선수금", pctText(q.downPct), wonFmt(q.downWon)], ["적용금리", "연 " + q.rate + "%", ""]];
+               ["선수금", pctText(q.downPct), wonFmt(q.downWon)]];
+      if (rateShown()) specs.push(["적용금리", "연 " + q.rate + "%", ""]);
       hero = { label: "예상 월 납입금", num: wonNum(q.monthly),
                sub: q.term + "개월 · 선수금 " + pctText(q.downPct) + (q.downWon ? " (" + wonFmt(q.downWon) + ")" : "") };
     } else {
-      specs = [["이용방식", pay, ""], ["이용기간", q.term + "개월", ""], ["적용금리", "연 " + q.rate + "%", ""],
+      specs = [["이용방식", pay, ""], ["이용기간", q.term + "개월", ""],
                ["선수금", pctText(q.downPct), wonFmt(q.downWon)],
                ["보증금", q.depWon ? pctText(q.depPct) : "없음", q.depWon ? wonFmt(q.depWon) : ""],
                ["잔존가치", q.res + "%", wonFmt(q.rv)]];
+      if (rateShown()) specs.splice(2, 0, ["적용금리", "연 " + q.rate + "%", ""]);
       hero = { label: "예상 월 납입금", num: wonNum(q.monthly),
                sub: q.term + "개월 · 선수금 포함 총 납입 " + wonFmt(q.monthly * q.term + q.downWon) };
     }
@@ -3199,7 +3370,8 @@ function sha256hex(str){
             + (pay === "할부" ? " · 인지세 " + (q.stamp ? wonFmt(q.stamp) : "해당 없음") : "");
     var foot = "* 개별소비세 " + (q.taxRate || "-") + "% 기준 공식 소비자가 예상치 · 지역·캐피탈 심사에 따라 달라질 수 있습니다."
              + ((pay === "리스" || pay === "장기렌트") ? " 잔존가치 " + wonFmt(q.rv) + "은 계약 종료 시 별도 정산됩니다." : "")
-             + (pay === "장기렌트" ? " 리스 잔가·금리 기준 예상치이며 보험·정비 포함 조건에 따라 달라집니다." : "");
+             + (pay === "장기렌트" ? (rateShown() ? " 리스 잔가·금리 기준 예상치이며 보험·정비 포함 조건에 따라 달라집니다."
+                                                        : " 리스 잔가 기준 예상치이며 보험·정비 포함 조건에 따라 달라집니다.") : "");
     yEnd = cardBox(g, X, yEnd + 22, CW, SOFT, 22, false, function(c, w){
       var px = 40, half = px + (w - px * 2) / 2;
       T(c, totalLab, px, 48, .4, "left", f(12.5, 600), INK2);
@@ -4010,7 +4182,7 @@ document.getElementById("btnReset").addEventListener("click", function(){
   }
   resetArmed = false; b.textContent = "새 상담노트 쓰기";
   KEYS.forEach(function(k){ localStorage.removeItem("aoh."+k); });
-  S = {name:"",phone:"",plate:"",car:"",year:"",km:"",model:"",trim:"",ext:"",int:"",pay:"",tdModel:"",tdDate:"",tdTime:"",memo:"",qcModel:"",qcTrim:"",qcTerm:"60",qcDown:"0",qcRate:"",qcFee:"0",photos:[]};
+  S = {name:"",phone:"",plate:"",car:"",year:"",km:"",model:"",trim:"",ext:"",int:"",pay:"",tdModel:"",tdDate:"",tdTime:"",memo:"",qcModel:"",qcTrim:"",qcTerm:"60",qcDown:"0",qcRate:"",qcFee:"0",qcRateShow:"O",photos:[]};
   ["fPlate","fCar","fYear","fKm","fNameA","fNameB","fPhoneA","fPhoneB","fMemo","fTdDate","fTdTime"].forEach(function(id){
     var el = document.getElementById(id); if(el) el.value = "";
   });
