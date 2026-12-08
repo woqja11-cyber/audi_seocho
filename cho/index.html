@@ -3333,7 +3333,8 @@ function paintQuote(skipWon){
       var ksig = kmList.join(",");
       if(kmChips.getAttribute("data-sig") !== ksig){
         kmChips.innerHTML = kmList.map(function(v){
-          return '<button type="button" data-km="' + v + '" aria-pressed="' + (String(v) === String(S.qcKm || 20000)) + '">' + (v / 10000) + (v % 10000 ? "." + (v % 10000) / 1000 : "") + '만km</button>';
+          var klab = (v % 10000 === 0) ? String(v / 10000) : (v / 10000).toFixed(1);
+          return '<button type="button" data-km="' + v + '" aria-pressed="' + (String(v) === String(S.qcKm || 20000)) + '">' + klab + '만km</button>';
         }).join("");
         kmChips.setAttribute("data-sig", ksig);
       }
