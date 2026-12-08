@@ -2473,12 +2473,20 @@ function bvpAng(mode){
   for(var i=0;i<order.length;i++) if(set.v[order[i]]) return {ang:order[i], tok:set.v[order[i]], code:String(set.code||"")};
   return null;
 }
+function bvpRcUrl(code, ang){
+  /* 미니앱처럼 외부 CDN이 막힌 화면: 같은 폴더에 받아 둔 사본(트림 라인 → 기본 라인 순) */
+  var m=sh.model; if(!m) return "";
+  var keys=[rcId(), m.id];
+  for(var i=0;i<keys.length;i++){
+    var has=RC_SEED[keys[i]];
+    if(has && has[code] && has[code].indexOf(ang)>=0) return "../assets/rc/"+keys[i]+"-"+code+"-"+ang+".jpg";
+  }
+  return "";
+}
 function bvpUrl(mode){
   var m=sh.model; if(!m) return "";
   var a=bvpAng(mode); if(!a) return m.img;
-  var rcKey=rcId(), rcHas=RC_SEED[rcKey]||RC_SEED[m.id]||{}, code=a.code;
-  if(RTV.offline && code && rcHas[code] && rcHas[code].indexOf(a.ang)>=0)
-    return "../assets/rc/"+rcKey+"-"+code+"-"+a.ang+".jpg";
+  if(RTV.offline && a.code){ var rc=bvpRcUrl(a.code, a.ang); if(rc) return rc; }
   return RTV.src(a.tok);
 }
 function bvpCode(mode, nm){
@@ -2527,10 +2535,8 @@ function paintBigPreview(){
   big.addEventListener("error", function(){
     var m=sh.model; if(!m) return;
     if(this.dataset.fb!=="1"){
-      var a=bvpAng(BVP.mode), rcKey=rcId();
-      if(a && a.code){ this.dataset.fb="1";
-        var u="../assets/rc/"+rcKey+"-"+a.code+"-"+a.ang+".jpg";
-        this.setAttribute("data-src",u); this.src=u; return; }
+      var a=bvpAng(BVP.mode), u=(a&&a.code)?bvpRcUrl(a.code, a.ang):"";
+      if(u){ this.dataset.fb="1"; this.setAttribute("data-src",u); this.src=u; return; }
     }
     this.dataset.fb="2"; this.setAttribute("data-src",m.img); this.src=m.img;
   });
