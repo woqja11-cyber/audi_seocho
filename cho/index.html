@@ -1081,7 +1081,7 @@ footer b{color:var(--muted);font-weight:600}
           <button type="button" data-down="20" aria-pressed="false">20%</button>
           <button type="button" data-down="30" aria-pressed="false">30%</button>
         </div>
-        <input type="range" class="qc-range" id="qcRange" min="0" max="50" step="1" value="0" aria-label="선수금 비율">
+        <input type="range" class="qc-range" id="qcRange" min="0" max="40" step="1" value="0" aria-label="선수금 비율">
         <div class="qc-wonrow">
           <input class="inp" id="qcWon" inputmode="numeric" placeholder="0" aria-label="선수금 만원 단위 입력">
           <span>만원 직접 입력</span>
@@ -1096,9 +1096,8 @@ footer b{color:var(--muted);font-weight:600}
           <button type="button" data-dep="20" aria-pressed="false">20%</button>
           <button type="button" data-dep="30" aria-pressed="false">30%</button>
           <button type="button" data-dep="40" aria-pressed="false">40%</button>
-          <button type="button" data-dep="50" aria-pressed="false">50%</button>
         </div>
-        <input type="range" class="qc-range" id="qcDepRange" min="0" max="50" step="1" value="0" aria-label="보증금 비율">
+        <input type="range" class="qc-range" id="qcDepRange" min="0" max="40" step="1" value="0" aria-label="보증금 비율">
         <div class="qc-wonrow">
           <input class="inp" id="qcDepWon" inputmode="numeric" placeholder="0" aria-label="보증금 만원 단위 입력">
           <span>만원 직접 입력</span>
@@ -1109,6 +1108,12 @@ footer b{color:var(--muted);font-weight:600}
         <div class="qc-lbrow"><p class="qc-lb">잔존가치</p><b id="qcResV">—</b></div>
         <div class="qc-chips" id="qcResChips"></div>
         <input type="range" class="qc-range" id="qcResRange" min="20" max="70" step="1" value="60" aria-label="잔존가치 비율">
+        <p class="qc-base" id="qcResNote"></p>
+      </div>
+
+      <div class="qc-opt off" id="qcKmWrap">
+        <div class="qc-lbrow"><p class="qc-lb">약정거리</p><b id="qcKmV">20,000km</b></div>
+        <div class="qc-chips" id="qcKmChips"></div>
       </div>
 
       <div class="qc-opt" id="qcDiscWrap">
@@ -1622,7 +1627,7 @@ var DEALER = {
 };
 /* 견적기 기초값 — build.py 가 work/quick-quote(긿리스 실측)에서 계산해 넣는다.
    고객용 페이지이므로 정가·세금·금리·잔가만 쓰고 내부 할인/프로모션 금액은 절대 쓰지 않는다. */
-var QC = {"acq":0.07,"evCut":1400000,"fee":100000,"bondPct":0.13,"bondBuy":0.12,"bond":{"_설명":"자동차 등록 공채(도시철도채권·지역개발채권) 매입률 + 즉시매도 할인율. build.py 가 이 파일을 읽어 DATA.bond 로 넣는다. 매일 동기화 때 이 파일의 base_date/rates 를 갱신하고 build.py 를 다시 돌리면 1초 재고·견적(quote)과 개인 홈페이지(audi_seocho)가 함께 최신값으로 바뀐다.","base_date":"2026-10-22","checked_at":"2026-12-07","source":"국가법령정보센터 현행 자치법규(서울·부산·대구·인천·경기·울산·세종·대전·제주 조례 별표) · 굿리스(goodls.co.kr) 서울 매입률 12% 실측 대조","basis":"비사업용 승용(승차정원 6인승 이하) 신규등록 · 취득세 과세표준 = 최종차량가 ÷ 1.1","discount":{"lease":0.13,"installment":0.16,"note":"굿리스 공채할인 기본값(리스 13% · 할부 16%). 공채를 즉시매도할 때의 할인율로, 공채 부담액 = 매입액 × 이 비율."},"rates":{"서울":{"bond":"도시철도공채","small":0.0,"mid":0.12,"large":0.2,"suv":0.05,"rv7_fixed":390000,"ev":0.12,"ev_credit":2500000,"confidence":"확인","memo":"소형(1,000~1,600cc) 2028-12-31까지 면제 · 중형 12% · 2,000cc 이상 20% · 다목적형(SUV) 5% · 7인승 이상 39만원 정액. 굿리스 서울 12% 실측 일치"},"경기":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 초과 8% · 2,000cc 초과 12% · 5,000원 미만 절사 · 전기차 면제"},"인천":{"bond":"지역개발채권","small":0.0,"mid":0.0,"large":0.05,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"2,000cc 이상 일반형만 5%, 나머지는 2026-12-31까지 면제"},"부산":{"bond":"도시철도채권","small":0.0,"mid":0.0,"large":0.0,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"비사업용 신규등록 전부 면제(2026-12-31까지)"},"대구":{"bond":"도시철도채권","small":0.0,"mid":0.0,"large":0.05,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"2,000cc 이상 5%, 나머지 2029-12-31까지 면제"},"대전":{"bond":"지역개발채권","small":0.0,"mid":0.04,"large":0.05,"suv":0.04,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 4% · 2,000cc 이상 5%"},"세종":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 8% · 2,000cc 이상 12%"},"울산":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 8% · 2,000cc 이상 12%"},"광주":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 초과 8% · 2,000cc 초과 12% (조례 원문 재확인 필요)"},"강원":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"충북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"충남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"전북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"전남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 초과 8% · 2,000cc 초과 12% (조례 원문 재확인 필요)"},"경북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"경남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"제주":{"bond":"지역개발채권","small":0.0,"mid":0.0,"large":0.0,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"비사업용 신규등록 매입 면제(2026-12-31까지)"}},"mileage":{"_설명":"약정거리별 최대잔가 보정(%p). 2026-12-06 굿리스 실측(A3 40 TFSI 60개월 · 하나캐피탈) → 10,000km 49% / 20,000km 48% / 30,000km 44%. 20,000km 기준값에 이 보정을 더한다.","10000":1.0,"20000":0.0,"30000":-4.0},"auto_tax":{"_설명":"자동차세를 리스료에 포함할 때 월 부담 = 배기량 × 200원 × 1.3(지방교육세) ÷ 12. A3 1,984cc 실측 +43,000원/월과 일치","per_cc_year":200,"edu_rate":1.3},"deposit_credit":{"_설명":"보증금을 넣으면 월 납입금이 줄어드는 비율(실측). A3 60개월 하나캐피탈: 보증금 4,150,000원 → 월 19,500원 할인(574,300 → 554,800), 8,310,000원 → 39,100원 할인. 금리에 비례하므로 연금리 × 0.92 로 계산한다.","rate_factor":0.92}},"min":{"60":20,"48":25,"36":30},"inst":{"60":5.71,"48":5.73,"36":5.75},"lease":{"a3":{"res":{"36":60,"48":54,"60":48},"rate":{"36":6.35,"48":6.2,"60":6.12}},"a5":{"res":{"36":61,"48":55,"60":49},"rate":{"36":6.34,"48":6.19,"60":6.11}},"a6":{"res":{"36":68,"48":62,"60":56},"rate":{"36":6.44,"48":6.29,"60":6.21}},"a8":{"res":{"36":57,"48":51,"60":45},"rate":{"36":7.27,"48":7.12,"60":7.04}},"q3":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.78,"48":6.63,"60":6.55}},"q5":{"res":{"36":67,"48":61,"60":55},"rate":{"36":6.76,"48":6.61,"60":6.53}},"q7":{"res":{"36":63,"48":57,"60":51},"rate":{"36":6.83,"48":6.68,"60":6.6}},"q8":{"res":{"36":63,"48":57,"60":51},"rate":{"36":6.83,"48":6.68,"60":6.6}},"a6etron":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.78,"48":6.63,"60":6.55}},"rsq8":{"res":{"36":52,"48":46,"60":40},"rate":{"36":7.3,"48":7.15,"60":7.07}}},"rent":{"a3|t1|3.5":{"res":{"36":45,"48":40,"60":35},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":621,"cc":1984,"match":"near"},"a3|t1|5.0":{"res":{"36":45,"48":40,"60":35},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":621,"cc":1984,"match":"near"},"a3|t2|3.5":{"res":{"36":45,"48":40,"60":35},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":1000,"cc":1984,"match":"near"},"a3|t2|5.0":{"res":{"36":45,"48":40,"60":35},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":1000,"cc":1984,"match":"near"},"a5|t1|3.5":{"res":{"36":48,"48":42,"60":36},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":559,"cc":1984,"match":"near"},"a5|t1|5.0":{"res":{"36":48,"48":42,"60":36},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":559,"cc":1984,"match":"exact"},"a5|t2|3.5":{"res":{"36":48,"48":42,"60":36},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":1000,"cc":1984,"match":"exact"},"a5|t2|5.0":{"res":{"36":48,"48":42,"60":36},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":1000,"cc":1984,"match":"exact"},"a6|t1|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":930,"cc":1984,"match":"exact"},"a6|t1|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t2|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t2|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"exact"},"a6|t3|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t3|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t4|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"exact"},"a6|t4|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.25,"48":6.19,"60":6.45},"dc":980,"cc":1984,"match":"exact"},"a6|t5|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t5|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.25,"48":6.19,"60":6.45},"dc":980,"cc":1984,"match":"near"},"a6|t6|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":1101,"cc":1984,"match":"exact"},"a6|t6|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.25,"48":6.19,"60":6.45},"dc":1101,"cc":1984,"match":"exact"},"a6|t7|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":1101,"cc":1984,"match":"near"},"a6|t7|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.67,"48":6.61,"60":6.87},"dc":688,"cc":1984,"match":"exact"},"a6|t8|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":1610,"cc":1984,"match":"exact"},"a6|t8|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.67,"48":6.61,"60":6.87},"dc":1610,"cc":1984,"match":"exact"},"a6|t9|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":1610,"cc":1984,"match":"near"},"a6|t9|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.67,"48":6.61,"60":6.87},"dc":1610,"cc":1984,"match":"near"},"a6|t10|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":1290,"cc":2995,"match":"exact"},"a6|t10|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.67,"48":6.61,"60":6.87},"dc":1290,"cc":2995,"match":"exact"},"a8|t1|3.5":{"res":{"36":44,"48":36,"60":29},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":4200,"cc":2995,"match":"near"},"a8|t1|5.0":{"res":{"36":44,"48":36,"60":29},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":4200,"cc":2995,"match":"near"},"q3|t1|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.95,"48":6.89,"60":7.15},"dc":800,"cc":1984,"match":"exact"},"q3|t1|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":800,"cc":1984,"match":"exact"},"q3|t2|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.95,"48":6.89,"60":7.15},"dc":800,"cc":1984,"match":"exact"},"q3|t2|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":800,"cc":1984,"match":"exact"},"q3|t3|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.9,"48":6.84,"60":7.1},"dc":800,"cc":1968,"match":"near"},"q3|t3|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":800,"cc":1984,"match":"near"},"q5|t1|3.5":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.75,"48":6.69,"60":6.95},"dc":700,"cc":1984,"match":"near"},"q5|t1|5.0":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.44,"48":6.38,"60":6.64},"dc":700,"cc":1984,"match":"near"},"q5|t2|3.5":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.75,"48":6.69,"60":6.95},"dc":700,"cc":1984,"match":"exact"},"q5|t2|5.0":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.44,"48":6.38,"60":6.64},"dc":700,"cc":1984,"match":"exact"},"q5|t3|3.5":{"res":{"36":50,"48":42,"60":34},"irr":{"36":6.7,"48":6.64,"60":6.9},"dc":800,"cc":1984,"match":"near"},"q5|t3|5.0":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.44,"48":6.38,"60":6.64},"dc":700,"cc":1984,"match":"near"},"q5|t4|3.5":{"res":{"36":50,"48":42,"60":34},"irr":{"36":6.7,"48":6.64,"60":6.9},"dc":1000,"cc":1984,"match":"near"},"q5|t4|5.0":{"res":{"36":50,"48":42,"60":34},"irr":{"36":5.83,"48":5.77,"60":6.03},"dc":800,"cc":1984,"match":"near"},"q5|t5|3.5":{"res":{"36":50,"48":42,"60":34},"irr":{"36":6.7,"48":6.64,"60":6.9},"dc":1000,"cc":1984,"match":"near"},"q5|t5|5.0":{"res":{"36":50,"48":42,"60":34},"irr":{"36":5.83,"48":5.77,"60":6.03},"dc":800,"cc":1984,"match":"near"},"q7|t1|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":2200,"cc":2967,"match":"exact"},"q7|t1|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":2200,"cc":2967,"match":"exact"},"q8|t1|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.56,"48":6.5,"60":6.76},"dc":1200,"cc":2967,"match":"exact"},"q8|t1|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.56,"48":6.5,"60":6.76},"dc":1200,"cc":2967,"match":"exact"},"q8|t2|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.56,"48":6.5,"60":6.76},"dc":1800,"cc":2967,"match":"exact"},"q8|t2|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.56,"48":6.5,"60":6.76},"dc":1800,"cc":2967,"match":"exact"},"a6etron|t1|3.5":{"res":{"36":42,"48":36,"60":33},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":0,"cc":0,"match":"fam"},"a6etron|t1|5.0":{"res":{"36":42,"48":36,"60":33},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":0,"cc":0,"match":"fam"},"rsq8|t1|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":7.0,"48":6.94,"60":7.2},"dc":0,"cc":0,"match":"fam"},"rsq8|t1|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":7.0,"48":6.94,"60":7.2},"dc":0,"cc":0,"match":"fam"}},"rentcfg":{"baseIrr":7.0,"termAdj":{"12":2.0,"24":2.0,"36":0.5,"48":0.44,"60":0.7},"kmAdj":{"25000":0.12,"30000":0.285,"35000":0.415,"40000":0.595,"20000":0.0},"depRate":3.0,"feeWithhold":0.967,"acq":0.04,"gong":0.003,"stamp":27500,"carTax":{"low":19,"high":24,"hiCc":2500},"park":3920,"union":600,"insurance":[{"min":200000000,"amt":3300000},{"min":150000000,"amt":2400000},{"min":100000000,"amt":1800000},{"min":70000000,"amt":1700000},{"min":0,"amt":1300000}],"insDetail":{"보험사":"삼성화재","운전연령":"만26세이상","대물":"5억원","자손":"1억원","무보험차상해":"2억원","면책금":"50만원(차량가 8천만↑ 100만원)","정비":"불포함","대인":"무한(Ⅰ·Ⅱ)"}},"ev":["a6etron"]};
+var QC = {"acq":0.07,"evCut":1400000,"fee":100000,"resCap":0.3,"resSpan":9.0,"leaseKm":{"10000":1,"20000":0,"30000":-4},"rentKmRes":{"10000":2,"15000":1,"20000":0,"25000":-3,"30000":-7,"35000":-10,"40000":-14},"depMax":40,"downMax":40,"depDownMax":40,"depRate":0.926,"bondPct":0.13,"bondBuy":0.12,"bond":{"_설명":"자동차 등록 공채(도시철도채권·지역개발채권) 매입률 + 즉시매도 할인율. build.py 가 이 파일을 읽어 DATA.bond 로 넣는다. 매일 동기화 때 이 파일의 base_date/rates 를 갱신하고 build.py 를 다시 돌리면 1초 재고·견적(quote)과 개인 홈페이지(audi_seocho)가 함께 최신값으로 바뀐다.","base_date":"2026-10-22","checked_at":"2026-12-07","source":"국가법령정보센터 현행 자치법규(서울·부산·대구·인천·경기·울산·세종·대전·제주 조례 별표) · 굿리스(goodls.co.kr) 서울 매입률 12% 실측 대조","basis":"비사업용 승용(승차정원 6인승 이하) 신규등록 · 취득세 과세표준 = 최종차량가 ÷ 1.1","discount":{"lease":0.13,"installment":0.16,"note":"굿리스 공채할인 기본값(리스 13% · 할부 16%). 공채를 즉시매도할 때의 할인율로, 공채 부담액 = 매입액 × 이 비율."},"rates":{"서울":{"bond":"도시철도공채","small":0.0,"mid":0.12,"large":0.2,"suv":0.05,"rv7_fixed":390000,"ev":0.12,"ev_credit":2500000,"confidence":"확인","memo":"소형(1,000~1,600cc) 2028-12-31까지 면제 · 중형 12% · 2,000cc 이상 20% · 다목적형(SUV) 5% · 7인승 이상 39만원 정액. 굿리스 서울 12% 실측 일치"},"경기":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 초과 8% · 2,000cc 초과 12% · 5,000원 미만 절사 · 전기차 면제"},"인천":{"bond":"지역개발채권","small":0.0,"mid":0.0,"large":0.05,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"2,000cc 이상 일반형만 5%, 나머지는 2026-12-31까지 면제"},"부산":{"bond":"도시철도채권","small":0.0,"mid":0.0,"large":0.0,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"비사업용 신규등록 전부 면제(2026-12-31까지)"},"대구":{"bond":"도시철도채권","small":0.0,"mid":0.0,"large":0.05,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"2,000cc 이상 5%, 나머지 2029-12-31까지 면제"},"대전":{"bond":"지역개발채권","small":0.0,"mid":0.04,"large":0.05,"suv":0.04,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 4% · 2,000cc 이상 5%"},"세종":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 8% · 2,000cc 이상 12%"},"울산":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"1,600cc 이상 8% · 2,000cc 이상 12%"},"광주":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 초과 8% · 2,000cc 초과 12% (조례 원문 재확인 필요)"},"강원":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"충북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"충남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"전북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"전남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 초과 8% · 2,000cc 초과 12% (조례 원문 재확인 필요)"},"경북":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"경남":{"bond":"지역개발채권","small":0.0,"mid":0.08,"large":0.12,"suv":0.08,"rv7_fixed":null,"ev":0.0,"ev_credit":0,"confidence":"추정","memo":"1,600cc 이상 8% · 2,000cc 이상 12% (조례 원문 재확인 필요)"},"제주":{"bond":"지역개발채권","small":0.0,"mid":0.0,"large":0.0,"suv":0.0,"rv7_fixed":0,"ev":0.0,"ev_credit":0,"confidence":"확인","memo":"비사업용 신규등록 매입 면제(2026-12-31까지)"}},"mileage":{"_설명":"약정거리별 최대잔가 보정(%p). 2026-12-06 굿리스 실측(A3 40 TFSI 60개월 · 하나캐피탈) → 10,000km 49% / 20,000km 48% / 30,000km 44%. 20,000km 기준값에 이 보정을 더한다.","10000":1.0,"20000":0.0,"30000":-4.0},"auto_tax":{"_설명":"자동차세를 리스료에 포함할 때 월 부담 = 배기량 × 200원 × 1.3(지방교육세) ÷ 12. A3 1,984cc 실측 +43,000원/월과 일치","per_cc_year":200,"edu_rate":1.3},"deposit_credit":{"_설명":"보증금을 넣으면 월 납입금이 줄어드는 비율(실측). A3 60개월 하나캐피탈: 보증금 4,150,000원 → 월 19,500원 할인(574,300 → 554,800), 8,310,000원 → 39,100원 할인. 금리에 비례하므로 연금리 × 0.92 로 계산한다.","rate_factor":0.92}},"min":{"60":20,"48":25,"36":30},"inst":{"60":5.71,"48":5.73,"36":5.75},"lease":{"a3":{"res":{"36":60,"48":54,"60":48},"rate":{"36":6.35,"48":6.2,"60":6.12},"maxRes":{"36":60,"48":54,"60":48},"maxRate":{"36":6.35,"48":6.2,"60":6.12},"min":{"60":20,"48":25,"36":30}},"a5":{"res":{"36":61,"48":55,"60":49},"rate":{"36":6.34,"48":6.19,"60":6.11},"maxRes":{"36":61,"48":55,"60":49},"maxRate":{"36":6.34,"48":6.19,"60":6.11},"min":{"60":20,"48":25,"36":30}},"a6":{"res":{"36":67,"48":61,"60":55},"rate":{"36":6.33,"48":6.18,"60":6.1},"maxRes":{"36":68,"48":62,"60":56},"maxRate":{"36":6.44,"48":6.29,"60":6.21},"min":{"60":20,"48":25,"36":30}},"a8":{"res":{"36":54,"48":48,"60":42},"rate":{"36":6.36,"48":6.21,"60":6.13},"maxRes":{"36":57,"48":51,"60":45},"maxRate":{"36":7.27,"48":7.12,"60":7.04},"min":{"60":20,"48":25,"36":30}},"q3":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.78,"48":6.63,"60":6.55},"maxRes":{"36":62,"48":56,"60":50},"maxRate":{"36":6.78,"48":6.63,"60":6.55},"min":{"60":20,"48":25,"36":30}},"q5":{"res":{"36":67,"48":61,"60":55},"rate":{"36":6.76,"48":6.61,"60":6.53},"maxRes":{"36":67,"48":61,"60":55},"maxRate":{"36":6.76,"48":6.61,"60":6.53},"min":{"60":20,"48":25,"36":30}},"q7":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.34,"48":6.19,"60":6.11},"maxRes":{"36":63,"48":57,"60":51},"maxRate":{"36":6.83,"48":6.68,"60":6.6},"min":{"60":20,"48":25,"36":30}},"q8":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.34,"48":6.19,"60":6.11},"maxRes":{"36":63,"48":57,"60":51},"maxRate":{"36":6.83,"48":6.68,"60":6.6},"min":{"60":20,"48":25,"36":30}},"a6etron":{"res":{"36":62,"48":56,"60":50},"rate":{"36":6.78,"48":6.63,"60":6.55},"maxRes":{"36":62,"48":56,"60":50},"maxRate":{"36":6.78,"48":6.63,"60":6.55},"min":{"60":20,"48":25,"36":30}},"rsq8":{"res":{"36":42,"48":36,"60":30},"rate":{"36":6.05,"48":5.9,"60":5.82},"maxRes":{"36":54,"48":48,"60":42},"maxRate":{"36":11.53,"48":11.38,"60":11.3},"min":{"60":20,"48":25,"36":30}}},"rent":{"a3|t1|3.5":{"res":{"36":45,"48":40,"60":35},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":621,"cc":1984,"match":"near"},"a3|t1|5.0":{"res":{"36":45,"48":40,"60":35},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":621,"cc":1984,"match":"near"},"a3|t2|3.5":{"res":{"36":45,"48":40,"60":35},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":1000,"cc":1984,"match":"near"},"a3|t2|5.0":{"res":{"36":45,"48":40,"60":35},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":1000,"cc":1984,"match":"near"},"a5|t1|3.5":{"res":{"36":48,"48":42,"60":36},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":559,"cc":1984,"match":"near"},"a5|t1|5.0":{"res":{"36":48,"48":42,"60":36},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":559,"cc":1984,"match":"exact"},"a5|t2|3.5":{"res":{"36":48,"48":42,"60":36},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":1000,"cc":1984,"match":"exact"},"a5|t2|5.0":{"res":{"36":48,"48":42,"60":36},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":1000,"cc":1984,"match":"exact"},"a6|t1|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":930,"cc":1984,"match":"exact"},"a6|t1|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t2|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t2|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"exact"},"a6|t3|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t3|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t4|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"exact"},"a6|t4|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.25,"48":6.19,"60":6.45},"dc":980,"cc":1984,"match":"exact"},"a6|t5|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":980,"cc":1984,"match":"near"},"a6|t5|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.25,"48":6.19,"60":6.45},"dc":980,"cc":1984,"match":"near"},"a6|t6|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":1101,"cc":1984,"match":"exact"},"a6|t6|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.25,"48":6.19,"60":6.45},"dc":1101,"cc":1984,"match":"exact"},"a6|t7|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":1101,"cc":1984,"match":"near"},"a6|t7|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.67,"48":6.61,"60":6.87},"dc":688,"cc":1984,"match":"exact"},"a6|t8|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":1610,"cc":1984,"match":"exact"},"a6|t8|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.67,"48":6.61,"60":6.87},"dc":1610,"cc":1984,"match":"exact"},"a6|t9|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":1610,"cc":1984,"match":"near"},"a6|t9|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.67,"48":6.61,"60":6.87},"dc":1610,"cc":1984,"match":"near"},"a6|t10|3.5":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":1290,"cc":2995,"match":"exact"},"a6|t10|5.0":{"res":{"36":52,"48":45,"60":39},"irr":{"36":6.67,"48":6.61,"60":6.87},"dc":1290,"cc":2995,"match":"exact"},"a8|t1|3.5":{"res":{"36":44,"48":36,"60":29},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":4200,"cc":2995,"match":"near"},"a8|t1|5.0":{"res":{"36":44,"48":36,"60":29},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":4200,"cc":2995,"match":"near"},"q3|t1|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.95,"48":6.89,"60":7.15},"dc":800,"cc":1984,"match":"exact"},"q3|t1|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":800,"cc":1984,"match":"exact"},"q3|t2|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.95,"48":6.89,"60":7.15},"dc":800,"cc":1984,"match":"exact"},"q3|t2|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":800,"cc":1984,"match":"exact"},"q3|t3|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.9,"48":6.84,"60":7.1},"dc":800,"cc":1968,"match":"near"},"q3|t3|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.8,"48":6.74,"60":7.0},"dc":800,"cc":1984,"match":"near"},"q5|t1|3.5":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.75,"48":6.69,"60":6.95},"dc":700,"cc":1984,"match":"near"},"q5|t1|5.0":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.44,"48":6.38,"60":6.64},"dc":700,"cc":1984,"match":"near"},"q5|t2|3.5":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.75,"48":6.69,"60":6.95},"dc":700,"cc":1984,"match":"exact"},"q5|t2|5.0":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.44,"48":6.38,"60":6.64},"dc":700,"cc":1984,"match":"exact"},"q5|t3|3.5":{"res":{"36":50,"48":42,"60":34},"irr":{"36":6.7,"48":6.64,"60":6.9},"dc":800,"cc":1984,"match":"near"},"q5|t3|5.0":{"res":{"36":50,"48":42,"60":36},"irr":{"36":6.44,"48":6.38,"60":6.64},"dc":700,"cc":1984,"match":"near"},"q5|t4|3.5":{"res":{"36":50,"48":42,"60":34},"irr":{"36":6.7,"48":6.64,"60":6.9},"dc":1000,"cc":1984,"match":"near"},"q5|t4|5.0":{"res":{"36":50,"48":42,"60":34},"irr":{"36":5.83,"48":5.77,"60":6.03},"dc":800,"cc":1984,"match":"near"},"q5|t5|3.5":{"res":{"36":50,"48":42,"60":34},"irr":{"36":6.7,"48":6.64,"60":6.9},"dc":1000,"cc":1984,"match":"near"},"q5|t5|5.0":{"res":{"36":50,"48":42,"60":34},"irr":{"36":5.83,"48":5.77,"60":6.03},"dc":800,"cc":1984,"match":"near"},"q7|t1|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":2200,"cc":2967,"match":"exact"},"q7|t1|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.6,"48":6.54,"60":6.8},"dc":2200,"cc":2967,"match":"exact"},"q8|t1|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.56,"48":6.5,"60":6.76},"dc":1200,"cc":2967,"match":"exact"},"q8|t1|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.56,"48":6.5,"60":6.76},"dc":1200,"cc":2967,"match":"exact"},"q8|t2|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.56,"48":6.5,"60":6.76},"dc":1800,"cc":2967,"match":"exact"},"q8|t2|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":6.56,"48":6.5,"60":6.76},"dc":1800,"cc":2967,"match":"exact"},"a6etron|t1|3.5":{"res":{"36":42,"48":36,"60":33},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":0,"cc":0,"match":"fam"},"a6etron|t1|5.0":{"res":{"36":42,"48":36,"60":33},"irr":{"36":7.5,"48":7.44,"60":7.7},"dc":0,"cc":0,"match":"fam"},"rsq8|t1|3.5":{"res":{"36":48,"48":40,"60":32},"irr":{"36":7.0,"48":6.94,"60":7.2},"dc":0,"cc":0,"match":"fam"},"rsq8|t1|5.0":{"res":{"36":48,"48":40,"60":32},"irr":{"36":7.0,"48":6.94,"60":7.2},"dc":0,"cc":0,"match":"fam"}},"rentcfg":{"baseIrr":7.0,"termAdj":{"12":2.0,"24":2.0,"36":0.5,"48":0.44,"60":0.7},"kmAdj":{"25000":0.12,"30000":0.285,"35000":0.415,"40000":0.595,"20000":0.0},"depRate":3.0,"feeWithhold":0.967,"acq":0.04,"gong":0.003,"stamp":27500,"carTax":{"low":19,"high":24,"hiCc":2500},"park":3920,"union":600,"insurance":[{"min":200000000,"amt":3300000},{"min":150000000,"amt":2400000},{"min":100000000,"amt":1800000},{"min":70000000,"amt":1700000},{"min":0,"amt":1300000}],"insDetail":{"보험사":"삼성화재","운전연령":"만26세이상","대물":"5억원","자손":"1억원","무보험차상해":"2억원","면책금":"50만원(차량가 8천만↑ 100만원)","정비":"불포함","대인":"무한(Ⅰ·Ⅱ)"}},"ev":["a6etron"]};
 
 /* ---------------- state ---------------- */
 var S = {
@@ -1630,10 +1635,10 @@ var S = {
   model:"", trim:"", ext:"", int:"",
   pay:"", tdModel:"", tdDate:"", tdTime:"", memo:"",
   qcModel:"", qcTrim:"", qcTerm:"60", qcDown:"0", qcRate:"",
-  qcDep:"0", qcDepFix:"", qcRes:"", qcDisc:"", qcFee:"", qcRateShow:"O", qcRegion:"서울",
+  qcDep:"0", qcDepFix:"", qcRes:"", qcKm:"20000", qcDisc:"", qcFee:"", qcRateShow:"O", qcRegion:"서울",
   photos:[]
 };
-var KEYS = ["name","phone","plate","car","year","km","model","trim","ext","int","pay","tdModel","tdDate","tdTime","memo","qcModel","qcTrim","qcTerm","qcDown","qcDep","qcDepFix","qcRes","qcDisc","qcFee","qcRateShow","qcRegion"];
+var KEYS = ["name","phone","plate","car","year","km","model","trim","ext","int","pay","tdModel","tdDate","tdTime","memo","qcModel","qcTrim","qcTerm","qcDown","qcDep","qcDepFix","qcRes","qcKm","qcDisc","qcFee","qcRateShow","qcRegion"];
 
 function load(){
   KEYS.forEach(function(k){
@@ -3073,11 +3078,38 @@ function qcBondOf(base, m, t){
   if (typeof disc !== "number") disc = 0.13;
   return Math.round(buy * disc / 10) * 10;
 }
+/* 약정거리 보정(%p) — 리스는 굿리스 실측(1만 +1 / 2만 0 / 3만 −4), 장기렌트는 플러스렌터카 엑셀(1만 +2 / 2만 0 / 2.5만 −3 / 3만 −7 / 3.5만 −10 / 4만 −14) */
+function qcKmOf(kind){
+  var km = String(S.qcKm || "20000");
+  var tbl = (kind === "rent") ? (QC.rentKmRes || {}) : (QC.leaseKm || {});
+  var v = tbl[km];
+  return (typeof v === "number") ? v : 0;
+}
 function qcLeaseRange(m, term){
   var ls = (QC.lease || {})[m.id] || { res:{}, rate:{} };
   var mx = (ls.res || {})[String(term)] || 50;
   var mn = (QC.min || {})[String(term)] || 20;
-  return { min: mn, max: mx };
+  var d = S.pay === "장기렌트" ? 0 : qcKmOf("lease");   /* 잔존 맥스도 약정거리만큼 같이 내려간다(하나 55→51) */
+  return { min: mn, max: Math.max(mn, mx + d) };
+}
+/* 잔가를 맥스에서 내리면 그 캐피탈 금리도 내려간다(굿리스 실측 · 9%p 이상 −0.30%p) */
+function qcResRateCut(maxRes, res){
+  var cap = (QC.resCap != null ? QC.resCap : 0.30), span = (QC.resSpan || 9);
+  return Math.max(0, Math.min(cap, (maxRes - res) / span * cap));
+}
+/* 리스 적용금리 — 하나(기본) 잔가·금리와 최대잔가 캐피탈 잔가·금리 사이를 잔가에 맞춰 고른다.
+   기본 잔가보다 낮추면 −0.30%p 한도로 내려가고(A6 60m 55% 6.10 → 46% 5.80),
+   최대잔가 쪽으로 올리면 그 캐피탈 금리로 올라간다(56% 6.21). */
+function qcLeaseRate(m, term, res){
+  var ls = (QC.lease || {})[m.id] || {};
+  var r0 = (ls.rate || {})[String(term)] || 0;
+  var rm = (ls.maxRate || {})[String(term)] || r0;
+  var x0 = (ls.res || {})[String(term)] || 50;
+  var xm = (ls.maxRes || {})[String(term)] || x0;
+  var r;
+  if (xm > x0 && res > x0) r = r0 + (rm - r0) * (Math.min(res, xm) - x0) / (xm - x0);
+  else r = r0 - qcResRateCut(x0, res);
+  return Math.round(r * 100) / 100;
 }
 /* ── 장기렌트 — 플러스렌터카 12월 장기견적기 실측(1초 재고·견적과 같은 rent_plus.json) ──
    트림별 [36/48/60 잔가율]·IRR·최대할인을 build.py 가 QC.rent 에 담아 둔다. */
@@ -3122,11 +3154,17 @@ function qcCompute(){
   var fee = QC.fee || 0;
   var cost = base + acq + fee;
   var term = parseInt(S.qcTerm || "60", 10);
-  var dp = Math.max(0, Math.min(60, parseFloat(S.qcDown) || 0));
+  /* 보증금·선납금 한도(굿리스·플러스렌터카 실측 2026-12-08): 각 40% · 합산 40% */
+  var DPMAX = (QC.depMax != null ? QC.depMax : 40), DNMAX = (QC.downMax != null ? QC.downMax : 40);
+  var SUMX = (QC.depDownMax != null ? QC.depDownMax : 40);
+  var dp = Math.max(0, Math.min(DNMAX, parseFloat(S.qcDown) || 0));
+  var _depRaw = Math.max(0, Math.min(DPMAX, parseFloat(S.qcDep) || 0));
+  if (dp + _depRaw > SUMX) _depRaw = Math.max(0, SUMX - dp);
   var downWon = Math.min(base, Math.round(base * dp / 100 / 10000) * 10000);
-  var depPct = Math.max(0, Math.min(50, parseFloat(S.qcDep) || 0));
+  var depPct = _depRaw;
   var depWon = (S.qcDepFix !== "" && S.qcDepFix != null)
-    ? Math.min(base, Math.round((parseFloat(S.qcDepFix) || 0) * 10000 / 10000) * 10000)
+    ? Math.min(base, Math.round((parseFloat(S.qcDepFix) || 0) * 10000 / 10000) * 10000,
+               Math.round(base * Math.max(0, Math.min(DPMAX, SUMX - dp)) / 100 / 10000) * 10000)
     : Math.round(base * depPct / 100 / 10000) * 10000;
   var q = { m:m, t:t, base:base, ev:ev, cut:cut, acq:acq, bond:bond, fee:fee, cost:cost,
             term:term, downPct:dp, downWon:downWon, pay:(S.pay || ""), res:0, rv:0, rate:0,
@@ -3145,7 +3183,12 @@ function qcCompute(){
     /* 플러스렌터카 12월 장기견적기 — 월 렌트료 = (PMT(IRR/12, 개월, −(취득원가+렌트피), 잔가÷1.1)
        − 보증금 3% 이자 + 보험·자동차세·차고지 월분) × 1.1, 100원 단위 */
     var rc = QC.rentcfg, msrpWon = Math.round(msrp * 10000);
-    q.res = (rentSpec.res || {})[String(term)] || 40;
+    /* 표 잔가(2만km 기준) + 약정거리 보정 → 필요하면 1% 단위로 조정(엑셀 잔가조정과 같은 역할) */
+    var _tblRes = (rentSpec.res || {})[String(term)] || 40;
+    q.resTbl = Math.max(0, _tblRes + qcKmOf("rent"));
+    q.res = (S.qcRes === "" || S.qcRes == null) ? q.resTbl
+          : Math.max(0, Math.min(90, parseFloat(S.qcRes) || q.resTbl));
+    q.resMin = Math.max(0, q.resTbl - 10); q.resMax = q.resTbl + 10;
     var supply = base / 1.1;
     q.acq = supply * (rc.acq != null ? rc.acq : 0.04);
     q.bond = supply * (rc.gong != null ? rc.gong : 0.003);
@@ -3153,6 +3196,7 @@ function qcCompute(){
     q.fee = q.stamp;                       /* 인지대 — 취득원가에 포함 */
     q.cost = supply + q.acq + q.bond + q.fee;
     q.rate = (rentSpec.irr || {})[String(term)] || rc.baseIrr || 7;
+    q.rate = Math.round((q.rate + ((rc.kmAdj || {})[String(S.qcKm || "20000")] || 0)) * 1000) / 1000;
     q.rv = Math.round(msrpWon * q.res / 100);
     /* 보증금은 소비자가(할인 전) 기준 · 플러스 표준 10% */
     q.depWon = (S.qcDepFix !== "" && S.qcDepFix != null)
@@ -3174,14 +3218,16 @@ function qcCompute(){
     q.resMin = rg.min; q.resMax = rg.max;
     q.res = (S.qcRes === "" || S.qcRes == null) ? rg.max : Math.max(rg.min, Math.min(rg.max, parseFloat(S.qcRes) || rg.max));
     var ls = (QC.lease || {})[m.id] || { res:{}, rate:{} };
-    q.rate = (ls.rate || {})[String(term)] || 0;
+    /* 잔가에 따른 적용금리(굿리스 실측) — 맥스 55% 6.10 → 46% 5.80, 최대잔가 56% 6.21 */
+    q.rate = qcLeaseRate(m, term, q.res);
+    q.rateMax = (ls.maxRate || {})[String(term)] || 0;
     q.rv = Math.round(base * q.res / 100);
     /* 리스·장기렌트 요율(직원 전용) — 취득원가 기준 %.
        금융원금에 더해 월납입금에만 반영하고, 화면·견적서에는 단어도 수자를 남기지 않는다. */
     q.feePct = leaseFeePct();
     q.feeWon = q.feePct ? Math.round(cost * q.feePct / 100) : 0;
     q.principal = Math.max(0, cost + q.feeWon - downWon);
-    q.depCut = Math.round(depWon * (q.rate / 100 / 12) * 0.92 / 100) * 100;
+    q.depCut = Math.round(depWon * (q.rate / 100 / 12) * (QC.depRate != null ? QC.depRate : 0.926) / 100) * 100;
     q.monthly = Math.max(0, Math.round(balloon(q.principal, q.rv, q.rate, term) / 100) * 100 - q.depCut);
     q.init = downWon + bond + depWon;
   }
@@ -3274,8 +3320,32 @@ function paintQuote(skipWon){
   var isLease = (q.pay === "리스" || q.pay === "장기렌트");
   var isRent = (q.pay === "장기렌트" && q.rentP16 != null);
   if(depW) depW.className = "qc-opt" + (isLease ? "" : " off");
-  /* 장기렌트는 잔가율이 플러스렌터카 표로 고정 — 잔존가치 칸은 접는다 */
-  if(resW) resW.className = "qc-opt" + ((isLease && !isRent) ? "" : " off");
+  /* 잔존가치 · 약정거리 — 리스·장기렌트 모두 1% 단위 조정(장기렌트는 표 잔가 기준 ±10%p) */
+  if(resW) resW.className = "qc-opt" + (isLease ? "" : " off");
+  var kmW = document.getElementById("qcKmWrap");
+  if(kmW) kmW.className = "qc-opt" + (isLease ? "" : " off");
+  if(isLease){
+    var kmv = document.getElementById("qcKmV");
+    if(kmv) kmv.textContent = Number(S.qcKm || 20000).toLocaleString("ko-KR") + "km";
+    var kmChips = document.getElementById("qcKmChips");
+    var kmList = isRent ? [10000, 20000, 25000, 30000, 35000, 40000] : [10000, 20000, 30000];
+    if(kmChips){
+      var ksig = kmList.join(",");
+      if(kmChips.getAttribute("data-sig") !== ksig){
+        kmChips.innerHTML = kmList.map(function(v){
+          return '<button type="button" data-km="' + v + '" aria-pressed="' + (String(v) === String(S.qcKm || 20000)) + '">' + (v / 10000) + (v % 10000 ? "." + (v % 10000) / 1000 : "") + '만km</button>';
+        }).join("");
+        kmChips.setAttribute("data-sig", ksig);
+      }
+      [].forEach.call(kmChips.querySelectorAll("button"), function(b){
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-km") === String(S.qcKm || 20000)));
+      });
+    }
+    var rn = document.getElementById("qcResNote");
+    if(rn) rn.innerHTML = isRent
+      ? ("표 잔가 " + q.resTbl + "% 기준 · 조정 " + q.resMin + "~" + q.resMax + "% · " + Number(S.qcKm || 20000).toLocaleString("ko-KR") + "km")
+      : ("최대 " + q.resMax + "% · 최소 " + q.resMin + "% · " + Number(S.qcKm || 20000).toLocaleString("ko-KR") + "km (맥스보다 낮추면 금리도 내려갑니다)");
+  }
   var depV = document.getElementById("qcDepV");
   if(depV) depV.innerHTML = pctText(q.depPct) + (q.depWon ? '<em>' + won(q.depWon) + '</em>' : '');
   [].forEach.call(document.querySelectorAll("#qcDepChips button"), function(b){
@@ -3464,6 +3534,12 @@ function paintQuote(skipWon){
   if(resChips) resChips.addEventListener("click", function(e){
     var b = e.target.closest("button[data-res]"); if(!b) return;
     S.qcRes = b.getAttribute("data-res"); save("qcRes"); paintQuote(); render();
+  });
+  var kmC = document.getElementById("qcKmChips");
+  if(kmC) kmC.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-km]"); if(!b) return;
+    S.qcKm = b.getAttribute("data-km"); S.qcRes = "";
+    save("qcKm"); save("qcRes"); paintQuote(); render();
   });
   var rR = document.getElementById("qcResRange");
   if(rR) rR.addEventListener("input", function(){
