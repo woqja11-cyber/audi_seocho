@@ -659,14 +659,38 @@ footer b{color:var(--muted);font-weight:600}
   .qshot-stage img{max-height:56vh}
 }
 
-/* ---------- 딜러 전용 월별 프로모션 ---------- */
-.qpromo-btn{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;
+/* ---------- 전시장 영상 (showroom) ---------- */
+.sr-col{flex:none;width:100%;margin-bottom:16px}
+.srvid{position:relative;border-radius:18px;overflow:hidden;background:#07080A;border:1px solid rgba(255,255,255,.1);
+  aspect-ratio:3/4;box-shadow:0 22px 48px -30px rgba(0,0,0,.9)}
+.srvid video{display:block;width:100%;height:100%;object-fit:cover}
+.srvid-tag{position:absolute;left:12px;bottom:12px;font-size:9px;font-weight:700;letter-spacing:.16em;
+  color:rgba(255,255,255,.88);background:rgba(8,8,10,.46);border:1px solid rgba(255,255,255,.2);
+  border-radius:6px;padding:3px 7px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (min-width:760px){ .sr-col{width:44%;margin-bottom:0} }
+@media (min-width:1024px){ .sr-col{width:29%;max-width:280px} }
+
+/* ---------- 직원 전용 조건표 (PIN) ---------- */
+.qpromo-btn{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;
   border:1px solid var(--line-2);background:var(--paper);font-size:11.5px;font-weight:700;color:var(--ink);
   letter-spacing:-.01em;white-space:nowrap;transition:background .18s,border-color .18s}
 .qpromo-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .qpromo-btn em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--red);letter-spacing:0}
+.qpromo-btn .lk{font-size:11px;line-height:1;font-weight:400;letter-spacing:0}
 .qpromo-btn:active{background:rgba(187,10,48,.08);border-color:rgba(187,10,48,.32)}
+.ph-acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;justify-content:flex-end}
 @media (max-width:430px){ .ph{flex-wrap:wrap;row-gap:8px} .qpromo-btn{height:32px;font-size:10.5px;padding:0 10px} }
+
+/* ---------- 직원 전용 요율 설정 (PIN) ---------- */
+.qfee .qbody{max-height:none}
+.qfee-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;width:100%}
+.qfee-chips button{height:42px;border-radius:11px;border:1px solid var(--line-2);background:var(--paper);
+  font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.qfee-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.qfee-inp{margin-top:10px;width:100%;height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--paper);
+  text-align:right;padding:0 14px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.qfee-inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,22,.07)}
+.qfee-note{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted-2);letter-spacing:-.01em}
 
 .qpromo .qbody{max-height:94svh;background:var(--bg)}
 .qpromo-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);
@@ -1249,6 +1273,12 @@ footer b{color:var(--muted);font-weight:600}
 <section class="sec" id="showroom">
   <div class="wrap">
     <div class="show">
+      <div class="col sr-col">
+        <div class="srvid">
+          <video src="../assets/showroom.mp4" autoplay muted loop playsinline preload="metadata" aria-label="KCC오토리움 아우디 서초전시장 전시장 영상"></video>
+          <span class="srvid-tag">SHOWROOM · 서초</span>
+        </div>
+      </div>
       <div class="col">
         <p class="kicker">Showroom</p>
         <h3>KCC오토리움 <b>아우디 서초전시장</b></h3>
@@ -1449,10 +1479,10 @@ var S = {
   model:"", trim:"", ext:"", int:"",
   pay:"", tdModel:"", tdDate:"", tdTime:"", memo:"",
   qcModel:"", qcTrim:"", qcTerm:"60", qcDown:"0", qcRate:"",
-  qcDep:"0", qcDepFix:"", qcRes:"", qcDisc:"", qcRegion:"서울",
+  qcDep:"0", qcDepFix:"", qcRes:"", qcDisc:"", qcFee:"", qcRegion:"서울",
   photos:[]
 };
-var KEYS = ["name","phone","plate","car","year","km","model","trim","ext","int","pay","tdModel","tdDate","tdTime","memo","qcModel","qcTrim","qcTerm","qcDown","qcDep","qcDepFix","qcRes","qcDisc","qcRegion"];
+var KEYS = ["name","phone","plate","car","year","km","model","trim","ext","int","pay","tdModel","tdDate","tdTime","memo","qcModel","qcTrim","qcTerm","qcDown","qcDep","qcDepFix","qcRes","qcDisc","qcFee","qcRegion"];
 
 function load(){
   KEYS.forEach(function(k){
@@ -2542,6 +2572,11 @@ function qcLeaseRange(m, term){
   var mn = (QC.min || {})[String(term)] || 20;
   return { min: mn, max: mx };
 }
+function leaseFeePct(){
+  var v = parseFloat(S.qcFee);
+  if (!isFinite(v) || v <= 0) return 0;
+  return Math.min(20, Math.round(v * 100) / 100);
+}
 function qcCompute(){
   var c = qcCar(), m = c.m, t = c.t;
   var rate = qcRateOf(t);
@@ -2564,7 +2599,7 @@ function qcCompute(){
     : Math.round(base * depPct / 100 / 10000) * 10000;
   var q = { m:m, t:t, base:base, ev:ev, cut:cut, acq:acq, bond:bond, fee:fee, cost:cost,
             term:term, downPct:dp, downWon:downWon, pay:(S.pay || ""), res:0, rv:0, rate:0,
-            monthly:0, init:0, total:0, stamp:0, principal:0,
+            monthly:0, init:0, total:0, stamp:0, principal:0, feePct:0, feeWon:0,
             discMan:discMan, discWon:Math.round(discMan * 10000), priceMsrp:msrp * 10000,
             taxRate:rate, p35:t.p35, p50:t.p50,
             depPct:depPct, depWon:depWon, depCut:0, resMin:0, resMax:0, region:(S.qcRegion || "서울") };
@@ -2582,7 +2617,11 @@ function qcCompute(){
     var ls = (QC.lease || {})[m.id] || { res:{}, rate:{} };
     q.rate = (ls.rate || {})[String(term)] || 0;
     q.rv = Math.round(base * q.res / 100);
-    q.principal = Math.max(0, cost - downWon);
+    /* 리스·장기렌트 요율(직원 전용) — 취득원가 기준 %.
+       금융원금에 더해 월납입금에만 반영하고, 화면·견적서에는 단어도 수자를 남기지 않는다. */
+    q.feePct = leaseFeePct();
+    q.feeWon = q.feePct ? Math.round(cost * q.feePct / 100) : 0;
+    q.principal = Math.max(0, cost + q.feeWon - downWon);
     q.depCut = Math.round(depWon * (q.rate / 100 / 12) * 0.92 / 100) * 100;
     q.monthly = Math.max(0, Math.round(balloon(q.principal, q.rv, q.rate, term) / 100) * 100 - q.depCut);
     q.init = downWon + bond + depWon;
@@ -2765,7 +2804,7 @@ function paintQuote(skipWon){
     rows.push(qcRow("초기 납입 예상", won(q.init)));
     rows.push(qcRow("월 납입 예상", won(q.monthly), true));
     basis = q.pay === "리스"
-      ? "리스 금리 연 " + q.rate + "% · 잔가율은 최대잔가 기준 · 취득세는 취득원가에 포함"
+      ? "리스 금리 연 " + q.rate + "% · 잔가율은 " + (c.m.id === "rsq8" ? "최저 월납 캐피탈(KDB)" : "최대잔가") + " 기준 · 취득세는 취득원가에 포함"
       : "리스 잔가·금리 기준 예상치 · 렌트사 심사와 보험·정비 포함 조건에 따라 달라집니다";
   } else {
     head = '<div class="qc-top"><p class="k">예상 견적</p><p class="v dash">—</p></div>';
@@ -3283,12 +3322,15 @@ function sha256hex(str){
     pinIn.classList.remove("err");
     QSV.entered = "";
     var pt = document.getElementById("pinText");
-    if (pt) pt.innerHTML = false ? "" : "견적서 이미지는 조창희 팀장님만 쓰는 기능입니다.<br>4자리 비밀번호를 입력해 주세요.";
+    var TXT = {
+      shot: "견적서 이미지는 조창희 팀장님만 쓰는 기능입니다.<br>4자리 비밀번호를 입력해 주세요.",
+    };
+    if (pt) pt.innerHTML = TXT[kind] || TXT.shot;
     show(pin);
     setTimeout(function(){ try { pinIn.focus(); } catch(e){} }, 320);
   }
   function requestShot(){ if (QSV.unlocked) openShot(); else { QSV.next = null; openPin("shot"); } }
-  /* 같은 PIN 창을 다른 직원 전용 기능(월별 프로모션)도 함께 쓴다.
+  /* 같은 PIN 창을 다른 직원 전용 기능(조건표·요율)도 함께 쓴다.
      onOk(pin) 은 PIN 이 맞았을 때만 불린다 — 암호문 복호화 키가 PIN 이라 값이 필요하다.
      이 탭에서 이미 PIN 을 넣어 열어 둔 상태면(메모리에만 있는 값) 다시 묻지 않는다. */
   window.AOQ_PIN = function(kind, onOk){
@@ -3968,7 +4010,7 @@ document.getElementById("btnReset").addEventListener("click", function(){
   }
   resetArmed = false; b.textContent = "새 상담노트 쓰기";
   KEYS.forEach(function(k){ localStorage.removeItem("aoh."+k); });
-  S = {name:"",phone:"",plate:"",car:"",year:"",km:"",model:"",trim:"",ext:"",int:"",pay:"",tdModel:"",tdDate:"",tdTime:"",memo:"",qcModel:"",qcTrim:"",qcTerm:"60",qcDown:"0",qcRate:"",photos:[]};
+  S = {name:"",phone:"",plate:"",car:"",year:"",km:"",model:"",trim:"",ext:"",int:"",pay:"",tdModel:"",tdDate:"",tdTime:"",memo:"",qcModel:"",qcTrim:"",qcTerm:"60",qcDown:"0",qcRate:"",qcFee:"0",photos:[]};
   ["fPlate","fCar","fYear","fKm","fNameA","fNameB","fPhoneA","fPhoneB","fMemo","fTdDate","fTdTime"].forEach(function(id){
     var el = document.getElementById(id); if(el) el.value = "";
   });
