@@ -605,6 +605,56 @@ footer b{color:var(--muted);font-weight:600}
 .bvpR>b i{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(20,20,22,.16)}
 .bvpR>b u{text-decoration:none;flex:none;font:700 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em;
   color:#7d7466;background:rgba(20,20,22,.055);border-radius:4px;padding:2px 3px}
+/* 선택한 내 아우디 — 사진 위 전체 화면 버튼·각도 전환 줄 */
+.bvpStage>img{cursor:zoom-in}
+.bvpFull{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;
+  font:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.01em;color:#3a332a;
+  background:rgba(255,255,255,.94);border:1px solid rgba(20,20,22,.10);border-radius:999px;
+  padding:5px 10px;cursor:pointer;box-shadow:0 4px 12px rgba(20,20,22,.10);backdrop-filter:blur(6px)}
+.bvpFull b{font-size:12px;line-height:1;font-weight:700}
+.bvpFull:active{transform:scale(.96)}
+.bvpGrid{display:flex;align-items:center;gap:7px 5px;padding:9px 2px 0;min-width:0;flex-wrap:wrap}
+.bvpSeg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
+.bvpSeg button{border:0;background:transparent;font:inherit;font-size:11.5px;padding:4px 10px;border-radius:999px;color:#6b6459;cursor:pointer}
+.bvpSeg button[aria-pressed="true"]{background:#1e1e21;color:#fff;font-weight:700}
+.bvpAngs{display:flex;gap:5px;min-width:0;flex:1 1 auto;flex-wrap:wrap;padding:1px 0}
+.bvpAngs button{flex:none;font:inherit;font-size:11px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#5d574d;cursor:pointer;white-space:nowrap}
+.bvpAngs button[aria-pressed="true"]{background:#efe7d8;border-color:#d9cbb1;color:#3a332a;font-weight:700}
+
+/* ---------- 전체 화면 사진 크게 보기 (라이트박스) ---------- */
+.lbox{position:fixed;inset:0;z-index:210;display:none;flex-direction:column;color:#fff;
+  background:radial-gradient(120% 90% at 50% 0%,#27211a 0%,#16130f 52%,#0d0c0a 100%)}
+.lbox.on{display:flex}
+.lboxBar{display:flex;align-items:center;gap:9px;padding:calc(10px + env(safe-area-inset-top)) 12px 6px}
+.lboxSeg{display:inline-flex;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:2px;flex:none}
+.lboxSeg button{border:0;background:transparent;font:inherit;font-size:12px;padding:5px 13px;border-radius:999px;color:rgba(255,255,255,.66);cursor:pointer}
+.lboxSeg button[aria-pressed="true"]{background:#f4ead8;color:#241e16;font-weight:700}
+.lboxLab{flex:1;min-width:0;text-align:center;font-size:10.5px;line-height:1.35;letter-spacing:-.01em;
+  color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lboxLab b{display:block;font-size:12.5px;font-weight:600;color:#fff;letter-spacing:-.02em;margin-bottom:1px}
+.lboxX{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.06);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.lboxStage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
+.lboxStage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  transform-origin:50% 50%;will-change:transform;transition:opacity .18s ease;user-select:none;-webkit-user-drag:none}
+.lboxStage.zoomed{cursor:grab;touch-action:none}
+.lboxStage.zoomed img{transition:none}
+.lboxNav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:60px;border-radius:13px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(22,19,15,.44);color:#fff;font-size:23px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;backdrop-filter:blur(4px)}
+.lboxNav.prev{left:8px} .lboxNav.next{right:8px}
+.lboxNav:disabled{opacity:.22;cursor:default}
+.lboxZoom{position:absolute;right:8px;bottom:8px;display:flex;gap:5px;z-index:2}
+.lboxZoom button{min-width:33px;height:33px;padding:0 6px;border-radius:10px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(22,19,15,.52);color:#fff;font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(4px)}
+.lboxZoom button:disabled{opacity:.32}
+.lboxFoot{padding:7px 12px calc(11px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
+.lboxDots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.lboxDots button{font:inherit;font-size:11.5px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.05);color:rgba(255,255,255,.72);cursor:pointer}
+.lboxDots button[aria-pressed="true"]{background:#f4ead8;border-color:#f4ead8;color:#241e16;font-weight:700}
+.lboxHint{text-align:center;font-size:10px;line-height:1.5;color:rgba(255,255,255,.38);margin:0}
+@media (max-width:640px){ .lboxNav{width:31px;height:52px;font-size:19px;border-radius:11px} }
 
 /* ---------- test drive card ---------- */
 .tdcard{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden;margin-top:14px;display:none}
@@ -1404,6 +1454,7 @@ footer b{color:var(--muted);font-weight:600}
       <div class="rtvStage" id="rtvStage">
         <img id="shImg" src="../assets/a6.webp" alt="">
         <div class="rtvZoom">
+          <button type="button" id="rtvFull" aria-label="전체 화면으로 크게 보기" title="전체 화면으로 크게 보기">⤢</button>
           <button type="button" id="rtvIn" aria-label="확대">＋</button>
           <button type="button" id="rtvOut" aria-label="축소">−</button>
           <button type="button" id="rtvReset" aria-label="원래 크기">1:1</button>
@@ -1430,12 +1481,20 @@ footer b{color:var(--muted);font-weight:600}
       <h3>선택한 내 아우디 <em>고른 트림·색·시트 그대로, 크게</em></h3>
       <div class="bvp" id="bvp">
         <div class="bvpStage" id="bvpStage">
-          <img id="bvpBig" src="../assets/a6.webp" alt="">
+          <img id="bvpBig" src="../assets/a6.webp" alt="선택한 내 아우디 사진" role="button" tabindex="0">
           <span class="bvpTag" id="bvpTag">외관</span>
+          <button class="bvpFull" id="bvpFull" type="button" aria-label="전체 화면으로 크게 보기">크게 보기 <b>⤢</b></button>
           <button class="bvpMini" id="bvpMini" type="button" aria-label="실내 사진 크게 보기">
             <img id="bvpSmall" src="../assets/a6.webp" alt="">
             <span id="bvpSmallLab">실내 보기</span>
           </button>
+        </div>
+        <div class="bvpGrid">
+          <div class="bvpSeg" id="bvpMode">
+            <button type="button" data-mode="ext" aria-pressed="true">외관</button>
+            <button type="button" data-mode="int" aria-pressed="false">실내</button>
+          </div>
+          <div class="bvpAngs" id="bvpAngs" aria-label="각도 선택"></div>
         </div>
         <div class="bvpMeta">
           <div class="bvpTop"><b id="bvpName">Audi</b><em id="bvpQty"></em></div>
@@ -1457,6 +1516,32 @@ footer b{color:var(--muted);font-weight:600}
         <a class="btn btn-line" id="shKakao" href="sms:+821097259791" target="_blank" rel="noopener">복사 후 문자 상담</a>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 전체 화면 사진 크게 보기 — #rtvStage(⤢)·#bvpStage(크게 보기/사진 탭) 어디서든 같은 모달 -->
+<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lboxBar">
+    <div class="lboxSeg" id="lboxMode">
+      <button type="button" data-mode="ext" aria-pressed="true">외관</button>
+      <button type="button" data-mode="int" aria-pressed="false">실내</button>
+    </div>
+    <div class="lboxLab" id="lboxLab"></div>
+    <button class="lboxX" id="lboxX" type="button" aria-label="닫기 (ESC)">✕</button>
+  </div>
+  <div class="lboxStage" id="lboxStage">
+    <img id="lboxImg" src="../assets/a6.webp" alt="">
+    <button class="lboxNav prev" id="lboxPrev" type="button" aria-label="이전 각도">‹</button>
+    <button class="lboxNav next" id="lboxNext" type="button" aria-label="다음 각도">›</button>
+    <div class="lboxZoom">
+      <button type="button" id="lboxIn" aria-label="확대">＋</button>
+      <button type="button" id="lboxOut" aria-label="축소" disabled>−</button>
+      <button type="button" id="lboxReset" aria-label="원래 크기" disabled>1:1</button>
+    </div>
+  </div>
+  <div class="lboxFoot">
+    <div class="lboxDots" id="lboxDots"></div>
+    <p class="lboxHint">좌우로 밀거나 화살표로 각도를 돌려보고, 더블탭·＋로 확대해 휠·시트·색을 확인하세요. ✕ 또는 ESC로 닫습니다.</p>
   </div>
 </div>
 
@@ -2268,6 +2353,7 @@ rtvModeEl.addEventListener("click", function(e){ var b=e.target.closest("button[
 document.getElementById("rtvIn").addEventListener("click", function(){ rtvZoom(1.5); });
 document.getElementById("rtvOut").addEventListener("click", function(){ rtvZoom(1/1.5); });
 document.getElementById("rtvReset").addEventListener("click", rtvReset);
+document.getElementById("rtvFull").addEventListener("click", function(){ openLightbox("rtv"); });
 (function(){
   function dist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
   var last=null, sx=0, dx=0, pinchD=0, pinchZ=1;
@@ -2321,6 +2407,7 @@ function openModel(id){
   document.body.style.overflow = "hidden";
 }
 function closeSheet(){
+  if(typeof closeLightbox==="function") closeLightbox();
   sheet.classList.remove("in");
   setTimeout(function(){ sheet.classList.remove("open"); document.body.style.overflow=""; }, 260);
 }
@@ -2445,7 +2532,7 @@ function paintSheet(){
 /* ---------------- 선택한 내 아우디 · 하단 큰 미리보기 (위 뷰어와 1:1 동기화) ----------------
    paintSheet() → rtvPaint() 를 거쳐 트림·색·시트를 누를 때마다 같이 다시 그린다.
    그림 주소는 위 뷰어와 같은 mediaservice 토큰(같은 wid)이라 캐시에서 바로 떠 깜빡이지 않는다. */
-var BVP = { mode:"ext" };
+var BVP = { mode:"ext", ang:{ext:null,int:null} };   /* ang: 지금 고른 각도(각 모드별) */
 var BVP_ANG = { f34:"3/4 앞", s:"측면", f:"정면", r34:"3/4 뒤", r:"후면", w:"휠",
                 front:"앞좌석", dash:"대시보드", rear:"뒷좌석" };
 function bvpLineOf(){
@@ -2469,11 +2556,35 @@ function bvpPick(mode){
   for(var i=0;i<lines.length;i++){ var x=pick(lines[i]); if(x) return x; }
   return null;
 }
-function bvpAng(mode){
+function bvpAng(mode, want){
   var set=bvpPick(mode); if(!set||!set.v) return null;
   var order=(mode==="int")?["front","dash","rear"]:["f34","s","f","r34","r","w"];
+  if(want && set.v[want]) return {ang:want, tok:set.v[want], code:String(set.code||"")};
   for(var i=0;i<order.length;i++) if(set.v[order[i]]) return {ang:order[i], tok:set.v[order[i]], code:String(set.code||"")};
   return null;
+}
+/* 이 트림·색·시트에 실제로 있는 각도만 — 미니앱(외부 CDN 차단)에서는 같은 폴더 사본에 있는 각도만 */
+function bvpAvail(mode){
+  var set=bvpPick(mode); if(!set||!set.v) return [];
+  var code=String(set.code||""), have=null;
+  if(RTV.offline && code && sh.model){
+    var map=RC_SEED[rcId()]||RC_SEED[sh.model.id]||{};
+    have=map[code]||null;
+  }
+  var out=[];
+  RTV.ANG[mode].forEach(function(a){
+    if(!set.v[a[0]]) return;
+    if(have && have.length && have.indexOf(a[0])<0) return;
+    out.push([a[0], a[1]]);
+  });
+  return out;
+}
+/* 지금 보여 줄 각도 — 고른 각도가 아직 있으면 그것, 없으면 첫 각도 */
+function bvpCurAng(mode){
+  var av=bvpAvail(mode); if(!av.length) return null;
+  var want=BVP.ang&&BVP.ang[mode];
+  if(want) for(var i=0;i<av.length;i++) if(av[i][0]===want) return av[i];
+  return av[0];
 }
 function bvpRcUrl(code, ang){
   /* 미니앱처럼 외부 CDN이 막힌 화면: 같은 폴더에 받아 둔 사본(트림 라인 → 기본 라인 순) */
@@ -2485,9 +2596,9 @@ function bvpRcUrl(code, ang){
   }
   return "";
 }
-function bvpUrl(mode){
+function bvpUrl(mode, ang){
   var m=sh.model; if(!m) return "";
-  var a=bvpAng(mode); if(!a) return m.img;
+  var a=bvpAng(mode, ang); if(!a) return m.img;
   if(RTV.offline && a.code){ var rc=bvpRcUrl(a.code, a.ang); if(rc) return rc; }
   return RTV.src(a.tok);
 }
@@ -2516,11 +2627,11 @@ function paintBigPreview(){
   if(!big||!small) return;
   var t=trimOf(m, sh.trim)||m.trims[0], showInt=(BVP.mode==="int");
   var bMode=showInt?"int":"ext", sMode=showInt?"ext":"int";
-  var bu=bvpUrl(bMode), su=bvpUrl(sMode);
+  var ca=bvpCurAng(bMode), sa=bvpCurAng(sMode);
+  var bu=ca?bvpUrl(bMode, ca[0]):m.img, su=sa?bvpUrl(sMode, sa[0]):m.img;
   if(big.getAttribute("data-src")!==bu){ big.setAttribute("data-src",bu); big.dataset.fb=""; big.src=bu; }
   if(small.getAttribute("data-src")!==su){ small.setAttribute("data-src",su); small.src=su; }
-  var ba=bvpAng(bMode);
-  document.getElementById("bvpTag").textContent=(showInt?"실내 · ":"외관 · ")+((ba&&BVP_ANG[ba.ang])||"");
+  document.getElementById("bvpTag").textContent=(showInt?"실내 · ":"외관 · ")+((ca&&ca[1])||"대표 이미지");
   document.getElementById("bvpSmallLab").textContent=showInt?"외관 보기":"실내 보기";
   document.getElementById("bvpMini").setAttribute("aria-label", showInt?"외관 사진 크게 보기":"실내 사진 크게 보기");
   document.getElementById("bvpName").textContent=m.en;
@@ -2529,11 +2640,40 @@ function paintBigPreview(){
   document.getElementById("bvpQty").innerHTML='즉시출고 <i>'+t.qty+'대</i>';
   document.getElementById("bvpExt").innerHTML=bvpCell(m.ext, sh.ext, "ext");
   document.getElementById("bvpInt").innerHTML=bvpCell(m.int, sh.int, "int");
+  /* 각도 칩 · 외관/실내 전환 — 이 트림·색·시트에 실제로 있는 각도만 (미니앱은 사본에 있는 것만) */
+  var av=bvpAvail(bMode), dots=document.getElementById("bvpAngs");
+  if(dots) dots.innerHTML=av.map(function(a){
+    return '<button type="button" data-ang="'+a[0]+'" aria-pressed="'+(!(!ca)&&a[0]===ca[0])+'">'+a[1]+'</button>';
+  }).join("");
+  var seg=document.getElementById("bvpMode");
+  if(seg) [].forEach.call(seg.querySelectorAll("button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-mode")===bMode?"true":"false"); });
 }
+/* #bvp 각도 한 칸 돌리기 (칩·좌우 스와이프 공통) */
+function bvpStep(n){
+  var av=bvpAvail(BVP.mode); if(av.length<2) return;
+  var cur=bvpCurAng(BVP.mode), i=0;
+  for(var k=0;k<av.length;k++){ if(cur&&av[k][0]===cur[0]){ i=k; break; } }
+  i=(i+n+av.length)%av.length;
+  BVP.ang[BVP.mode]=av[i][0];
+  paintBigPreview();
+}
+var bvpSwiped=0;
 (function(){
-  var mini=document.getElementById("bvpMini"), big=document.getElementById("bvpBig");
+  var mini=document.getElementById("bvpMini"), big=document.getElementById("bvpBig"),
+      full=document.getElementById("bvpFull"), seg=document.getElementById("bvpMode"),
+      angs=document.getElementById("bvpAngs"), stage=document.getElementById("bvpStage");
   if(!mini||!big) return;
   mini.addEventListener("click", function(){ BVP.mode=(BVP.mode==="int")?"ext":"int"; paintBigPreview(); });
+  if(full) full.addEventListener("click", function(e){ e.stopPropagation(); openLightbox("bvp"); });
+  big.addEventListener("click", function(){ if(bvpSwiped){ bvpSwiped=0; return; } openLightbox("bvp"); });
+  big.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLightbox("bvp"); } });
+  if(seg) seg.addEventListener("click", function(e){
+    var b=e.target.closest("button[data-mode]"); if(!b) return;
+    BVP.mode=b.getAttribute("data-mode"); paintBigPreview(); });
+  if(angs) angs.addEventListener("click", function(e){
+    var b=e.target.closest("button[data-ang]"); if(!b) return;
+    BVP.ang[BVP.mode]=b.getAttribute("data-ang"); paintBigPreview(); });
   big.addEventListener("error", function(){
     var m=sh.model; if(!m) return;
     if(this.dataset.fb!=="1"){
@@ -2543,6 +2683,185 @@ function paintBigPreview(){
     this.dataset.fb="2"; this.setAttribute("data-src",m.img); this.src=m.img;
   });
   document.getElementById("bvpSmall").addEventListener("error", function(){ var m=sh.model; if(m) this.src=m.img; });
+  /* 좌우로 밀어 각도 돌리기 (탭은 크게 보기) */
+  var sx=0, dx=0, live=0;
+  if(stage){
+    stage.addEventListener("touchstart", function(e){
+      if(e.touches.length!==1){ live=0; return; }
+      live=1; sx=e.touches[0].clientX; dx=0;
+    }, {passive:true});
+    stage.addEventListener("touchmove", function(e){
+      if(!live||e.touches.length!==1) return; dx=e.touches[0].clientX-sx;
+    }, {passive:true});
+    stage.addEventListener("touchend", function(){
+      if(!live) return; live=0;
+      if(Math.abs(dx)>34){ bvpSwiped=1; setTimeout(function(){ bvpSwiped=0; },450); bvpStep(dx<0?1:-1); }
+      dx=0;
+    });
+  }
+})();
+
+/* ---------------- 전체 화면 사진 크게 보기 (라이트박스) ----------------
+   #rtvStage 의 ⤢ · #bvpStage 의 크게 보기/사진 탭 → 같은 모달.
+   외관/실내 · 각도 칩 · 화살표 · 좌우 스와이프 · 확대/드래그 · ESC 닫기. */
+var LBOX = { src:"bvp", mode:"ext", ai:0, z:1, px:0, py:0, items:[] };
+var lbox=document.getElementById("lbox"), lboxStage=document.getElementById("lboxStage"),
+    lboxImg=document.getElementById("lboxImg"), lboxModeEl=document.getElementById("lboxMode"),
+    lboxDots=document.getElementById("lboxDots");
+function lboxItems(mode){
+  var m=sh.model, av=bvpAvail(mode), out=[];
+  for(var i=0;i<av.length;i++) out.push({ang:av[i][0], lab:av[i][1], url:bvpUrl(mode, av[i][0])});
+  if(!out.length && m) out.push({ang:"", lab:"대표 이미지", url:m.img});
+  return out;
+}
+function lboxModelLabel(){
+  var m=sh.model; if(!m) return "";
+  var t=trimOf(m, sh.trim)||m.trims[0];
+  return m.en+(t? " · "+t.disp+(t.body? " "+t.body:"") : "");
+}
+function lboxPaint(ang){
+  LBOX.items=lboxItems(LBOX.mode);
+  var i=-1;
+  if(ang){ for(var k=0;k<LBOX.items.length;k++){ if(LBOX.items[k].ang===ang){ i=k; break; } } }
+  if(i<0) i=(LBOX.ai>=0&&LBOX.ai<LBOX.items.length)?LBOX.ai:0;
+  LBOX.ai=i;
+  [].forEach.call(lboxModeEl.querySelectorAll("button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-mode")===LBOX.mode?"true":"false"); });
+  lboxDots.innerHTML=LBOX.items.map(function(it,k){
+    return '<button type="button" data-i="'+k+'" aria-pressed="'+(k===LBOX.ai)+'">'+esc(it.lab)+'</button>'; }).join("");
+  lboxApply();
+}
+function lboxApply(){
+  var m=sh.model, it=LBOX.items[LBOX.ai]||null;
+  var nm=(LBOX.mode==="int")?sh.int:sh.ext;
+  lboxImg.dataset.fb="";
+  if(it){ lboxImg.src=it.url; lboxImg.alt=lboxModelLabel()+" "+(LBOX.mode==="int"?"실내":"외관")+" "+it.lab; }
+  document.getElementById("lboxLab").innerHTML='<b>'+esc(lboxModelLabel())+'</b>'
+    + esc((LBOX.mode==="int"?"실내":"외관")+" · "+((it&&it.lab)||"")+(nm?" · "+nm:""));
+  var pv=document.getElementById("lboxPrev"), nx=document.getElementById("lboxNext");
+  pv.disabled=nx.disabled=LBOX.items.length<2;
+  [].forEach.call(lboxDots.querySelectorAll("button"), function(b){
+    b.setAttribute("aria-pressed", (+b.getAttribute("data-i")===LBOX.ai)+""); });
+  LBOX.z=1; LBOX.px=0; LBOX.py=0; lboxZoomApply();
+}
+function lboxZoomApply(){
+  lboxImg.style.transform="translate("+LBOX.px+"px,"+LBOX.py+"px) scale("+LBOX.z+")";
+  lboxStage.classList.toggle("zoomed", LBOX.z>1.01);
+  document.getElementById("lboxOut").disabled=LBOX.z<=1.01;
+  document.getElementById("lboxReset").disabled=LBOX.z<=1.01;
+}
+function lboxZoomReset(){ LBOX.z=1; LBOX.px=0; LBOX.py=0; lboxZoomApply(); }
+function lboxZoom(f, cx, cy){
+  var z0=LBOX.z; LBOX.z=Math.max(1,Math.min(4, LBOX.z*f));
+  if(LBOX.z<=1.01){ LBOX.px=0; LBOX.py=0; }
+  else if(cx!=null){ var r=lboxStage.getBoundingClientRect(), ox=cx-r.left-r.width/2, oy=cy-r.top-r.height/2, k=LBOX.z/z0;
+    LBOX.px=ox-(ox-LBOX.px)*k; LBOX.py=oy-(oy-LBOX.py)*k; }
+  lboxZoomApply();
+}
+function lboxStep(n){
+  if(LBOX.items.length<2) return;
+  LBOX.ai=(LBOX.ai+n+LBOX.items.length)%LBOX.items.length;
+  lboxApply();
+}
+function openLightbox(src){
+  var m=sh.model; if(!m||!lbox) return;
+  LBOX.src=(src==="rtv")?"rtv":"bvp";
+  LBOX.ai=0;
+  var mode=(LBOX.src==="rtv")?RTV.mode:BVP.mode;
+  LBOX.mode=(mode==="int")?"int":"ext";
+  var ang=null;
+  if(LBOX.src==="rtv"){
+    var v0=rtvAvail(rtvSet())[RTV.ai];
+    ang=v0?v0[0]:null;
+  } else { var c=bvpCurAng(LBOX.mode); ang=c?c[0]:null; }
+  lbox.classList.add("on");
+  lboxPaint(ang);
+}
+function closeLightbox(){
+  if(!lbox||!lbox.classList.contains("on")) return;
+  var it=LBOX.items[LBOX.ai]||null;
+  lbox.classList.remove("on");
+  if(LBOX.src==="rtv" && it && it.ang){
+    RTV.mode=LBOX.mode; rtvReset();
+    var av=rtvAvail(rtvSet());
+    for(var i=0;i<av.length;i++) if(av[i][0]===it.ang) RTV.ai=i;
+    rtvPaint();
+  } else if(it && it.ang){
+    BVP.mode=LBOX.mode; BVP.ang[LBOX.mode]=it.ang; paintBigPreview();
+  }
+}
+(function(){
+  if(!lbox) return;
+  document.getElementById("lboxX").addEventListener("click", closeLightbox);
+  lboxModeEl.addEventListener("click", function(e){
+    var b=e.target.closest("button[data-mode]"); if(!b) return;
+    LBOX.mode=b.getAttribute("data-mode"); LBOX.ai=0; lboxPaint(null); });
+  lboxDots.addEventListener("click", function(e){
+    var b=e.target.closest("button[data-i]"); if(!b) return;
+    LBOX.ai=+b.getAttribute("data-i"); lboxApply(); });
+  document.getElementById("lboxPrev").addEventListener("click", function(){ lboxStep(-1); });
+  document.getElementById("lboxNext").addEventListener("click", function(){ lboxStep(1); });
+  document.getElementById("lboxIn").addEventListener("click", function(){ lboxZoom(1.5); });
+  document.getElementById("lboxOut").addEventListener("click", function(){ lboxZoom(1/1.5); });
+  document.getElementById("lboxReset").addEventListener("click", lboxZoomReset);
+  lboxImg.addEventListener("error", function(){
+    var m=sh.model; if(!m) return;
+    if(this.dataset.fb!=="1"){ this.dataset.fb="1"; this.src=m.img; }
+  });
+  document.addEventListener("keydown", function(e){
+    if(!lbox.classList.contains("on")) return;
+    if(e.key==="Escape"){ closeLightbox(); return; }
+    if(e.key==="ArrowLeft"){ lboxStep(-1); return; }
+    if(e.key==="ArrowRight"){ lboxStep(1); return; }
+    if(e.key==="+"||e.key==="="){ lboxZoom(1.4); return; }
+    if(e.key==="-"){ lboxZoom(1/1.4); return; }
+  });
+  function dist2(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
+  var last=null, sx=0, dx=0, pd=0, pz=1, onBtn=0, tapT=0, tapX=0, tapY=0;
+  lboxStage.addEventListener("touchstart", function(e){
+    onBtn=e.target.closest("button")?1:0;
+    if(e.touches.length===2){ pd=dist2(e.touches); pz=LBOX.z; last=null; e.preventDefault(); }
+    else if(e.touches.length===1){ last={x:e.touches[0].clientX,y:e.touches[0].clientY}; sx=last.x; dx=0; }
+  }, {passive:false});
+  lboxStage.addEventListener("touchmove", function(e){
+    if(e.touches.length===2 && pd>0){ LBOX.z=Math.max(1,Math.min(4,pz*dist2(e.touches)/pd)); lboxZoomApply(); e.preventDefault(); return; }
+    if(!last) return;
+    var x=e.touches[0].clientX, y=e.touches[0].clientY;
+    if(LBOX.z>1.01){ LBOX.px+=x-last.x; LBOX.py+=y-last.y; lboxZoomApply(); e.preventDefault(); }
+    else { dx=x-sx; lboxImg.style.transform="translate("+(dx*0.16)+"px,0)"; }
+    last={x:x,y:y};
+  }, {passive:false});
+  lboxStage.addEventListener("touchend", function(e){
+    if(onBtn){ onBtn=0; pd=0; last=null; dx=0; return; }
+    var wasZoom=LBOX.z>1.01;
+    pd=0; last=null; lboxZoomApply();
+    if(!wasZoom && Math.abs(dx)>34){ lboxStep(dx<0?1:-1); dx=0; return; }
+    if(Math.abs(dx)<10 && e.changedTouches && e.changedTouches.length===1){
+      var t=e.changedTouches[0], now=Date.now();
+      if(now-tapT<330 && Math.hypot(t.clientX-tapX,t.clientY-tapY)<32){
+        if(LBOX.z>1.01) lboxZoomReset(); else lboxZoom(2.2,t.clientX,t.clientY);
+        tapT=0;
+      } else { tapT=now; tapX=t.clientX; tapY=t.clientY; }
+    }
+    dx=0;
+  });
+  lboxStage.addEventListener("mousedown", function(e){
+    if(e.target.closest("button")) return;
+    last={x:e.clientX,y:e.clientY}; sx=e.clientX; dx=0;
+  });
+  window.addEventListener("mousemove", function(e){
+    if(!last || !lbox.classList.contains("on")) return;
+    if(LBOX.z>1.01){ LBOX.px+=e.clientX-last.x; LBOX.py+=e.clientY-last.y; lboxZoomApply(); }
+    else { dx=e.clientX-sx; }
+    last={x:e.clientX,y:e.clientY};
+  });
+  window.addEventListener("mouseup", function(){
+    if(!last) return; last=null; lboxZoomApply();
+    if(LBOX.z<=1.01 && Math.abs(dx)>34) lboxStep(dx<0?1:-1); dx=0;
+  });
+  lboxStage.addEventListener("wheel", function(e){ e.preventDefault(); lboxZoom(e.deltaY<0?1.12:0.9, e.clientX, e.clientY); }, {passive:false});
+  lboxImg.addEventListener("dblclick", function(e){ e.preventDefault();
+    if(LBOX.z>1.01) lboxZoomReset(); else lboxZoom(2.2, e.clientX, e.clientY); });
 })();
 document.getElementById("shTrims").addEventListener("click", function(e){
   var g = e.target.closest(".tgrp");
