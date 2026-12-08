@@ -199,7 +199,7 @@ h1,h2,h3,p{margin:0}
 /* ---------- location ---------- */
 .map-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 .map-photo{position:relative;display:block;background:#E9E4D9}
-.map-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.94}
+.map-photo img,.map-photo video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 65%;opacity:.94}
 .map-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,21,26,.05),rgba(23,21,26,.32))}
 .map-photo .cap{position:absolute;left:14px;right:14px;bottom:11px;z-index:1;display:flex;align-items:center;gap:6px;
   font-size:11px;font-weight:600;letter-spacing:.06em;color:#FFF8F1;text-shadow:0 1px 6px rgba(0,0,0,.4);text-transform:uppercase}
@@ -490,7 +490,7 @@ h1,h2,h3,p{margin:0}
     <div class="sec-hd"><span class="no">04</span><h2>Location</h2><span class="rule"></span></div>
     <div class="map-card">
       <span class="map-photo">
-        <img src="assets/showroom.jpg" alt="KCC오토리움 아우디 서초전시장 내부" width="880" height="495" loading="lazy">
+        <video src="assets/showroom.mp4" poster="assets/showroom.jpg" autoplay muted loop playsinline preload="metadata" width="880" height="660" aria-label="KCC오토리움 아우디 서초전시장 내부"></video>
         <span class="cap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
           아우디 서초전시장 1F
