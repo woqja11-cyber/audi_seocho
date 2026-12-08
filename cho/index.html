@@ -1554,6 +1554,8 @@ function load(){
   KEYS.forEach(function(k){
     try{ var v = localStorage.getItem("aoh."+k); if(v!==null) S[k]=v; }catch(e){}
   });
+  /* 할인금액 "0" 은 예전 화면이저장해 둔 빈칸 — 빈칸으로 되돌려 장기렌트 최대할인이 살게 한다 */
+  if(String(S.qcDisc) === "0") S.qcDisc = "";
   if(!S.tdModel) S.tdModel = (modelById(S.model)||{}).name || "";
 }
 function save(k){
@@ -3028,7 +3030,7 @@ function paintQuote(skipWon){
     head = '<div class="qc-top"><p class="k">예상 월 렌트료</p><p class="v">' + man(q.monthly) + '<span>원</span></p></div>';
     sub = q.term + "개월 · 잔존 " + q.res + "%" + (q.depWon ? " · 보증금 " + pctText(q.depPct) : "") + " · 보험·자동차세 포함";
     rows.push(qcRow("공식 소비자가" + (q.taxRate ? " · " + q.taxRate + "%" : ""), man(qcPrice(c.t, q.taxRate)) + "만원"));
-    if(q.discMan) rows.push(qcRow("최대할인 (플러스렌터카)", "−" + man(q.discMan) + "만원"));
+    if(q.discMan) rows.push(qcRow((S.qcDisc === "" || S.qcDisc == null) ? "최대할인 (플러스렌터카)" : "할인금액", "−" + man(q.discMan) + "만원"));
     rows.push(qcRow("렌트 기준 차량가", won(q.base)));
     rows.push(qcRow("취득원가", won(q.cost) + " (취득세 4% · 공채 0.3% · 인지 포함)"));
     rows.push(qcRow("잔존가치 (" + q.res + "%)", won(q.rv)));
