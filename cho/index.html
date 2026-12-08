@@ -775,6 +775,14 @@ footer b{color:var(--muted);font-weight:600}
   text-align:right;padding:0 14px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .qfee-inp:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,22,.07)}
 .qfee-note{margin:9px 0 0;font-size:10.5px;line-height:1.6;color:var(--muted-2);letter-spacing:-.01em}
+/* 계산된 수수료 금액 — 이 팝업 안에서만 보이는 딜러 전용 결과 */
+.qfee-res{margin:14px 0 4px;padding:13px 14px;border-radius:13px;background:var(--paper-2);
+  border:1px solid rgba(187,10,48,.16);width:100%}
+.qfee-res .k{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--muted-2)}
+.qfee-res .v{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.qfee-res .v b{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.qfee-res .v i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.qfee-res .s{margin:5px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted-2);letter-spacing:-.01em}
 /* 고객 견적서·문자 금리 표시 O / X (딜러 전용 · 모달 안에서만) */
 .qfee-sep{height:1px;background:var(--line);margin:18px 0 14px}
 .qfee-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:4px}
@@ -3168,7 +3176,7 @@ function qcCompute(){
     : Math.round(base * depPct / 100 / 10000) * 10000;
   var q = { m:m, t:t, base:base, ev:ev, cut:cut, acq:acq, bond:bond, fee:fee, cost:cost,
             term:term, downPct:dp, downWon:downWon, pay:(S.pay || ""), res:0, rv:0, rate:0,
-            monthly:0, init:0, total:0, stamp:0, principal:0, feePct:0, feeWon:0,
+            monthly:0, init:0, total:0, stamp:0, principal:0, feePct:0, feeWon:0, feeMonthlyDiff:0,
             discMan:discMan, discWon:Math.round(discMan * 10000), priceMsrp:msrp * 10000,
             taxRate:rate, p35:t.p35, p50:t.p50,
             depPct:depPct, depWon:depWon, depCut:0, resMin:0, resMax:0, region:(S.qcRegion || "서울") };
@@ -3177,7 +3185,13 @@ function qcCompute(){
     q.principal = Math.max(0, base - downWon);
     q.rate = (QC.inst || {})[String(term)] || 5.71;
     q.stamp = q.principal > 1000000000 ? 175000 : q.principal > 100000000 ? 75000 : q.principal > 50000000 ? 35000 : 0;
-    q.monthly = Math.round(annuity(q.principal, q.rate, term) / 100) * 100;
+    q.monthlyBase = Math.round(annuity(q.principal, q.rate, term) / 100) * 100;
+    /* 할부피(직원 전용) — 대출원금 × %를 원금에 더해 월 납입금에만 반영한다.
+       고객 화면(#qcRes)·견적서 이미지·문자 문구에는 단어도 금액도 남기지 않는다. */
+    q.feePct = leaseFeePct();
+    q.feeWon = q.feePct ? Math.round(q.principal * q.feePct / 100) : 0;
+    q.monthly = Math.round(annuity(q.principal + q.feeWon, q.rate, term) / 100) * 100;
+    q.feeMonthlyDiff = Math.max(0, q.monthly - q.monthlyBase);
     q.init = downWon + acq + bond + fee + q.stamp;
   } else if(q.pay === "장기렌트" && rentSpec && QC.rentcfg){
     /* 플러스렌터카 12월 장기견적기 — 월 렌트료 = (PMT(IRR/12, 개월, −(취득원가+렌트피), 잔가÷1.1)
