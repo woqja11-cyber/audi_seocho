@@ -659,6 +659,66 @@ footer b{color:var(--muted);font-weight:600}
   .qshot-stage img{max-height:56vh}
 }
 
+/* ---------- 딜러 전용 월별 프로모션 ---------- */
+.qpromo-btn{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--line-2);background:var(--paper);font-size:11.5px;font-weight:700;color:var(--ink);
+  letter-spacing:-.01em;white-space:nowrap;transition:background .18s,border-color .18s}
+.qpromo-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qpromo-btn em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--red);letter-spacing:0}
+.qpromo-btn:active{background:rgba(187,10,48,.08);border-color:rgba(187,10,48,.32)}
+@media (max-width:430px){ .ph{flex-wrap:wrap;row-gap:8px} .qpromo-btn{height:32px;font-size:10.5px;padding:0 10px} }
+
+.qpromo .qbody{max-height:94svh;background:var(--bg)}
+.qpromo-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);
+  background:var(--bg);position:sticky;top:0;z-index:3;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.qpromo-tabs::-webkit-scrollbar{display:none}
+.qpromo-tabs button{flex:none;display:inline-flex;align-items:center;gap:4px;height:31px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--paper);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.qpromo-tabs button span{font-size:9.5px;font-weight:600;color:var(--muted-2)}
+.qpromo-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.qpromo-tabs button[aria-pressed="true"] span{color:rgba(255,255,255,.55)}
+.qpromo-bd{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 13px 14px;display:grid;gap:9px}
+.qpromo-msg{margin:22px 4px;text-align:center;font-size:12.5px;color:var(--muted-2);line-height:1.6}
+.qpromo-ft{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+.qpromo-ft p{margin:0;font-size:10px;line-height:1.6;color:var(--muted-2);letter-spacing:-.01em}
+.qpromo-ft .pm-no{font-size:10.5px;font-weight:700;color:#8E1130}
+.qpromo-ft .pm-no + p{margin-top:4px}
+.pm-card{border:1px solid var(--line);border-radius:14px;padding:11px 12px 9px;background:var(--paper);position:relative}
+.pm-card.cur{border-color:rgba(187,10,48,.55);box-shadow:0 0 0 3px rgba(187,10,48,.09)}
+.pm-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pm-hd b{font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.pm-cur{flex:none;font-size:9px;font-weight:700;color:#fff;background:var(--red);border-radius:5px;padding:3px 6px;letter-spacing:0}
+.pm-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.pm-tags i{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);background:rgba(20,20,22,.04);
+  border:1px solid var(--line);border-radius:5px;padding:2px 6px;letter-spacing:-.01em}
+.pm-tags i.hl{color:var(--red);background:rgba(187,10,48,.07);border-color:rgba(187,10,48,.2)}
+.pm-t{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.pm-t th,.pm-t td{padding:4px 3px;text-align:right;vertical-align:top}
+.pm-t thead th{font-size:9.5px;font-weight:700;color:var(--muted-2);line-height:1.3;padding-bottom:3px}
+.pm-t thead th span{display:block;font-size:8.5px;font-weight:500;color:var(--muted-2)}
+.pm-t thead th:first-child{text-align:left}
+.pm-t tbody th{text-align:left;font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;padding-top:6px}
+.pm-t tbody td{font-size:11.5px;font-weight:600;color:var(--ink);padding-top:6px}
+.pm-t td i,.pm-t td b{display:block;font-style:normal;line-height:1.35}
+.pm-t td i{font-size:9.5px;font-weight:600;color:var(--muted-2)}
+.pm-t td b{font-size:12px;font-weight:700}
+.pm-t tbody tr + tr th,.pm-t tbody tr + tr td{border-top:1px dashed var(--line)}
+.pm-t td .off{font-size:11px;color:var(--muted-2)}
+.pm-t td.my b{color:var(--red)}
+.pm-meta{margin:8px 0 0;font-size:9.5px;line-height:1.55;color:var(--muted-2);letter-spacing:-.01em}
+.pm-acts{display:flex;gap:6px;margin-top:9px}
+.pm-acts button{flex:1;height:34px;border-radius:9px;border:1px solid var(--line-2);background:#fff;
+  font-size:11px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.pm-acts button.my{border-color:rgba(187,10,48,.3);background:rgba(187,10,48,.06);color:#8E1130}
+.pm-acts button:active{transform:translateY(1px)}
+@media (min-width:640px){
+  .qpromo-bd{grid-template-columns:1fr 1fr;align-items:start;padding:13px 15px 16px}
+  .pm-card{padding:12px 14px 10px}
+  .pm-hd b{font-size:13.5px}
+  .pm-t td b{font-size:12.5px}
+}
+@media (min-width:760px){ .qpromo .qbody{width:min(920px,94vw);max-height:90vh} }
+
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
   background:rgba(20,20,22,.94);color:#fff;font-size:12.5px;font-weight:500;padding:11px 16px;border-radius:12px;
@@ -859,7 +919,14 @@ footer b{color:var(--muted);font-weight:600}
       <p class="stat">공식 정가 기준 예상 견적</p>
     </div>
     <div class="panel">
-      <div class="ph"><h3>내 견적 계산하기<em>정가 · 취등록세 · 월 납입금</em></h3></div>
+      <div class="ph"><h3>내 견적 계산하기<em>정가 · 취등록세 · 월 납입금</em></h3>
+        <!--CHO:STAFF-->
+        <button class="qpromo-btn" id="promoBtn" type="button" aria-haspopup="dialog" aria-controls="promoSheet">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/></svg>
+          월별 프로모션 <em>딜러 전용</em>
+        </button>
+        <!--/CHO:STAFF-->
+      </div>
       <div class="qc-grid">
         <div class="qc-left">
       <label class="field" style="margin-top:0"><span>차종 · 트림</span>
@@ -1399,7 +1466,7 @@ footer b{color:var(--muted);font-weight:600}
     </div>
     <div class="qpin-bd">
       <span class="qpin-lock"><svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/></svg></span>
-      <p class="qpin-t">견적서 이미지는 박재범 과장님만 쓰는 기능입니다.<br>4자리 비밀번호를 입력해 주세요.</p>
+      <p class="qpin-t" id="pinText">견적서 이미지는 박재범 과장님만 쓰는 기능입니다.<br>4자리 비밀번호를 입력해 주세요.</p>
       <input class="qpin-inp" id="pinInput" type="password" inputmode="numeric" autocomplete="off"
         maxlength="4" placeholder="••••" aria-label="4자리 비밀번호">
       <p class="qpin-err" id="pinErr"></p>
@@ -1440,7 +1507,7 @@ var RENDER_SEED = (function(){ try{ var e=document.getElementById("renderData");
 var RC_SEED = (function(){ try{ var e=document.getElementById("rcData"); return e? JSON.parse(e.textContent) : {}; }catch(err){ return {}; } })();
 </script>
 <script>
-var MODELS = [{"cat":"sedan","name":"A3","en":"Audi A3","sub":"40 TFSI · 컴팩트 세단","line":"도심의 매일을 위해 다듬어진 컴팩트 세단. 처음 아우디를 고르는 분께 권하는 한 대.","url":"https://www.audi.co.kr/ko/models/A3/","label":"아우디 코리아 A3","id":"a3","img":"assets/a3.webp","trims":[{"n":"40 TFSI NP","p":4780,"body":"","disp":"40 TFSI","codes":["NP"],"qty":1,"ext":[["맨해튼 그레이","#9C9C98"]],"int":[["파치먼트 베이지","#DED3C0"]],"loc":"","p2":4780,"ec":{"맨해튼 그레이":1},"ic":{"파치먼트 베이지":1},"p35":4451,"p50":4780,"prate":"5.0","pnote":"7월 24일 이후 통관차량 기준","oi35":[],"oi50":[],"k":"t1","opt":"5.0","oi":[],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Premium NP","p":5210,"body":"","disp":"40 TFSI Premium","codes":["NP"],"qty":10,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":5210,"ec":{"미소스 블랙":4,"데이토나 그레이":4,"글레이셔 화이트":2},"ic":{"블랙":10},"p35":4874,"p50":5210,"prate":"5.0","pnote":"7월 24일 이후 통관차량 기준","oi35":[],"oi50":[],"k":"t2","opt":"5.0","oi":[],"cc":1984,"bk":"sedan"}],"ext":[{"n":"브릴리언트 블랙","h":"#0E0F11","q":0},{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":4},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"프로그레시브 레드","h":"#A61E2B","q":0},{"n":"맨해튼 그레이","h":"#9C9C98","q":1},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"애로우 그레이","h":"#8B8D8C","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":4},{"n":"파이썬 옐로우","h":"#E3D340","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0}],"int":[{"n":"블랙","h":"#17171B","q":10},{"n":"파치먼트 베이지","h":"#DED3C0","q":1},{"n":"산토스 브라운","h":"#6B4B38","q":0}],"qty":11,"immediate":2},{"cat":"sedan","name":"A5","en":"Audi A5","sub":"40 / 45 TFSI quattro","line":"낮게 흐르는 실루엣과 스포티한 균형. 운전하는 시간이 즐거운 세단.","url":"https://www.audi.co.kr/ko/models/a5/a5-saloon-2025/","label":"아우디 코리아 A5","id":"a5","img":"assets/a5.webp","trims":[{"n":"40 TFSI Advanced HEAD-UP","p":6146,"body":"","disp":"40 TFSI Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":6146,"ec":{"글레이셔 화이트":1},"ic":{"펄 베이지":1},"p35":6040,"p50":6146,"prate":"5.0","pnote":"","oi35":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1520000,"d":"헤드업 디스플레이","w":152}],"oi50":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1560000,"d":"헤드업 디스플레이","w":156}],"k":"t1","opt":"5.0","oi":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1560000,"d":"헤드업 디스플레이 +156만","w":156}],"cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line","p":6590,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":6477,"p50":6590,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"k":"t2","opt":"5.0","oi":[],"cc":1984,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"호라이즌 블루","h":"#3D6FA8","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"크로노스 그레이","h":"#83868A","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"블랙","h":"#17171B","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":0},{"n":"아라스 레드","h":"#6E1B24","q":0}],"qty":2,"immediate":2},{"cat":"sedan","name":"A6","en":"Audi A6","sub":"40 TFSI – 55 TFSI quattro","line":"비즈니스와 가족의 시간을 함께 담는 대표 세단. 조용하고 단단한 주행.","url":"https://www.audi.co.kr/ko/models/a6/a6-sedan-2026/","label":"아우디 코리아 A6","id":"a6","img":"assets/a6.webp","trims":[{"n":"40 TFSI Comfort","p":6519,"body":"","disp":"40 TFSI Comfort","codes":[],"qty":5,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":6519,"ec":{"글레이셔 화이트":3,"크로노스 그레이":1,"미소스 블랙":1},"ic":{"블랙":5},"p35":6519,"p50":6630,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"k":"t1","opt":"3.5","oi":[],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced","p":6880,"body":"","disp":"40 TFSI Advanced","codes":[],"qty":5,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"]],"int":[["블랙","#17171B"],["펄 베이지","#D7C8AE"]],"loc":"","p2":6880,"ec":{"글레이셔 화이트":4,"크로노스 그레이":1},"ic":{"블랙":4,"펄 베이지":1},"p35":6764,"p50":6880,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"k":"t2","opt":"5.0","oi":[],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced IP","p":6933,"body":"","disp":"40 TFSI Advanced","codes":["IP"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6933,"ec":{"글레이셔 화이트":1},"ic":{"너트메그 브라운":1},"p35":6816,"p50":6933,"prate":"5.0","pnote":"","oi35":[{"c":"IP","n":"브라운 시트(IP)","a":520000,"d":"브라운 시트(IP)","w":52}],"oi50":[{"c":"IP","n":"브라운 시트(IP)","a":530000,"d":"브라운 시트(IP)","w":53}],"k":"t3","opt":"5.0","oi":[{"c":"IP","n":"브라운 시트(IP)","a":530000,"d":"브라운 시트(IP) +53만","w":53}],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced DISPLAY","p":7028,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":[],"qty":2,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7028,"ec":{"글레이셔 화이트":2},"ic":{"펄 베이지":2},"p35":6909,"p50":7028,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148}],"k":"t4","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이 +148만","w":148}],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced DISPLAY IP","p":7081,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":["IP"],"qty":1,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":7081,"ec":{"미소스 블랙":1},"ic":{"너트메그 브라운":1},"p35":6961,"p50":7081,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145},{"c":"IP","n":"브라운 시트(IP)","a":520000,"d":"브라운 시트(IP)","w":52}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148},{"c":"IP","n":"브라운 시트(IP)","a":530000,"d":"브라운 시트(IP)","w":53}],"k":"t5","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이 +148만","w":148},{"c":"IP","n":"브라운 시트(IP)","a":530000,"d":"브라운 시트(IP) +53만","w":53}],"cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line DISPLAY","p":7351,"body":"","disp":"40 TFSI S-line DISPLAY","codes":[],"qty":15,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":7478,"ec":{"글레이셔 화이트":11,"미소스 블랙":4},"ic":{"블랙":15},"p35":7351,"p50":7478,"prate":"3.5","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148}],"k":"t6","opt":"3.5","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이 +145만","w":145}],"cc":1984,"bk":"sedan"},{"n":"40 TDI qu. S-line DISPLAY","p":8468,"body":"","disp":"40 TDI qu. S-line DISPLAY","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8468,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":8323,"p50":8468,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148}],"k":"t7","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이 +148만","w":148}],"cc":1968,"bk":"sedan"},{"n":"45 TFSI qu. S-line DISPLAY","p":8686,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":[],"qty":61,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["미드나잇 그린","#23382F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8838,"ec":{"글레이셔 화이트":39,"미소스 블랙":14,"데이토나 그레이":6,"미드나잇 그린":2},"ic":{"블랙":61},"p35":8686,"p50":8838,"prate":"3.5","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148}],"k":"t8","opt":"3.5","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이 +145만","w":145}],"cc":1984,"bk":"sedan"},{"n":"45 TFSI qu. S-line DISPLAY 9WA2","p":8807,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":["9WA2"],"qty":3,"ext":[["아스카리 블루","#2C5C9F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8807,"ec":{"아스카리 블루":3},"ic":{"블랙":3},"p35":8807,"p50":8962,"prate":"3.5","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145},{"c":"9WA2","n":"아스카리 블루(9WA2)","a":1210000,"d":"아스카리 블루(9WA2)","w":121}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148},{"c":"9WA2","n":"아스카리 블루(9WA2)","a":1240000,"d":"아스카리 블루(9WA2)","w":124}],"k":"t9","opt":"3.5","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이 +145만","w":145},{"c":"9WA2","n":"아스카리 블루(9WA2)","a":1210000,"d":"아스카리 블루(9WA2) +121만","w":121}],"cc":1984,"bk":"sedan"},{"n":"55 TFSI qu. S-line","p":9718,"body":"","disp":"55 TFSI qu. S-line","codes":[],"qty":6,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":9890,"ec":{"데이토나 그레이":3,"글레이셔 화이트":3},"ic":{"블랙":6},"p35":9718,"p50":9890,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"k":"t10","opt":"3.5","oi":[],"cc":2995,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":20},{"n":"글레이셔 화이트","h":"#E9EBEB","q":64},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":2},{"n":"크로노스 그레이","h":"#83868A","q":2},{"n":"데이토나 그레이","h":"#6D7175","q":9},{"n":"아스카리 블루","h":"#2C5C9F","q":3}],"int":[{"n":"블랙","h":"#17171B","q":95},{"n":"펄 베이지","h":"#D7C8AE","q":3},{"n":"너트메그 브라운","h":"#6D4A33","q":2}],"qty":100,"immediate":10},{"cat":"sedan","name":"A8 L","en":"Audi A8","sub":"50 TDI · 55 TFSI LWB","line":"아우디의 플래그십 럭셔리 세단. 뒷자리까지 배려한 롱휠베이스.","url":"https://www.audi.co.kr/ko/models/a8/a8-l-2023/","label":"아우디 코리아 A8 L","id":"a8","img":"assets/a8.webp","trims":[{"n":"55 TFSI LWB qu. Premium","p":16830,"body":"","disp":"55 TFSI LWB qu. Premium","codes":[],"qty":2,"ext":[["세브링 블랙","#131417"],["미소스 블랙","#1B1B1E"]],"int":[["꼬냑 브라운","#9A5B32"],["블랙","#17171B"]],"loc":"","p2":16830,"ec":{"세브링 블랙":1,"미소스 블랙":1},"ic":{"꼬냑 브라운":1,"블랙":1},"p35":16642,"p50":16830,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"k":"t1","opt":"5.0","oi":[],"cc":2995,"bk":"sedan"}],"ext":[{"n":"브릴리언트 블랙","h":"#0E0F11","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":0},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"울트라 블루","h":"#3B6EA5","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"세브링 블랙","h":"#131417","q":1}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"꼬냑 브라운","h":"#9A5B32","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"새들 브라운","h":"#7B5433","q":0}],"qty":2,"immediate":1},{"cat":"suv","name":"Q3","en":"Audi Q3","sub":"TFSI qu. 190kW","line":"도심에 맞는 컴팩트 SUV. Q3와 Q3 Sportback 두 가지 실루엣.","url":"https://www.audi.co.kr/ko/models/q3/q3_2026/","label":"아우디 코리아 Q3","id":"q3","img":"assets/q3.webp","trims":[{"n":"TFSI qu. 190kW S-line","p":6374,"body":"","disp":"TFSI qu. 190kW S-line","codes":[],"qty":2,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":6374,"ec":{"미소스 블랙":2},"ic":{"블랙":2},"p35":6374,"p50":6490,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"k":"t1","opt":"3.5","oi":[],"cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line BLACK EDITION","p":6472,"body":"","disp":"TFSI qu. 190kW S-line BLACK EDITION","codes":[],"qty":6,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"],["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"ec":{"미소스 블랙":2,"글레이셔 화이트":3,"데이토나 그레이":1},"ic":{"블랙":6},"p35":6472,"p50":6590,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"k":"t2","opt":"3.5","oi":[],"cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line Sportback 42T","p":6767,"body":"Sportback","disp":"TFSI qu. 190kW S-line","codes":["42T"],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6767,"ec":{"미소스 블랙":2,"글레이셔 화이트":1},"ic":{"블랙":3},"p35":6767,"p50":6890,"prate":"3.5","pnote":"","oi35":[{"c":"42T","n":"19인치 휠(42T)","a":0,"d":"19인치 휠(42T)","w":0}],"oi50":[{"c":"42T","n":"19인치 휠(42T)","a":0,"d":"19인치 휠(42T)","w":0}],"k":"t3","opt":"3.5","oi":[{"c":"42T","n":"19인치 휠(42T)","a":0,"d":"19인치 휠(42T) 무상","w":0}],"cc":1984,"bk":"suv"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":6},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"프로그레시브 레드","h":"#A61E2B","q":0},{"n":"탐보라 그레이","h":"#7E7C77","q":0},{"n":"말펠로 블루","h":"#33506E","q":0},{"n":"세이지 그린","h":"#4A5A48","q":0},{"n":"애로우 그레이","h":"#8B8D8C","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":1},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"int":[{"n":"블랙","h":"#17171B","q":11},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"타마린드 브라운","h":"#4A3A30","q":0}],"qty":11,"immediate":3},{"cat":"suv","name":"Q5","en":"Audi Q5","sub":"40 / 45 TFSI quattro","line":"일상과 주말의 범위를 넓히는 중형 SUV. S-line에는 어댑티브 에어 서스펜션 기본.","url":"https://www.audi.co.kr/ko/models/q5/q5-suv-2025/","label":"아우디 코리아 Q5","id":"q5","img":"assets/q5.webp","trims":[{"n":"40 TFSI qu. Advanced HEAD-UP OV","p":7078,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":["OV"],"qty":1,"ext":[["미소스 블랙","#1B1B1E"]],"int":[],"loc":"","p2":7078,"ec":{"미소스 블랙":1},"ic":{"무리요 브라운":1},"p35":7078,"p50":7202,"prate":"3.5","pnote":"","oi35":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이","w":165},{"c":"OV","n":"브라운 시트(OV)","a":430000,"d":"브라운 시트(OV)","w":43}],"oi50":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1680000,"d":"헤드업 디스플레이","w":168},{"c":"OV","n":"브라운 시트(OV)","a":440000,"d":"브라운 시트(OV)","w":44}],"k":"t1","opt":"3.5","oi":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이 +165만","w":165},{"c":"OV","n":"브라운 시트(OV)","a":430000,"d":"브라운 시트(OV) +43만","w":43}],"cc":1984,"bk":"suv"},{"n":"40 TFSI qu. Advanced HEAD-UP","p":7158,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":7158,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":7035,"p50":7158,"prate":"5.0","pnote":"","oi35":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이","w":165}],"oi50":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1680000,"d":"헤드업 디스플레이","w":168}],"k":"t2","opt":"5.0","oi":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1680000,"d":"헤드업 디스플레이 +168만","w":168}],"cc":1984,"bk":"suv"},{"n":"40 TFSI qu. Advanced HEAD-UP Sportback","p":7329,"body":"Sportback","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7329,"ec":{"글레이셔 화이트":1},"ic":{"펄 베이지":1},"p35":7329,"p50":7458,"prate":"3.5","pnote":"","oi35":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이","w":165}],"oi50":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1680000,"d":"헤드업 디스플레이","w":168}],"k":"t3","opt":"3.5","oi":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이 +165만","w":165}],"cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback","p":8363,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8363,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":8218,"p50":8363,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":null,"d":"조수석 디스플레이","w":0},{"c":"21W","n":"21인치 휠(21W)","a":null,"d":"21인치 휠(21W)","w":0}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1360000,"d":"조수석 디스플레이","w":136},{"c":"21W","n":"21인치 휠(21W)","a":1370000,"d":"21인치 휠(21W)","w":137}],"k":"t4","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1360000,"d":"조수석 디스플레이 +136만","w":136},{"c":"21W","n":"21인치 휠(21W)","a":1370000,"d":"21인치 휠(21W) +137만","w":137}],"cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback OV","p":8407,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[],"loc":"","p2":8407,"ec":{"글레이셔 화이트":1},"ic":{"무리요 브라운":1},"p35":8261,"p50":8407,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":null,"d":"조수석 디스플레이","w":0},{"c":"21W","n":"21인치 휠(21W)","a":null,"d":"21인치 휠(21W)","w":0},{"c":"OV","n":"브라운 시트(OV)","a":420000,"d":"브라운 시트(OV)","w":42}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1360000,"d":"조수석 디스플레이","w":136},{"c":"21W","n":"21인치 휠(21W)","a":1370000,"d":"21인치 휠(21W)","w":137},{"c":"OV","n":"브라운 시트(OV)","a":440000,"d":"브라운 시트(OV)","w":44}],"k":"t5","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1360000,"d":"조수석 디스플레이 +136만","w":136},{"c":"21W","n":"21인치 휠(21W)","a":1370000,"d":"21인치 휠(21W) +137만","w":137},{"c":"OV","n":"브라운 시트(OV)","a":440000,"d":"브라운 시트(OV) +44만","w":44}],"cc":1984,"bk":"suv"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"울트라 블루","h":"#3B6EA5","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":2},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"무릴로 브라운","h":"#7A5238","q":0}],"qty":5,"immediate":5},{"cat":"suv","name":"Q7","en":"Audi Q7","sub":"50 TDI · 55 TFSI quattro","line":"가족과 짐을 함께 싣는 대형 SUV. 3열까지 넉넉한 공간.","url":"https://www.audi.co.kr/ko/models/q7/","label":"아우디 코리아 Q7","id":"q7","img":"assets/q7.webp","trims":[{"n":"55 TFSI qu. Premium","p":12452,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12452,"ec":{"데이토나 그레이":2,"글레이셔 화이트":1},"ic":{"블랙":3},"p35":12452,"p50":12640,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"k":"t1","opt":"3.5","oi":[],"cc":2995,"bk":"rv7"}],"ext":[{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"타마린드 브라운","h":"#4A3A30","q":0},{"n":"비쿠냐 베이지","h":"#C9B79B","q":0},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"칠리 레드","h":"#A3202A","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":2}],"int":[{"n":"블랙","h":"#17171B","q":3},{"n":"체다 브라운","h":"#8A6A45","q":0},{"n":"사이가 베이지","h":"#BFAE8E","q":0},{"n":"로터 그레이","h":"#6E7276","q":0}],"qty":3,"immediate":1},{"cat":"suv","name":"Q8","en":"Audi Q8","sub":"50 TDI · 55 TFSI quattro","line":"SUV의 정점, 쿠페형 실루엣의 럭셔리 SUV.","url":"https://www.audi.co.kr/ko/models/q8/","label":"아우디 코리아 Q8","id":"q8","img":"assets/q8.webp","trims":[{"n":"50 TDI qu. Premium","p":12762,"body":"","disp":"50 TDI qu. Premium","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12762,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":12762,"p50":12950,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"k":"t1","opt":"3.5","oi":[],"cc":2967,"bk":"suv"},{"n":"55 TFSI qu. Premium","p":13250,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":13250,"ec":{"글레이셔 화이트":3},"ic":{"블랙":3},"p35":13062,"p50":13250,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"k":"t2","opt":"5.0","oi":[],"cc":2995,"bk":"suv"}],"ext":[{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":0},{"n":"칠리 레드","h":"#A3202A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":4},{"n":"그레이","h":"#8E8E92","q":0}],"qty":4,"immediate":2},{"cat":"ev","name":"A6 e-tron","en":"Audi A6 e-tron","sub":"performance S-line+","line":"전기로 달라진 아우디의 얼굴. 매끈한 실루엣과 정숙한 주행.","url":"https://www.audi.co.kr/ko/models/a-6-e-tron/a6-e-tron-performance-2025/","label":"아우디 코리아 A6 e-tron","id":"a6etron","img":"assets/a6etron.webp","trims":[{"n":"performance S-line+","p":11390,"body":"","disp":"performance S-line+","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":11390,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":11245,"p50":11390,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"k":"t1","opt":"5.0","oi":[],"cc":0,"bk":"ev"}],"ext":[{"n":"마그넷 그레이","h":"#5C6066","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"플라즈마 블루","h":"#2E4E8F","q":0},{"n":"시암 베이지","h":"#CFC2A8","q":0},{"n":"말펠로 블루","h":"#33506E","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1}],"qty":1,"immediate":1},{"cat":"rs","name":"RS Q8","en":"RS Q8 performance","sub":"performance 640ps","line":"초고성능 SUV. V8 트윈터보와 RS 전용 섀시.","url":"https://www.audi.co.kr/ko/models/q8/rs-q8-suv-performance-2025/","label":"아우디 코리아 RS Q8","id":"rsq8","img":"assets/rsq8.webp","trims":[{"n":"performance","p":19692,"body":"","disp":"performance","codes":[],"qty":3,"ext":[["새틀라이트 실버","#B9BCC0"],["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙/레드","#2A1114"]],"loc":"","p2":19692,"ec":{"새틀라이트 실버":1,"글레이셔 화이트":1,"미소스 블랙":1},"ic":{"블랙/레드":3},"p35":19692,"p50":19880,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"k":"t1","opt":"3.5","oi":[],"cc":3996,"bk":"suv"}],"ext":[{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":1},{"n":"칠리 레드","h":"#A3202A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙/레드","h":"#2A1114","q":3}],"qty":3,"immediate":1}];
+var MODELS = [{"cat":"sedan","name":"A3","en":"Audi A3","sub":"40 TFSI · 컴팩트 세단","line":"도심의 매일을 위해 다듬어진 컴팩트 세단. 처음 아우디를 고르는 분께 권하는 한 대.","url":"https://www.audi.co.kr/ko/models/A3/","label":"아우디 코리아 A3","id":"a3","img":"assets/a3.webp","trims":[{"n":"40 TFSI NP","p":4780,"body":"","disp":"40 TFSI","codes":["NP"],"qty":1,"ext":[["맨해튼 그레이","#9C9C98"]],"int":[["파치먼트 베이지","#DED3C0"]],"loc":"","p2":4780,"ec":{"맨해튼 그레이":1},"ic":{"파치먼트 베이지":1},"p35":4451,"p50":4780,"prate":"5.0","pnote":"7월 24일 이후 통관차량 기준","oi35":[],"oi50":[],"pk":["p01"],"k":"t1","opt":"5.0","oi":[],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Premium NP","p":5210,"body":"","disp":"40 TFSI Premium","codes":["NP"],"qty":10,"ext":[["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":5210,"ec":{"미소스 블랙":4,"데이토나 그레이":4,"글레이셔 화이트":2},"ic":{"블랙":10},"p35":4874,"p50":5210,"prate":"5.0","pnote":"7월 24일 이후 통관차량 기준","oi35":[],"oi50":[],"pk":["p03"],"k":"t2","opt":"5.0","oi":[],"cc":1984,"bk":"sedan"}],"ext":[{"n":"브릴리언트 블랙","h":"#0E0F11","q":0},{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":4},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"프로그레시브 레드","h":"#A61E2B","q":0},{"n":"맨해튼 그레이","h":"#9C9C98","q":1},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"애로우 그레이","h":"#8B8D8C","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":4},{"n":"파이썬 옐로우","h":"#E3D340","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0}],"int":[{"n":"블랙","h":"#17171B","q":10},{"n":"파치먼트 베이지","h":"#DED3C0","q":1},{"n":"산토스 브라운","h":"#6B4B38","q":0}],"qty":11,"immediate":2},{"cat":"sedan","name":"A5","en":"Audi A5","sub":"40 / 45 TFSI quattro","line":"낮게 흐르는 실루엣과 스포티한 균형. 운전하는 시간이 즐거운 세단.","url":"https://www.audi.co.kr/ko/models/a5/a5-saloon-2025/","label":"아우디 코리아 A5","id":"a5","img":"assets/a5.webp","trims":[{"n":"40 TFSI Advanced HEAD-UP","p":6146,"body":"","disp":"40 TFSI Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":6146,"ec":{"글레이셔 화이트":1},"ic":{"펄 베이지":1},"p35":6040,"p50":6146,"prate":"5.0","pnote":"","oi35":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1520000,"d":"헤드업 디스플레이","w":152}],"oi50":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1560000,"d":"헤드업 디스플레이","w":156}],"pk":["p07"],"k":"t1","opt":"5.0","oi":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1560000,"d":"헤드업 디스플레이 +156만","w":156}],"cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line","p":6590,"body":"","disp":"40 TFSI S-line","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":6477,"p50":6590,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"pk":["p09"],"k":"t2","opt":"5.0","oi":[],"cc":1984,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":2},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"호라이즌 블루","h":"#3D6FA8","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"크로노스 그레이","h":"#83868A","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"블랙","h":"#17171B","q":1},{"n":"너트메그 브라운","h":"#6D4A33","q":0},{"n":"아라스 레드","h":"#6E1B24","q":0}],"qty":2,"immediate":2},{"cat":"sedan","name":"A6","en":"Audi A6","sub":"40 TFSI – 55 TFSI quattro","line":"비즈니스와 가족의 시간을 함께 담는 대표 세단. 조용하고 단단한 주행.","url":"https://www.audi.co.kr/ko/models/a6/a6-sedan-2026/","label":"아우디 코리아 A6","id":"a6","img":"assets/a6.webp","trims":[{"n":"40 TFSI Comfort","p":6519,"body":"","disp":"40 TFSI Comfort","codes":[],"qty":5,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":6519,"ec":{"글레이셔 화이트":3,"크로노스 그레이":1,"미소스 블랙":1},"ic":{"블랙":5},"p35":6519,"p50":6630,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"pk":["p18"],"k":"t1","opt":"3.5","oi":[],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced","p":6880,"body":"","disp":"40 TFSI Advanced","codes":[],"qty":5,"ext":[["글레이셔 화이트","#E9EBEB"],["크로노스 그레이","#83868A"]],"int":[["블랙","#17171B"],["펄 베이지","#D7C8AE"]],"loc":"","p2":6880,"ec":{"글레이셔 화이트":4,"크로노스 그레이":1},"ic":{"블랙":4,"펄 베이지":1},"p35":6764,"p50":6880,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"pk":["p19"],"k":"t2","opt":"5.0","oi":[],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced IP","p":6933,"body":"","disp":"40 TFSI Advanced","codes":["IP"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":6933,"ec":{"글레이셔 화이트":1},"ic":{"너트메그 브라운":1},"p35":6816,"p50":6933,"prate":"5.0","pnote":"","oi35":[{"c":"IP","n":"브라운 시트(IP)","a":520000,"d":"브라운 시트(IP)","w":52}],"oi50":[{"c":"IP","n":"브라운 시트(IP)","a":530000,"d":"브라운 시트(IP)","w":53}],"pk":["p20"],"k":"t3","opt":"5.0","oi":[{"c":"IP","n":"브라운 시트(IP)","a":530000,"d":"브라운 시트(IP) +53만","w":53}],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced DISPLAY","p":7028,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":[],"qty":2,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7028,"ec":{"글레이셔 화이트":2},"ic":{"펄 베이지":2},"p35":6909,"p50":7028,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148}],"pk":["p21"],"k":"t4","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이 +148만","w":148}],"cc":1984,"bk":"sedan"},{"n":"40 TFSI Advanced DISPLAY IP","p":7081,"body":"","disp":"40 TFSI Advanced DISPLAY","codes":["IP"],"qty":1,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["너트메그 브라운","#6D4A33"]],"loc":"","p2":7081,"ec":{"미소스 블랙":1},"ic":{"너트메그 브라운":1},"p35":6961,"p50":7081,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145},{"c":"IP","n":"브라운 시트(IP)","a":520000,"d":"브라운 시트(IP)","w":52}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148},{"c":"IP","n":"브라운 시트(IP)","a":530000,"d":"브라운 시트(IP)","w":53}],"pk":["p22"],"k":"t5","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이 +148만","w":148},{"c":"IP","n":"브라운 시트(IP)","a":530000,"d":"브라운 시트(IP) +53만","w":53}],"cc":1984,"bk":"sedan"},{"n":"40 TFSI S-line DISPLAY","p":7351,"body":"","disp":"40 TFSI S-line DISPLAY","codes":[],"qty":15,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":7478,"ec":{"글레이셔 화이트":11,"미소스 블랙":4},"ic":{"블랙":15},"p35":7351,"p50":7478,"prate":"3.5","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148}],"pk":["p24"],"k":"t6","opt":"3.5","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이 +145만","w":145}],"cc":1984,"bk":"sedan"},{"n":"40 TDI qu. S-line DISPLAY","p":8468,"body":"","disp":"40 TDI qu. S-line DISPLAY","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8468,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":8323,"p50":8468,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148}],"pk":["p17"],"k":"t7","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이 +148만","w":148}],"cc":1968,"bk":"sedan"},{"n":"45 TFSI qu. S-line DISPLAY","p":8686,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":[],"qty":61,"ext":[["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"],["데이토나 그레이","#6D7175"],["미드나잇 그린","#23382F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8838,"ec":{"글레이셔 화이트":39,"미소스 블랙":14,"데이토나 그레이":6,"미드나잇 그린":2},"ic":{"블랙":61},"p35":8686,"p50":8838,"prate":"3.5","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148}],"pk":["p25"],"k":"t8","opt":"3.5","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이 +145만","w":145}],"cc":1984,"bk":"sedan"},{"n":"45 TFSI qu. S-line DISPLAY 9WA2","p":8807,"body":"","disp":"45 TFSI qu. S-line DISPLAY","codes":["9WA2"],"qty":3,"ext":[["아스카리 블루","#2C5C9F"]],"int":[["블랙","#17171B"]],"loc":"","p2":8807,"ec":{"아스카리 블루":3},"ic":{"블랙":3},"p35":8807,"p50":8962,"prate":"3.5","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이","w":145},{"c":"9WA2","n":"아스카리 블루(9WA2)","a":1210000,"d":"아스카리 블루(9WA2)","w":121}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1480000,"d":"조수석 디스플레이","w":148},{"c":"9WA2","n":"아스카리 블루(9WA2)","a":1240000,"d":"아스카리 블루(9WA2)","w":124}],"pk":["p26"],"k":"t9","opt":"3.5","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1450000,"d":"조수석 디스플레이 +145만","w":145},{"c":"9WA2","n":"아스카리 블루(9WA2)","a":1210000,"d":"아스카리 블루(9WA2) +121만","w":121}],"cc":1984,"bk":"sedan"},{"n":"55 TFSI qu. S-line","p":9718,"body":"","disp":"55 TFSI qu. S-line","codes":[],"qty":6,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":9890,"ec":{"데이토나 그레이":3,"글레이셔 화이트":3},"ic":{"블랙":6},"p35":9718,"p50":9890,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"pk":["p28"],"k":"t10","opt":"3.5","oi":[],"cc":2995,"bk":"sedan"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":20},{"n":"글레이셔 화이트","h":"#E9EBEB","q":64},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"미드나잇 그린","h":"#23382F","q":2},{"n":"크로노스 그레이","h":"#83868A","q":2},{"n":"데이토나 그레이","h":"#6D7175","q":9},{"n":"아스카리 블루","h":"#2C5C9F","q":3}],"int":[{"n":"블랙","h":"#17171B","q":95},{"n":"펄 베이지","h":"#D7C8AE","q":3},{"n":"너트메그 브라운","h":"#6D4A33","q":2}],"qty":100,"immediate":10},{"cat":"sedan","name":"A8 L","en":"Audi A8","sub":"50 TDI · 55 TFSI LWB","line":"아우디의 플래그십 럭셔리 세단. 뒷자리까지 배려한 롱휠베이스.","url":"https://www.audi.co.kr/ko/models/a8/a8-l-2023/","label":"아우디 코리아 A8 L","id":"a8","img":"assets/a8.webp","trims":[{"n":"55 TFSI LWB qu. Premium","p":16830,"body":"","disp":"55 TFSI LWB qu. Premium","codes":[],"qty":2,"ext":[["세브링 블랙","#131417"],["미소스 블랙","#1B1B1E"]],"int":[["꼬냑 브라운","#9A5B32"],["블랙","#17171B"]],"loc":"","p2":16830,"ec":{"세브링 블랙":1,"미소스 블랙":1},"ic":{"꼬냑 브라운":1,"블랙":1},"p35":16642,"p50":16830,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"pk":["p32"],"k":"t1","opt":"5.0","oi":[],"cc":2995,"bk":"sedan"}],"ext":[{"n":"브릴리언트 블랙","h":"#0E0F11","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":0},{"n":"피르마멘트 블루","h":"#4B5D8D","q":0},{"n":"울트라 블루","h":"#3B6EA5","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"세브링 블랙","h":"#131417","q":1}],"int":[{"n":"블랙","h":"#17171B","q":1},{"n":"꼬냑 브라운","h":"#9A5B32","q":1},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"새들 브라운","h":"#7B5433","q":0}],"qty":2,"immediate":1},{"cat":"suv","name":"Q3","en":"Audi Q3","sub":"TFSI qu. 190kW","line":"도심에 맞는 컴팩트 SUV. Q3와 Q3 Sportback 두 가지 실루엣.","url":"https://www.audi.co.kr/ko/models/q3/q3_2026/","label":"아우디 코리아 Q3","id":"q3","img":"assets/q3.webp","trims":[{"n":"TFSI qu. 190kW S-line","p":6374,"body":"","disp":"TFSI qu. 190kW S-line","codes":[],"qty":2,"ext":[["미소스 블랙","#1B1B1E"]],"int":[["블랙","#17171B"]],"loc":"","p2":6374,"ec":{"미소스 블랙":2},"ic":{"블랙":2},"p35":6374,"p50":6490,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"pk":["p38"],"k":"t1","opt":"3.5","oi":[],"cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line BLACK EDITION","p":6472,"body":"","disp":"TFSI qu. 190kW S-line BLACK EDITION","codes":[],"qty":6,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"],["데이토나 그레이","#6D7175"]],"int":[["블랙","#17171B"]],"loc":"","p2":6590,"ec":{"미소스 블랙":2,"글레이셔 화이트":3,"데이토나 그레이":1},"ic":{"블랙":6},"p35":6472,"p50":6590,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"pk":["p39"],"k":"t2","opt":"3.5","oi":[],"cc":1984,"bk":"suv"},{"n":"TFSI qu. 190kW S-line Sportback 42T","p":6767,"body":"Sportback","disp":"TFSI qu. 190kW S-line","codes":["42T"],"qty":3,"ext":[["미소스 블랙","#1B1B1E"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":6767,"ec":{"미소스 블랙":2,"글레이셔 화이트":1},"ic":{"블랙":3},"p35":6767,"p50":6890,"prate":"3.5","pnote":"","oi35":[{"c":"42T","n":"19인치 휠(42T)","a":0,"d":"19인치 휠(42T)","w":0}],"oi50":[{"c":"42T","n":"19인치 휠(42T)","a":0,"d":"19인치 휠(42T)","w":0}],"pk":["p35"],"k":"t3","opt":"3.5","oi":[{"c":"42T","n":"19인치 휠(42T)","a":0,"d":"19인치 휠(42T) 무상","w":0}],"cc":1984,"bk":"suv"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":6},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"프로그레시브 레드","h":"#A61E2B","q":0},{"n":"탐보라 그레이","h":"#7E7C77","q":0},{"n":"말펠로 블루","h":"#33506E","q":0},{"n":"세이지 그린","h":"#4A5A48","q":0},{"n":"애로우 그레이","h":"#8B8D8C","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":1},{"n":"마데이라 브라운","h":"#5A4436","q":0}],"int":[{"n":"블랙","h":"#17171B","q":11},{"n":"펄 베이지","h":"#D7C8AE","q":0},{"n":"타마린드 브라운","h":"#4A3A30","q":0}],"qty":11,"immediate":3},{"cat":"suv","name":"Q5","en":"Audi Q5","sub":"40 / 45 TFSI quattro","line":"일상과 주말의 범위를 넓히는 중형 SUV. S-line에는 어댑티브 에어 서스펜션 기본.","url":"https://www.audi.co.kr/ko/models/q5/q5-suv-2025/","label":"아우디 코리아 Q5","id":"q5","img":"assets/q5.webp","trims":[{"n":"40 TFSI qu. Advanced HEAD-UP OV","p":7078,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":["OV"],"qty":1,"ext":[["미소스 블랙","#1B1B1E"]],"int":[],"loc":"","p2":7078,"ec":{"미소스 블랙":1},"ic":{"무리요 브라운":1},"p35":7078,"p50":7202,"prate":"3.5","pnote":"","oi35":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이","w":165},{"c":"OV","n":"브라운 시트(OV)","a":430000,"d":"브라운 시트(OV)","w":43}],"oi50":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1680000,"d":"헤드업 디스플레이","w":168},{"c":"OV","n":"브라운 시트(OV)","a":440000,"d":"브라운 시트(OV)","w":44}],"pk":["p46"],"k":"t1","opt":"3.5","oi":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이 +165만","w":165},{"c":"OV","n":"브라운 시트(OV)","a":430000,"d":"브라운 시트(OV) +43만","w":43}],"cc":1984,"bk":"suv"},{"n":"40 TFSI qu. Advanced HEAD-UP","p":7158,"body":"","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":7158,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":7035,"p50":7158,"prate":"5.0","pnote":"","oi35":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이","w":165}],"oi50":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1680000,"d":"헤드업 디스플레이","w":168}],"pk":["p45"],"k":"t2","opt":"5.0","oi":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1680000,"d":"헤드업 디스플레이 +168만","w":168}],"cc":1984,"bk":"suv"},{"n":"40 TFSI qu. Advanced HEAD-UP Sportback","p":7329,"body":"Sportback","disp":"40 TFSI qu. Advanced HEAD-UP","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["펄 베이지","#D7C8AE"]],"loc":"","p2":7329,"ec":{"글레이셔 화이트":1},"ic":{"펄 베이지":1},"p35":7329,"p50":7458,"prate":"3.5","pnote":"","oi35":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이","w":165}],"oi50":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1680000,"d":"헤드업 디스플레이","w":168}],"pk":["p55"],"k":"t3","opt":"3.5","oi":[{"c":"HEAD-UP","n":"헤드업 디스플레이","a":1650000,"d":"헤드업 디스플레이 +165만","w":165}],"cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback","p":8363,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":8363,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":8218,"p50":8363,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":null,"d":"조수석 디스플레이","w":0},{"c":"21W","n":"21인치 휠(21W)","a":null,"d":"21인치 휠(21W)","w":0}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1360000,"d":"조수석 디스플레이","w":136},{"c":"21W","n":"21인치 휠(21W)","a":1370000,"d":"21인치 휠(21W)","w":137}],"pk":["p58"],"k":"t4","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1360000,"d":"조수석 디스플레이 +136만","w":136},{"c":"21W","n":"21인치 휠(21W)","a":1370000,"d":"21인치 휠(21W) +137만","w":137}],"cc":1984,"bk":"suv"},{"n":"40 TFSI qu. S-line DISPLAY+21W Sportback OV","p":8407,"body":"Sportback","disp":"40 TFSI qu. S-line DISPLAY+21W","codes":["OV"],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[],"loc":"","p2":8407,"ec":{"글레이셔 화이트":1},"ic":{"무리요 브라운":1},"p35":8261,"p50":8407,"prate":"5.0","pnote":"","oi35":[{"c":"DISPLAY","n":"조수석 디스플레이","a":null,"d":"조수석 디스플레이","w":0},{"c":"21W","n":"21인치 휠(21W)","a":null,"d":"21인치 휠(21W)","w":0},{"c":"OV","n":"브라운 시트(OV)","a":420000,"d":"브라운 시트(OV)","w":42}],"oi50":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1360000,"d":"조수석 디스플레이","w":136},{"c":"21W","n":"21인치 휠(21W)","a":1370000,"d":"21인치 휠(21W)","w":137},{"c":"OV","n":"브라운 시트(OV)","a":440000,"d":"브라운 시트(OV)","w":44}],"pk":["p59"],"k":"t5","opt":"5.0","oi":[{"c":"DISPLAY","n":"조수석 디스플레이","a":1360000,"d":"조수석 디스플레이 +136만","w":136},{"c":"21W","n":"21인치 휠(21W)","a":1370000,"d":"21인치 휠(21W) +137만","w":137},{"c":"OV","n":"브라운 시트(OV)","a":440000,"d":"브라운 시트(OV) +44만","w":44}],"cc":1984,"bk":"suv"}],"ext":[{"n":"아르코나 화이트","h":"#F3F2EE","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"나바라 블루","h":"#2A4A7B","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"울트라 블루","h":"#3B6EA5","q":0},{"n":"플로렛 실버","h":"#C9CBCB","q":0},{"n":"디스트릭트 그린","h":"#3E4F41","q":0},{"n":"그레나딘 레드","h":"#8E1B2A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":2},{"n":"펄 베이지","h":"#D7C8AE","q":1},{"n":"무릴로 브라운","h":"#7A5238","q":0}],"qty":5,"immediate":5},{"cat":"suv","name":"Q7","en":"Audi Q7","sub":"50 TDI · 55 TFSI quattro","line":"가족과 짐을 함께 싣는 대형 SUV. 3열까지 넉넉한 공간.","url":"https://www.audi.co.kr/ko/models/q7/","label":"아우디 코리아 Q7","id":"q7","img":"assets/q7.webp","trims":[{"n":"55 TFSI qu. Premium","p":12452,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["데이토나 그레이","#6D7175"],["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12452,"ec":{"데이토나 그레이":2,"글레이셔 화이트":1},"ic":{"블랙":3},"p35":12452,"p50":12640,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"pk":["p65"],"k":"t1","opt":"3.5","oi":[],"cc":2995,"bk":"rv7"}],"ext":[{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"사무라이 그레이","h":"#6B6E70","q":0},{"n":"타마린드 브라운","h":"#4A3A30","q":0},{"n":"비쿠냐 베이지","h":"#C9B79B","q":0},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"칠리 레드","h":"#A3202A","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":2}],"int":[{"n":"블랙","h":"#17171B","q":3},{"n":"체다 브라운","h":"#8A6A45","q":0},{"n":"사이가 베이지","h":"#BFAE8E","q":0},{"n":"로터 그레이","h":"#6E7276","q":0}],"qty":3,"immediate":1},{"cat":"suv","name":"Q8","en":"Audi Q8","sub":"50 TDI · 55 TFSI quattro","line":"SUV의 정점, 쿠페형 실루엣의 럭셔리 SUV.","url":"https://www.audi.co.kr/ko/models/q8/","label":"아우디 코리아 Q8","id":"q8","img":"assets/q8.webp","trims":[{"n":"50 TDI qu. Premium","p":12762,"body":"","disp":"50 TDI qu. Premium","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":12762,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":12762,"p50":12950,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"pk":["p66"],"k":"t1","opt":"3.5","oi":[],"cc":2967,"bk":"suv"},{"n":"55 TFSI qu. Premium","p":13250,"body":"","disp":"55 TFSI qu. Premium","codes":[],"qty":3,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":13250,"ec":{"글레이셔 화이트":3},"ic":{"블랙":3},"p35":13062,"p50":13250,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"pk":["p67"],"k":"t2","opt":"5.0","oi":[],"cc":2995,"bk":"suv"}],"ext":[{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":4},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":0},{"n":"칠리 레드","h":"#A3202A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":4},{"n":"그레이","h":"#8E8E92","q":0}],"qty":4,"immediate":2},{"cat":"ev","name":"A6 e-tron","en":"Audi A6 e-tron","sub":"performance S-line+","line":"전기로 달라진 아우디의 얼굴. 매끈한 실루엣과 정숙한 주행.","url":"https://www.audi.co.kr/ko/models/a-6-e-tron/a6-e-tron-performance-2025/","label":"아우디 코리아 A6 e-tron","id":"a6etron","img":"assets/a6etron.webp","trims":[{"n":"performance S-line+","p":11390,"body":"","disp":"performance S-line+","codes":[],"qty":1,"ext":[["글레이셔 화이트","#E9EBEB"]],"int":[["블랙","#17171B"]],"loc":"","p2":11390,"ec":{"글레이셔 화이트":1},"ic":{"블랙":1},"p35":11245,"p50":11390,"prate":"5.0","pnote":"","oi35":[],"oi50":[],"pk":["p30"],"k":"t1","opt":"5.0","oi":[],"cc":0,"bk":"ev"}],"ext":[{"n":"마그넷 그레이","h":"#5C6066","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":0},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"플라즈마 블루","h":"#2E4E8F","q":0},{"n":"시암 베이지","h":"#CFC2A8","q":0},{"n":"말펠로 블루","h":"#33506E","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙","h":"#17171B","q":1}],"qty":1,"immediate":1},{"cat":"rs","name":"RS Q8","en":"RS Q8 performance","sub":"performance 640ps","line":"초고성능 SUV. V8 트윈터보와 RS 전용 섀시.","url":"https://www.audi.co.kr/ko/models/q8/rs-q8-suv-performance-2025/","label":"아우디 코리아 RS Q8","id":"rsq8","img":"assets/rsq8.webp","trims":[{"n":"performance","p":19692,"body":"","disp":"performance","codes":[],"qty":3,"ext":[["새틀라이트 실버","#B9BCC0"],["글레이셔 화이트","#E9EBEB"],["미소스 블랙","#1B1B1E"]],"int":[["블랙/레드","#2A1114"]],"loc":"","p2":19692,"ec":{"새틀라이트 실버":1,"글레이셔 화이트":1,"미소스 블랙":1},"ic":{"블랙/레드":3},"p35":19692,"p50":19880,"prate":"3.5","pnote":"","oi35":[],"oi50":[],"pk":["p70"],"k":"t1","opt":"3.5","oi":[],"cc":3996,"bk":"suv"}],"ext":[{"n":"카라라 화이트","h":"#F1F1EC","q":0},{"n":"미소스 블랙","h":"#1B1B1E","q":1},{"n":"글레이셔 화이트","h":"#E9EBEB","q":1},{"n":"와이토모 블루","h":"#3F7C8C","q":0},{"n":"새틀라이트 실버","h":"#B9BCC0","q":1},{"n":"칠리 레드","h":"#A3202A","q":0},{"n":"사키르 골드","h":"#B5A277","q":0},{"n":"아스카리 블루","h":"#2C5C9F","q":0},{"n":"데이토나 그레이","h":"#6D7175","q":0}],"int":[{"n":"블랙/레드","h":"#2A1114","q":3}],"qty":3,"immediate":1}];
 var KAKAO = "https://open.kakao.com/o/suwolNZi";
 var DEALER = {
   name: "박재범 과장",
@@ -2483,7 +2550,7 @@ document.getElementById("payGrid").addEventListener("click", function(e){
 
 /* ================= 견적 계산기 (공식 소비자가 기준 · 내부 할인 비노출) =================
    - 기준: 굿리스 실측 계산식 (취득세 7%÷1.1 · 전기차 140만원 감면 · 부대비용 10만 · 공채 매입 · 인지세, 할부 금리, 리스 최대잔가율)
-   - 차량가는 항상 공식 소비자가(t.p)만 쓴다. 할인·프로모션·특판 수치는 이 블록으로 전혀 들어오지 않는다. */
+   - 차량가는 항상 공식 소비자가(t.p)만 쓴다. 할인·프로모션·별도 특가 수치는 이 블록으로 전혀 들어오지 않는다. */
 function qcDefaultCar(){
   var best = null, bm = null;
   MODELS.forEach(function(m){ m.trims.forEach(function(t){ if(!best || t.qty > best.qty){ best = t; bm = m; } }); });
@@ -2880,13 +2947,13 @@ function paintQuote(skipWon){
 
 /* ================= 견적서 이미지 (1080×1440 · 딜러 전용) =================
    - 고객용 페이지: 공식 소비자가·세금·금리·잔가만 쓴다.
-     내부 프로모션·특판·재고 수량·할인 근거는 이미지에 절대 넣지 않는다.
+     내부 프로모션·재고 수량·할인 근거는 이미지에 절대 넣지 않는다.
    - 보기/저장은 박재범 과장 전용: 4자리 PIN 을 SHA-256 해시로만 비교한다(소스에 평문 없음).
      한 번 풀면 그 탭(sessionStorage)에서는 다시 묻지 않는다. */
 var QSV = {
   pin: "60cafa03272449d4129f58adaa38cc9604e1d4c9c74362084ac4fac09b4d6f0d",
   key: "aoh.qsUnlock",
-  who: "", url: "", file: null, unlocked: false
+  who: "", url: "", file: null, unlocked: false, next: null, entered: ""
 };
 function sha256hex(str){
   function rotr(v, n){ return (v >>> n) | (v << (32 - n)); }
@@ -3280,23 +3347,36 @@ function sha256hex(str){
     QSV.unlocked = true;
     try { sessionStorage.setItem(QSV.key, "1"); } catch(e){}
     pinIn.value = ""; pinErr.textContent = "";
+    var next = QSV.next; QSV.next = null;
     hide(pin);
-    setTimeout(openShot, 200);
+    setTimeout(function(){ if (typeof next === "function") next(String(QSV.entered || "")); else openShot(); }, 200);
   }
   function verifyPin(){
     var v = String(pinIn.value || "").replace(/[^0-9]/g, "");
     if (v.length !== 4){ pinFail("4자리 숫자를 입력해 주세요"); return; }
-    if (sha256hex(v) === QSV.pin) unlockOk();
+    if (sha256hex(v) === QSV.pin){ QSV.entered = v; unlockOk(); }
     else pinFail("비밀번호가 맞지 않습니다");
   }
-  function openPin(){
+  function openPin(kind){
     pinErr.textContent = "";
     pinIn.value = "";
     pinIn.classList.remove("err");
+    QSV.entered = "";
+    var pt = document.getElementById("pinText");
+    if (pt) pt.innerHTML = kind === "promo"
+      ? "월별 프로모션은 박재범 과장님만 보는 자료입니다.<br>4자리 비밀번호를 입력해 주세요."
+      : "견적서 이미지는 박재범 과장님만 쓰는 기능입니다.<br>4자리 비밀번호를 입력해 주세요.";
     show(pin);
     setTimeout(function(){ try { pinIn.focus(); } catch(e){} }, 320);
   }
-  function requestShot(){ if (QSV.unlocked) openShot(); else openPin(); }
+  function requestShot(){ if (QSV.unlocked) openShot(); else { QSV.next = null; openPin("shot"); } }
+  /* 같은 PIN 창을 다른 직원 전용 기능(월별 프로모션)도 함께 쓴다.
+     onOk(pin) 은 PIN 이 맞았을 때만 불린다 — 암호문 복호화 키가 PIN 이라 값이 필요하다.
+     이 탭에서 이미 PIN 을 넣어 열어 둔 상태면(메모리에만 있는 값) 다시 묻지 않는다. */
+  window.AOQ_PIN = function(kind, onOk){
+    if (QSV.unlocked && QSV.entered && typeof onOk === "function"){ onOk(QSV.entered); return; }
+    QSV.next = onOk || null; openPin(kind);
+  };
 
   try { QSV.unlocked = (sessionStorage.getItem(QSV.key) === "1"); } catch(e){}
   if (QSV.unlocked) QSV.who = "";
@@ -4187,5 +4267,259 @@ paintShots();
 tdSel.value = S.tdModel || "";
 render();
 </script>
+
+<!--CHO:STAFF-->
+<!-- ============ 딜러 전용 월별 프로모션 (PIN · AES-256-GCM) ============
+   표 전체(차량가 · 할인 · 적용가)는 암호문으로만 실린다. PIN 이 맞을 때
+   브라우저에서 복호화하고, 결과는 이 탭의 메모리에만 둔다(저장 안 함). -->
+<div class="qshot qpromo" id="promoSheet" role="dialog" aria-modal="true" aria-label="월별 프로모션 딜러 전용">
+  <div class="qscrim" id="promoScrim"></div>
+  <div class="qbody">
+    <div class="qshot-hd">
+      <b><em>Dealer</em><span id="promoTitle">12월 프로모션</span><span class="lock"><svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10"/></svg>딜러 전용</span></b>
+      <button class="qx" id="promoClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="qpromo-tabs" id="promoTabs" role="tablist" aria-label="차종"></div>
+    <div class="qpromo-bd" id="promoBody"><p class="qpromo-msg">불러오는 중…</p></div>
+    <div class="qpromo-ft" id="promoFoot"></div>
+  </div>
+</div>
+<script id="promoData" type="application/json">{"v":1,"alg":"AES-256-GCM","kdf":{"name":"PBKDF2","hash":"SHA-256","iterations":200000},"salt":"TFoCS92yNSW/VH75wNLw8A==","iv":"3+E+fbPovG5QTK4z","ciphertext":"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"}</script>
+<script>
+/* ================= 딜러 전용 월별 프로모션 ================= */
+(function(){
+  var pay = document.getElementById("promoData");
+  var btn = document.getElementById("promoBtn");
+  var sheet = document.getElementById("promoSheet");
+  if (!pay || !btn || !sheet) return;
+
+  var P = null;
+  try { P = JSON.parse(pay.textContent); } catch(e){ P = null; }
+  if (!P || !P.ciphertext) return;
+
+  var TABLE = null;            /* 복호화된 표 — 이 탭 메모리에만 둔다 */
+  var active = "";
+  var busy = false;
+  var tabsEl = document.getElementById("promoTabs");
+  var bodyEl = document.getElementById("promoBody");
+  var footEl = document.getElementById("promoFoot");
+  var titleEl = document.getElementById("promoTitle");
+
+  function b64(s){
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+  function fmt(n){ return (n == null || isNaN(n)) ? "–" : Math.round(n).toLocaleString("ko-KR"); }
+
+  function decrypt(pin){
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(pin), {name:"PBKDF2"}, false, ["deriveKey"])
+      .then(function(base){
+        return crypto.subtle.deriveKey(
+          {name:"PBKDF2", salt:b64(P.salt), iterations:(P.kdf && P.kdf.iterations) || 200000, hash:"SHA-256"},
+          base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+      })
+      .then(function(key){
+        return crypto.subtle.decrypt({name:"AES-GCM", iv:b64(P.iv), tagLength:128}, key, b64(P.ciphertext));
+      })
+      .then(function(buf){ return JSON.parse(new TextDecoder("utf-8").decode(buf)); });
+  }
+
+  /* 지금 견적기에 올라와 있는 트림 → 그 트림의 프로모션 행 */
+  function currentTrim(){
+    try { var c = qcCar(); return (c && c.t) ? c.t : null; } catch(e){ return null; }
+  }
+  function findTrim(id){
+    if (!window.MODELS) return null;
+    for (var i = 0; i < MODELS.length; i++){
+      var m = MODELS[i];
+      for (var j = 0; j < m.trims.length; j++){
+        if ((m.trims[j].pk || []).indexOf(id) >= 0) return { m: m, t: m.trims[j] };
+      }
+    }
+    return null;
+  }
+  function rowById(id){
+    var hit = null;
+    if (!TABLE) return null;
+    TABLE.fams.forEach(function(f){ f.rows.forEach(function(r){ if (r.id === id) hit = r; }); });
+    return hit;
+  }
+  function famOfCurrent(){
+    var t = currentTrim();
+    if (t && t.pk && t.pk.length){
+      for (var i = 0; i < TABLE.fams.length; i++){
+        for (var j = 0; j < TABLE.fams[i].rows.length; j++){
+          if (t.pk.indexOf(TABLE.fams[i].rows[j].id) >= 0) return TABLE.fams[i].id;
+        }
+      }
+    }
+    for (var k = 0; k < TABLE.fams.length; k++){
+      if (TABLE.fams[k].fid === (S.qcModel || "")) return TABLE.fams[k].id;
+    }
+    return TABLE.fams.length ? TABLE.fams[0].id : "";
+  }
+
+  var L = {};
+
+  function cardHTML(row, curPk){
+    var rates = Object.keys(row.r || {}).sort();
+    var isCur = curPk && curPk.length && curPk.indexOf(row.id) >= 0;
+    var trs = rates.map(function(r){
+      var v = row.r[r] || {};
+      var d = v.d || 0;
+      var sale = v.m - d;
+      var myCell = row.my
+        ? "<i>−" + fmt(row.my.tot) + "</i><b>" + fmt(v.m - row.my.tot) + "</b>"
+        : "<span class=\"off\">–</span>";
+      return "<tr><th>" + (r === "-" ? L.single : esc(r) + "%") + "</th>"
+        + "<td>" + fmt(v.m) + "</td>"
+        + "<td><i>" + (d ? "−" + fmt(d) : "–") + "</i><b>" + fmt(sale) + "</b></td>"
+        + "<td class=\"my\">" + myCell + "</td></tr>";
+    }).join("");
+
+    var tags = [];
+    if (row.q) tags.push("<i class=\"hl\">" + esc(L.stock) + " " + fmt(row.q) + "대</i>");
+    if (row.inc) tags.push("<i>" + esc(row.inc) + "</i>");
+    (row.o || []).forEach(function(o){
+      tags.push("<i>" + esc(o.n) + (o.a ? " +" + (Math.round(o.a / 10000)) + "만" : "") + "</i>");
+    });
+
+    var meta = [];
+    if (row.my) meta.push(esc(L.myShort) + " " + L.disc + " " + fmt(row.my.disc)
+      + (row.my.ak ? " + " + esc(L.ak) + " " + fmt(row.my.ak) : "") + " = " + fmt(row.my.tot) + "만 · "
+      + esc(L.target) + " " + fmt(row.my.n) + "대");
+    if (row.fin && row.fin.indexOf("없음") < 0) meta.push("금융 " + esc(row.fin));
+
+    var found = findTrim(row.id);
+    var acts = "";
+    if (found){
+      acts = "<div class=\"pm-acts\">"
+        + (row.my ? "<button type=\"button\" class=\"my\" data-apply=\"my\" data-id=\"" + row.id + "\">" + esc(L.myShort) + L.apply + "</button>" : "")
+        + "<button type=\"button\" data-apply=\"promo\" data-id=\"" + row.id + "\">" + esc(L.promo) + L.apply + "</button>"
+        + "</div>";
+    }
+
+    return "<article class=\"pm-card" + (isCur ? " cur" : "") + "\">"
+      + "<div class=\"pm-hd\"><b>" + esc(row.n) + "</b>"
+      + (isCur ? "<span class=\"pm-cur\">" + esc(L.now) + "</span>" : "") + "</div>"
+      + (tags.length ? "<div class=\"pm-tags\">" + tags.join("") + "</div>" : "")
+      + "<table class=\"pm-t\"><thead><tr><th></th>"
+        + "<th>" + esc(L.vehicle) + "<span>" + esc(L.list) + "</span></th>"
+        + "<th>" + esc(L.promo) + "<span>" + L.disc + " · " + esc(L.applied) + "</span></th>"
+        + "<th>" + esc(L.my) + "<span>" + L.disc + " · " + esc(L.applied) + "</span></th>"
+      + "</tr></thead><tbody>" + trs + "</tbody></table>"
+      + (meta.length ? "<p class=\"pm-meta\">" + meta.join(" · ") + "</p>" : "")
+      + acts + "</article>";
+  }
+
+  function paintTabs(){
+    tabsEl.innerHTML = TABLE.fams.map(function(f){
+      return "<button type=\"button\" role=\"tab\" data-fam=\"" + esc(f.id) + "\" aria-pressed=\"" + (f.id === active) + "\">"
+        + esc(f.n) + "<span>" + f.rows.length + "</span></button>";
+    }).join("");
+  }
+  function paintBody(){
+    var t = currentTrim();
+    var curPk = (t && t.pk) ? t.pk : [];
+    var fam = null;
+    TABLE.fams.forEach(function(f){ if (f.id === active) fam = f; });
+    if (!fam){ bodyEl.innerHTML = "<p class=\"qpromo-msg\">표시할 차종이 없습니다</p>"; return; }
+    bodyEl.innerHTML = fam.rows.map(function(r){ return cardHTML(r, curPk); }).join("");
+    var c = bodyEl.querySelector(".pm-card.cur");
+    if (c) setTimeout(function(){ try { c.scrollIntoView({block:"nearest"}); } catch(e){} }, 80);
+  }
+  function paintFoot(){
+    footEl.innerHTML = "<p class=\"pm-no\">" + esc(L.notice) + "</p>"
+      + "<p>" + esc(L.unit) + " · " + esc(TABLE.src) + " · " + esc(TABLE.b) + " 기준</p>";
+  }
+
+  function openSheet(){
+    if (titleEl && TABLE.t) titleEl.textContent = TABLE.t;
+    sheet.classList.add("open");
+    requestAnimationFrame(function(){ sheet.classList.add("in"); });
+    document.body.style.overflow = "hidden";
+    if (!active) active = famOfCurrent();
+    paintTabs(); paintBody(); paintFoot();
+  }
+  function closeSheet(){
+    sheet.classList.remove("in");
+    setTimeout(function(){
+      sheet.classList.remove("open");
+      if (!document.querySelector(".qshot.open")) document.body.style.overflow = "";
+    }, 290);
+  }
+
+  function unlock(pin){
+    bodyEl.innerHTML = "<p class=\"qpromo-msg\">표를 여는 중…</p>";
+    if (!window.crypto || !window.crypto.subtle){
+      toast("이 브라우저에서는 보안 복호화를 지원하지 않습니다");
+      return;
+    }
+    decrypt(pin).then(function(obj){
+      if (!obj || !obj.fams){ throw new Error("bad payload"); }
+      TABLE = obj;
+      L = obj.lab || {};
+      active = famOfCurrent();
+      openSheet();
+    }).catch(function(){
+      busy = false;
+      bodyEl.innerHTML = "<p class=\"qpromo-msg\">표를 열지 못했습니다. 비밀번호를 확인해 주세요.</p>";
+      toast("프로모션 표를 열지 못했습니다");
+    });
+  }
+
+  btn.addEventListener("click", function(){
+    if (TABLE){ active = active || famOfCurrent(); openSheet(); return; }
+    if (busy) return;
+    busy = true;
+    if (window.AOQ_PIN){
+      window.AOQ_PIN("promo", function(pin){ unlock(pin); });
+    } else {
+      busy = false;
+    }
+  });
+
+  document.getElementById("promoClose").addEventListener("click", closeSheet);
+  document.getElementById("promoScrim").addEventListener("click", closeSheet);
+  tabsEl.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-fam]");
+    if (!b) return;
+    active = b.getAttribute("data-fam");
+    paintTabs(); paintBody();
+  });
+
+  /* [이 할인 견적기에 적용] — 지금 견적기의 그 트림에 할인금액을 넣고 다시 계산한다 */
+  bodyEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-apply]");
+    if (!b || !TABLE) return;
+    var row = rowById(b.getAttribute("data-id"));
+    var f = row ? findTrim(row.id) : null;
+    if (!row || !f) return;
+    var kind = b.getAttribute("data-apply");
+    var rates = Object.keys(row.r || {});
+    var rate = rates.length === 1 ? rates[0] : "";
+    var base = row.r[rate || rates[rates.length - 1]] || {};
+    var disc = (kind === "my" && row.my) ? row.my.tot : (base.d || 0);
+    S.qcModel = f.m.id;
+    S.qcTrim = f.t.k;
+    if (rate && qcHas(f.t, rate)) S.qcRate = rate;
+    else if (!qcHas(f.t, S.qcRate)) S.qcRate = "";
+    S.qcDisc = String(disc);
+    save("qcModel"); save("qcTrim"); save("qcRate"); save("qcDisc");
+    paintQuote();
+    render();
+    closeSheet();
+    toast((kind === "my" ? L.myShort + "가" : L.promo + "가") + " 적용됐습니다 · 할인 " + fmt(disc) + "만원");
+  });
+
+  window.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet();
+  });
+})();
+</script>
+<!--/CHO:STAFF-->
 </body>
 </html>
