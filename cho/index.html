@@ -362,11 +362,11 @@ textarea.inp{height:auto;min-height:76px;padding:12px 14px;line-height:1.6;resiz
   font-weight:600;letter-spacing:.005em;line-height:1.02;color:var(--ink)}
 .qc-top .v span{font-size:.42em;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
 .qc-top .v.dash{font-size:26px;color:var(--muted-2)}
-.qc-sub{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.qc-sub{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
 .qc-rows{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
 .qc-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:5px 0;font-size:12.5px}
 .qc-row span{color:var(--muted);flex:none}
-.qc-row b{font-weight:600;text-align:right;letter-spacing:-.01em}
+.qc-row b{font-weight:600;text-align:right;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
 .qc-row.hi b{color:var(--ink);font-weight:700}
 .qc-basis{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-2);font-size:10.5px;color:var(--muted-2);line-height:1.6}
 .qc-note{margin-top:12px;padding:11px 12px;border-radius:11px;border:1px solid rgba(187,10,48,.16);
@@ -378,12 +378,16 @@ textarea.inp{height:auto;min-height:76px;padding:12px 14px;line-height:1.6;resiz
 .note-hd b{font-size:15px;font-weight:600;letter-spacing:-.02em}
 .note-hd .cnt{font-family:"Barlow Condensed",sans-serif;font-size:12px;letter-spacing:.14em;color:var(--muted-2)}
 .note-bd{padding:6px 20px 4px}
-.nrow{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+/* 라벨 84px + 값 1fr — 값 칸은 minmax(0,1fr)라 절대 카드 밖으로 밀리지 않는다 */
+.nrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .nrow:last-child{border-bottom:0}
 .nrow dt{font-size:11.5px;font-weight:600;color:var(--muted-2);padding-top:2px;letter-spacing:0}
-.nrow dd{margin:0;color:var(--ink);font-weight:500;line-height:1.55;word-break:keep-all}
+.nrow dd{margin:0;min-width:0;color:var(--ink);font-weight:500;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .nrow dd .dim{color:var(--muted-2);font-weight:400}
 .nrow dd .r{color:var(--red)}
+/* 메모는 자르지 않는다 — 줄바꿈 그대로, 넘치면 어디서든 접어서 전문을 다 보여준다 */
+.nrow dd .memo{display:block;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+  color:var(--muted);font-weight:400;max-height:none;overflow:visible;text-overflow:clip}
 .note-ft{padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,var(--paper),var(--paper-2))}
 .btn{height:50px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   font-size:14px;font-weight:600;letter-spacing:-.01em;transition:transform .2s var(--ease),opacity .2s;text-align:center;padding:0 16px}
@@ -669,8 +673,8 @@ footer b{color:var(--muted);font-weight:600}
 .tdcard-bd{padding:14px 18px}
 .tdrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
 .tdrow:last-child{border-bottom:0}
-.tdrow span{color:var(--muted-2);font-size:11.5px}
-.tdrow b{font-weight:600}
+.tdrow span{color:var(--muted-2);font-size:11.5px;flex:none}
+.tdrow b{font-weight:600;min-width:0;text-align:right;word-break:keep-all;overflow-wrap:anywhere}
 .tdcard-ft{padding:0 18px 16px;display:flex;flex-direction:column;gap:7px}
 .tdcard-ft .row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 
@@ -3072,6 +3076,17 @@ bind("fMemo","memo");
 bind("fTdDate","tdDate");
 bind("fTdTime","tdTime");
 
+/* 메모 칸은 입력한 만큼 높이가 늘어나 안에서 잘리지 않고 전문이 보이게 한다 */
+(function(){
+  var m = document.getElementById("fMemo");
+  if(!m) return;
+  function grow(){ m.style.height = "auto"; m.style.height = (m.scrollHeight + 2) + "px"; }
+  m.addEventListener("input", grow);
+  m.addEventListener("paste", function(){ setTimeout(grow, 0); });
+  window.__memoGrow = grow;
+  setTimeout(grow, 80);
+})();
+
 var tdSel = document.getElementById("fTdModel");
 tdSel.innerHTML = '<option value="">선택</option>' + MODELS.map(function(m){
   return '<option value="'+esc(m.name)+'">'+esc(m.name)+' · '+esc(m.sub)+'</option>';
@@ -3324,8 +3339,8 @@ function qcSummary(){
   if(!S.pay) return "";
   var q = qcCompute();
   var s = "견적 " + S.pay;
-  if(S.pay !== "현금") s += " " + q.term + "개월·선수금 " + pctText(q.downPct);
-  if(S.pay === "리스" || S.pay === "장기렌트") s += "·보증금 " + pctText(q.depPct) + "·잔존가치 " + q.res + "%";
+  if(S.pay !== "현금") s += " " + q.term + "개월·선수금 " + pctText(q.downPct) + (q.downWon ? " (" + won(q.downWon) + ")" : "");
+  if(S.pay === "리스" || S.pay === "장기렌트") s += "·보증금 " + pctText(q.depPct) + (q.depWon ? " (" + won(q.depWon) + ")" : "") + "·잔존가치 " + q.res + "%";
   if(q.discMan) s += "·할인 " + man(q.discMan) + "만원";
   s += " · " + (S.pay === "현금" ? "총 " + won(q.total) : "월 " + won(q.monthly));
   return s + " (공식 소비자가·개별소비세 " + (q.taxRate || "-") + "%·" + q.region + " 등록 기준)";
@@ -4381,13 +4396,26 @@ function noteRows(){
       : '<span class="dim">날짜·시간·차종</span>']);
   var qq = qcCompute();
   var _tax = qq.taxRate ? ' <span class="dim">· 개별소비세 '+esc(qq.taxRate)+'%</span>' : '';
+  /* 선수금·보증금은 비율만이 아니라 금액까지 함께 — "선수금 36.2% (25,000,000원)" */
+  var _qsub = '';
+  if(S.pay && S.pay !== "현금"){
+    var _segs = [qq.term+'개월', '선수금 '+pctText(qq.downPct) + (qq.downWon ? ' ('+won(qq.downWon)+')' : '')];
+    if(qq.pay === "리스" || qq.pay === "장기렌트"){
+      _segs.push('보증금 '+pctText(qq.depPct) + (qq.depWon ? ' ('+won(qq.depWon)+')' : ''));
+      _segs.push('잔존 '+qq.res+'%');
+    }
+    if(qq.discMan) _segs.push('할인 '+man(qq.discMan)+'만');
+    /* 나눌 때 줄 끝에 '·'만 떨어지지 않게, '·'를 다음 말과 붙여 둔다 */
+    _qsub = ' <span class="dim">· '+esc(_segs.join(' ·\u00a0'))+'</span>';
+  }
   rows.push(['견적·금융', (S.pay
-      ? '<b>'+esc(S.pay)+'</b>' + (S.pay !== "현금" ? ' <span class="dim">· '+qq.term+'개월 · 선수금 '+esc(pctText(qq.downPct))+(qq.pay === "리스" || qq.pay === "장기렌트" ? ' · 보증금 '+esc(pctText(qq.depPct))+' · 잔존 '+qq.res+'%' : '')+(qq.discMan ? ' · 할인 '+man(qq.discMan)+'만' : '')+'</span>' : '')
+      ? '<b>'+esc(S.pay)+'</b>' + _qsub
         + _tax
         + '<br>' + (S.pay === "현금" ? '총 <b>'+won(qq.total)+'</b> <span class="dim">예상</span>'
                                        : '월 <b>'+won(qq.monthly)+'</b> <span class="dim">예상</span>')
-        + (S.memo? '<br><span class="dim">'+esc(S.memo)+'</span>' : '')
-      : '<span class="dim">현금 / 할부 / 리스 / 장기렌트</span>' + (S.memo? '<br><span class="dim">'+esc(S.memo)+'</span>' : ''))]);
+      : '<span class="dim">현금 / 할부 / 리스 / 장기렌트</span>')]);
+  /* 메모는 따로 한 줄 — 길어도 접어서 전부 보이게(자르지 않는다) */
+  if(S.memo) rows.push(['메모', '<span class="memo">'+esc(S.memo)+'</span>']);
   return rows.map(function(r){ return '<div class="nrow"><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'; }).join("");
 }
 
@@ -4874,6 +4902,7 @@ document.getElementById("btnReset").addEventListener("click", function(){
   var sh = document.getElementById("noteSendHint");
   if(sh) sh.innerHTML = "누르면 상담노트가 복사됩니다. 전화·문자·메일 중 편한 방법으로 보내주세요.";
   if(typeof window.__unlockNoteBtn === "function") window.__unlockNoteBtn();
+  if(typeof window.__memoGrow === "function") window.__memoGrow();
   paintShots(); render();
   toast("새 상담노트를 시작합니다");
 });
