@@ -677,6 +677,9 @@ footer b{color:var(--muted);font-weight:600}
 .tdrow b{font-weight:600;min-width:0;text-align:right;word-break:keep-all;overflow-wrap:anywhere}
 .tdcard-ft{padding:0 18px 16px;display:flex;flex-direction:column;gap:7px}
 .tdcard-ft .row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+/* 버튼 글자가 두 줄·세 줄이 되어도 버튼 밖으로 흘러나오지 않게 — 좁은 폰에서는 한 줄로 쌓는다 */
+.tdcard-ft .btn{height:auto;min-height:48px;padding:11px 14px;line-height:1.35;white-space:normal}
+@media (max-width:520px){ .tdcard-ft .row{grid-template-columns:1fr} }
 
 /* ---------- 견적서 이미지 버튼 (결과 카드 · 딜러 전용) ---------- */
 .qc-shot{margin-top:13px;padding-top:13px;border-top:1px dashed var(--line-2)}
