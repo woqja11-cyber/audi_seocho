@@ -428,10 +428,24 @@ textarea.inp{height:auto;min-height:76px;padding:12px 14px;line-height:1.6;resiz
 .stepbtns{display:grid;gap:7px;margin-top:16px}
 .stepbtns .btn{width:100%}
 .stepbtns .btn-quiet{height:40px;text-decoration:underline;text-underline-offset:3px}
-/* 상담노트: 마지막 메인 버튼 하나 */
-#btnSendNote{width:100%;height:58px;font-size:16px;font-weight:700;border-radius:16px;
+/* 상담노트: 마지막 메인 버튼 — 상담 신청하기 + 계약 안내 · QR 두 칸 */
+.note-ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.note-ft > .hint,.note-ft > #noteDone,.note-ft > #btnReset{grid-column:1 / -1}
+#btnSendNote{width:100%;height:58px;font-size:15px;font-weight:700;border-radius:16px;padding:0 10px;gap:6px;
   box-shadow:0 10px 24px -14px rgba(187,10,48,.75)}
 #btnSendNote:disabled{opacity:.6;pointer-events:none;cursor:default;box-shadow:none}
+#btnContractGuide{height:58px;font-size:14px;font-weight:700;border-radius:16px;padding:0 8px;gap:6px;
+  white-space:nowrap;letter-spacing:-.03em}
+#btnSendNote svg,#btnContractGuide svg{width:15px;height:15px;flex:none}
+@media (max-width:389px){
+  #btnSendNote{font-size:14px}
+  #btnContractGuide{font-size:13px;letter-spacing:-.04em}
+  #btnContractGuide svg{display:none}
+}
+@media (max-width:339px){
+  #btnSendNote,#btnContractGuide{font-size:13px;padding:0 5px;gap:0}
+  #btnSendNote svg,#btnContractGuide svg{display:none}
+}
 .note-ft #btnReset{margin:8px auto 0;color:var(--muted-2);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:760px){.svc{grid-template-columns:1fr 1fr}}
 .show{background:linear-gradient(180deg,#131315,#0C0C0E);color:#F6F4EF;border-radius:26px;padding:26px 22px;margin-top:14px;overflow:hidden;position:relative}
@@ -690,6 +704,13 @@ footer b{color:var(--muted);font-weight:600}
 .qc-shot button em{font-style:normal;font-size:10px;font-weight:700;color:var(--muted);border:1px solid var(--line-2);
   border-radius:5px;padding:2px 5px;background:rgba(255,255,255,.6);letter-spacing:0}
 .qc-shot small{display:block;margin-top:7px;text-align:center;font-size:10.5px;color:var(--muted-2);letter-spacing:-.01em}
+/* 견적 결과 카드 — 구비서류 안내 (고객·딜러 모두 보는 버튼) */
+.qc-doc{margin-top:13px;padding-top:13px;border-top:1px dashed var(--line-2)}
+.qc-shot + .qc-doc{margin-top:10px;padding-top:0;border-top:0}
+.qc-doc button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:46px;border-radius:12px;
+  border:1px solid var(--line-2);background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:-.01em}
+.qc-doc button:active{background:var(--paper-2)}
+.qc-doc button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- 견적서 이미지 / 딜러 잠금 모달 ---------- */
 .qshot{position:fixed;inset:0;z-index:95;display:none}
@@ -881,8 +902,8 @@ footer b{color:var(--muted);font-weight:600}
   .grid{grid-template-columns:repeat(3,1fr);gap:16px}
   .bbar{display:none}
   .hdr{grid-template-columns:104px 1fr 104px;padding:0 10px}
-  .note-ft{flex-direction:row;flex-wrap:wrap}
-  .note-ft .btn{flex:1 1 200px}
+  .note-ft{gap:10px 14px}
+  #btnReset{justify-self:center}
   .sfoot{flex-direction:row;align-items:center}
   .sfoot .btn{flex:1}
   .sbody{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%) scale(.98);
@@ -946,6 +967,46 @@ footer b{color:var(--muted);font-weight:600}
 .share-bd .row2{margin-top:8px;gap:8px}
 .share-bd .row2 .btn{background:var(--paper);border:1px solid var(--line-2);color:var(--ink-2);font-weight:500}
 @media (min-width:1024px){ #shareSheet .sbody{width:min(440px,92vw)} }
+
+/* ===== 계약 안내 · QR / 금융 구비서류 시트 ===== */
+.cg-bd{padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
+.cg-intro{font-size:12.5px;color:var(--muted);line-height:1.65;letter-spacing:-.01em}
+.cg-list{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px}
+.cg-item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;
+  padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#FCFAF6)}
+.cg-no{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:16px;font-weight:600;
+  letter-spacing:.06em;color:var(--red);line-height:1.35}
+.cg-tx{min-width:0}
+.cg-tx b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.cg-tx p{margin-top:3px;font-size:11.5px;color:var(--muted-2);line-height:1.55}
+.cg-sub{display:block;margin-top:3px;font-size:11.5px;color:var(--muted-2)}
+.cg-qr{background:linear-gradient(150deg,#FFF7F1 0%,#FFFFFF 58%,#F5EDE2 100%);border-color:rgba(187,10,48,.18)}
+.cg-link{margin-top:10px;width:100%;height:46px;font-size:13px;border-radius:12px}
+.cg-sec{margin-top:14px}
+.cg-sec-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.cg-sec-hd h3{font-size:12px;font-weight:700;letter-spacing:.02em}
+.cg-sec-hd span{font-size:11px;color:var(--muted-2)}
+.cg-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:12px;background:var(--paper-2)}
+.cg-tabs button{height:38px;border-radius:9px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.02em;
+  transition:background .2s,color .2s}
+.cg-tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,20,22,.12)}
+.cg-docs{list-style:none;margin:9px 0 0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.cg-docs li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:7px;align-items:start;
+  padding:9px 12px;font-size:12.5px;line-height:1.45;letter-spacing:-.01em;border-bottom:1px solid var(--line)}
+.cg-docs li:last-child{border-bottom:0}
+.cg-docs li svg{width:14px;height:14px;margin-top:2px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cg-notes{margin-top:11px;padding:11px 12px;border-radius:12px;background:var(--paper-2);font-size:11px;color:var(--muted);line-height:1.65}
+.cg-notes span{display:block}
+.cg-notes span + span{margin-top:4px}
+.cg-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.cg-acts .btn{height:50px;font-size:13.5px}
+.cg-fb{display:none;margin-top:10px;height:190px;font-size:12px;line-height:1.6;user-select:text;-webkit-user-select:text}
+.cg-fb.on{display:block}
+.cg-close{width:100%;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+.cg-hint{margin-top:9px;text-align:center}
+@media (min-width:1024px){
+  #contractSheet .sbody,#docSheet .sbody{width:min(560px,92vw)}
+}
 </style>
 </head>
 <body>
@@ -1323,6 +1384,10 @@ footer b{color:var(--muted);font-weight:600}
           <svg viewBox="0 0 24 24"><path d="M3 5.5h18v12H7l-4 3.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>
           상담노트 복사하기
         </button>
+        <button class="btn btn-line" id="btnContractGuide" type="button" aria-haspopup="dialog" aria-controls="contractSheet">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><path d="M13.5 13.5h3v3h-3M19.5 14v.01M13.5 20h.01M17.5 19h2"/></svg>
+          계약 안내 · QR
+        </button>
         <p class="hint" id="noteSendHint" style="margin:10px 2px 0;text-align:center">누르면 상담노트가 복사됩니다. 전화·문자·메일 중 편한 방법으로 보내주세요.</p>
         <div id="noteDone" style="display:none;margin:14px 0 4px;padding:16px 16px 14px;border:1px solid var(--line-2);border-radius:16px;background:#fff;text-align:left">
           <p id="noteDoneTitle" style="margin:0 0 4px;font-size:15px;font-weight:700;color:#111">📋 상담노트가 복사됐습니다</p>
@@ -1666,6 +1731,52 @@ footer b{color:var(--muted);font-weight:600}
         <a class="btn" id="shareMail" href="mailto:">메일로 보내기</a>
       </div>
       <p class="hint">복사한 링크를 문자·문자에 붙여넣으면 바로 열립니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 계약 진행 안내 · QR ============ -->
+<div class="sheet" id="contractSheet" role="dialog" aria-modal="true" aria-label="계약 진행 안내">
+  <div class="scrim" id="contractScrim"></div>
+  <div class="sbody" style="max-height:92svh">
+    <div class="sbar">
+      <h2>계약 진행 안내</h2>
+      <button class="x2" id="contractClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cg-bd">
+      <div id="contractBody"></div>
+      <p class="hint cg-hint">QR 링크와 4가지 정보가 그대로 복사됩니다.</p>
+      <div class="cg-acts">
+        <button class="btn btn-red" id="contractShare" type="button">공유하기</button>
+        <button class="btn btn-line" id="contractCopy" type="button">문구 복사</button>
+      </div>
+      <textarea class="inp cg-fb" id="contractFallback" readonly aria-label="복사할 계약 안내 문구"></textarea>
+      <button class="btn btn-quiet cg-close" id="contractDone" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 금융 구비서류 ============ -->
+<div class="sheet" id="docSheet" role="dialog" aria-modal="true" aria-label="금융 구비서류 안내">
+  <div class="scrim" id="docScrim"></div>
+  <div class="sbody" style="max-height:92svh">
+    <div class="sbar">
+      <h2>구비서류 <span style="font-size:11.5px;font-weight:500;color:var(--muted-2)">금융 · 계약</span></h2>
+      <button class="x2" id="docClose" aria-label="닫기">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cg-bd">
+      <div id="docBody"></div>
+      <p class="hint cg-hint">지금 보고 있는 구비서류가 그대로 복사됩니다.</p>
+      <div class="cg-acts">
+        <button class="btn btn-red" id="docShare" type="button">공유하기</button>
+        <button class="btn btn-line" id="docCopy" type="button">문구 복사</button>
+      </div>
+      <textarea class="inp cg-fb" id="docFallback" readonly aria-label="복사할 구비서류 안내 문구"></textarea>
+      <button class="btn btn-quiet cg-close" id="docDone" type="button">닫기</button>
     </div>
   </div>
 </div>
@@ -3567,10 +3678,14 @@ function paintQuote(skipWon){
     basis = "취득세 7%(공급가액 기준)" + (q.ev ? " · 전기차 140만원 감면" : "");
   }
   var shotBlock = "";
+  /* 구비서류 안내 — 고객도 보는 안내라 견적서 버튼(딜러 전용)과 따로 둔다 */
+  var docBlock = '<div class="qc-doc"><button type="button" id="btnDocGuide" aria-haspopup="dialog" aria-controls="docSheet">'
+    + '<svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14 3.5V8h4.5M9.8 12.4h6M9.8 15.8h4.2"/></svg>'
+    + '구비서류 안내</button></div>';
   res.innerHTML = head + '<p class="qc-sub">' + sub + '</p>'
     + '<div class="qc-rows">' + rows.join("") + '</div>'
     + (basis ? '<p class="qc-basis">' + basis + '</p>' : "")
-    + shotBlock;
+    + shotBlock + docBlock;
 }
 (function(){
   var sel = document.getElementById("qcTrim");
@@ -5121,5 +5236,192 @@ tdSel.value = S.tdModel || "";
 render();
 </script>
 
+
+<script>
+/* ---------------- 계약 안내 · QR / 금융 구비서류 ----------------
+   #btnContractGuide(상담노트 하단) → #contractSheet : 계약 입력 5가지 + QR 정보등록 링크
+   #btnDocGuide(견적 결과 카드)      → #docSheet      : 개인·개인사업자·법인사업자 구비서류
+   두 시트 모두 [공유하기](OS 공유 시트)와 [문구 복사](클립보드)로
+   화면에 보이는 그대로의 문구를 그대로 보낼 수 있다.
+   안내 문구는 화면을 그리는 같은 데이터에서 만들어 둘이 갈라지지 않게 한다. */
+(function(){
+  var CONTRACT_URL = "https://testdrive.audikoreaevent.co.kr/lms/application/applyTestDrive.do?brandCd=A&dlrCd=21604&brchCd=AKC01&scId=&leadSrcCd=WA06&leadSrcDetlCd=WB14&saleOptyReqTp=10&modelCd=";
+  var CONTRACT_ITEMS = [
+    { t: "신분증 사진" },
+    { t: "이메일 주소" },
+    { t: "실거주 주소" },
+    { t: "본인 소유 계좌번호", sub: "추후 환급 관련" }
+  ];
+  var DOC_TYPES = [
+    { k: "개인", docs: ["운전면허증 사본", "재직증명서", "원천징수영수증", "자동이체통장 사본",
+                        "소득금액증명원", "재산세과세표준증명원", "자격증 사본 (전문직 한정)"] },
+    { k: "개인사업자", docs: ["운전면허증 사본", "사업자등록증 사본", "부가가치세과세표준증명원"] },
+    { k: "법인사업자", docs: ["사업자등록증 사본", "법인등기부등본 1부", "법인인감증명서 1통",
+                          "최근 2개년도 재무제표", "주주명부", "자동이체통장 사본",
+                          "대표이사 신분증 사본", "대표이사 인감증명서 1통",
+                          "대표이사 재산세과세표준증명원"] }
+  ];
+  var DOC_NOTES = [
+    "(개인/법인)인감증명서, 주민등록등본, 법인등기부등본은 계약체결시점 3개월 이내 발급분만 인정합니다.",
+    "연대보증인 필요서류도 동일합니다."
+  ];
+  var docIdx = 0;
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+  /* ---- 계약 입력 5가지 ---- */
+  function contractHtml(){
+    var h = '<p class="cg-intro">계약 진행 시 아래 정보를 준비해 주세요. QR 등록 후 나머지 서류를 보내주시면 됩니다.</p>';
+    h += '<ol class="cg-list">';
+    h += '<li class="cg-item cg-qr"><span class="cg-no">01</span><div class="cg-tx">'
+       + '<b>QR코드 정보등록</b>'
+       + '<p>계약 전 본인 정보를 먼저 등록해 주세요.</p>'
+       + '<a class="btn btn-red cg-link" id="contractQr" href="' + CONTRACT_URL + '" target="_blank" rel="noopener">'
+       + '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><path d="M13.5 13.5h3v3h-3M19.5 14v.01M13.5 20h.01M17.5 19h2"/></svg>'
+       + 'QR 정보등록 바로가기</a>'
+       + '</div></li>';
+    for(var i = 0; i < CONTRACT_ITEMS.length; i++){
+      var it = CONTRACT_ITEMS[i];
+      h += '<li class="cg-item"><span class="cg-no">' + pad(i + 2) + '</span><div class="cg-tx"><b>' + it.t + '</b>'
+         + (it.sub ? '<span class="cg-sub">' + it.sub + '</span>' : '') + '</div></li>';
+    }
+    h += '</ol>';
+    return h;
+  }
+
+  /* ---- 금융 구비서류 (개인 · 개인사업자 · 법인사업자) ---- */
+  function docHtml(){
+    var d = DOC_TYPES[docIdx];
+    var h = '<p class="cg-intro">금융 심사에 필요한 서류입니다. 해당하는 대상의 서류만 준비해 주시면 됩니다.</p>';
+    h += '<div class="cg-sec"><div class="cg-sec-hd"><h3>대상별 서류</h3><span>' + d.docs.length + '종</span></div>';
+    h += '<div class="cg-tabs" role="group" aria-label="구비서류 대상">';
+    for(var i = 0; i < DOC_TYPES.length; i++){
+      h += '<button type="button" data-doc="' + i + '" aria-pressed="' + (i === docIdx ? 'true' : 'false') + '">' + DOC_TYPES[i].k + '</button>';
+    }
+    h += '</div><ul class="cg-docs">';
+    for(var j = 0; j < d.docs.length; j++){
+      h += '<li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>' + d.docs[j] + '</span></li>';
+    }
+    h += '</ul></div>';
+    h += '<div class="cg-notes"><span>※ ' + DOC_NOTES[0] + '</span><span>※ ' + DOC_NOTES[1] + '</span></div>';
+    return h;
+  }
+
+  /* ---- 공유·복사할 문구 (화면과 같은 데이터에서 만든다) ---- */
+  function contractText(){
+    var L = ["계약 진행 시 아래 정보 부탁드립니다.", ""];
+    L.push("1. QR 정보등록");
+    L.push(CONTRACT_URL);
+    for(var i = 0; i < CONTRACT_ITEMS.length; i++){
+      var it = CONTRACT_ITEMS[i];
+      L.push((i + 2) + ". " + it.t + (it.sub ? " (" + it.sub + ")" : ""));
+    }
+    return L.join("\n");
+  }
+  function docText(){
+    var d = DOC_TYPES[docIdx];
+    var L = ["아우디 계약 구비서류 안내", "", "[" + d.k + "]"];
+    for(var i = 0; i < d.docs.length; i++) L.push("· " + d.docs[i]);
+    L.push("");
+    L.push("※ " + DOC_NOTES[0]);
+    L.push("※ " + DOC_NOTES[1]);
+    return L.join("\n");
+  }
+
+  var cSheet = document.getElementById("contractSheet");
+  var dSheet = document.getElementById("docSheet");
+  var cBody = document.getElementById("contractBody");
+  var dBody = document.getElementById("docBody");
+  if(cBody) cBody.innerHTML = contractHtml();
+  if(dBody) dBody.innerHTML = docHtml();
+
+  function openSheet(sh){
+    if(!sh) return;
+    var fb = sh.querySelector(".cg-fb");
+    if(fb){ fb.classList.remove("on"); fb.value = ""; }
+    sh.classList.add("open");
+    requestAnimationFrame(function(){ sh.classList.add("in"); });
+    document.body.style.overflow = "hidden";
+    var bd = sh.querySelector(".sbody");
+    if(bd) bd.scrollTop = 0;
+  }
+  function closeSheet(sh){
+    if(!sh) return;
+    sh.classList.remove("in");
+    setTimeout(function(){
+      sh.classList.remove("open");
+      if(!document.querySelector(".sheet.open, .qshot.open")) document.body.style.overflow = "";
+    }, 260);
+  }
+  /* 시트가 올라와 있으면 토스트를 시트 위쪽에 띄워 버튼을 가리지 않는다(공유 시트와 같은 방식) */
+  function upToast(msg){ toast(msg, window.matchMedia("(max-width:1023px)").matches); }
+
+  function copyGuide(txt, fb, okMsg){
+    var ok = false;
+    if(fallbackCopy(txt, function(){ ok = true; })){ upToast(okMsg); return; }
+    /* 복사가 막히면(미니앱·인앱브라우저) 시트 안에 선택 가능한 텍스트로 펼친다 */
+    fb.value = txt;
+    fb.classList.add("on");
+    try{ fb.focus(); fb.select(); }catch(e){}
+    upToast("복사가 막혀 문구를 열었습니다. 길게 눌러 복사해 주세요");
+  }
+  function shareGuide(txt, title, fb, okMsg){
+    if(navigator.share && !inAppBrowser()){
+      try{
+        var p = navigator.share({ title: title, text: txt });
+        if(p && p.catch){
+          p.catch(function(err){
+            if(err && err.name === "AbortError") return;   /* 그냥 닫음 */
+            copyGuide(txt, fb, okMsg);
+          });
+        }
+        return;
+      }catch(e){}
+    }
+    copyGuide(txt, fb, okMsg);
+  }
+
+  /* 열기 */
+  var cgBtn = document.getElementById("btnContractGuide");
+  if(cgBtn) cgBtn.addEventListener("click", function(){ openSheet(cSheet); });
+  /* 구비서류 버튼은 견적 결과를 다시 그릴 때마다 새로 생기므로 문서에서 받아 띄운다 */
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("#btnDocGuide") : null;
+    if(b){ e.preventDefault(); openSheet(dSheet); }
+  });
+
+  /* 대상 탭 */
+  if(dBody) dBody.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-doc]");
+    if(!b) return;
+    var i = parseInt(b.getAttribute("data-doc"), 10);
+    if(isNaN(i) || i === docIdx) return;
+    docIdx = i;
+    dBody.innerHTML = docHtml();
+  });
+
+  /* 닫기 */
+  [["contractClose", cSheet], ["contractDone", cSheet], ["contractScrim", cSheet],
+   ["docClose", dSheet], ["docDone", dSheet], ["docScrim", dSheet]].forEach(function(p){
+    var el = document.getElementById(p[0]);
+    if(el) el.addEventListener("click", function(){ closeSheet(p[1]); });
+  });
+  window.addEventListener("keydown", function(e){
+    if(e.key !== "Escape") return;
+    if(dSheet && dSheet.classList.contains("open")) closeSheet(dSheet);
+    else if(cSheet && cSheet.classList.contains("open")) closeSheet(cSheet);
+  });
+
+  /* 공유하기 · 문구 복사 */
+  var cFb = document.getElementById("contractFallback");
+  var dFb = document.getElementById("docFallback");
+  var cCopy = document.getElementById("contractCopy"), cShare = document.getElementById("contractShare");
+  var dCopy = document.getElementById("docCopy"), dShare = document.getElementById("docShare");
+  if(cCopy) cCopy.addEventListener("click", function(){ copyGuide(contractText(), cFb, "계약 안내 문구를 복사했습니다"); });
+  if(cShare) cShare.addEventListener("click", function(){ shareGuide(contractText(), "아우디 계약 진행 안내", cFb, "계약 안내 문구를 복사했습니다"); });
+  if(dCopy) dCopy.addEventListener("click", function(){ copyGuide(docText(), dFb, "구비서류 문구를 복사했습니다"); });
+  if(dShare) dShare.addEventListener("click", function(){ shareGuide(docText(), "아우디 계약 구비서류 안내", dFb, "구비서류 문구를 복사했습니다"); });
+})();
+</script>
 </body>
 </html>
