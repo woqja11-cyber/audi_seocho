@@ -4408,8 +4408,8 @@ function noteRows(){
       _segs.push('잔존 '+qq.res+'%');
     }
     if(qq.discMan) _segs.push('할인 '+man(qq.discMan)+'만');
-    /* 나눌 때 줄 끝에 '·'만 떨어지지 않게, '·'를 다음 말과 붙여 둔다 */
-    _qsub = ' <span class="dim">· '+esc(_segs.join(' ·\u00a0'))+'</span>';
+    /* 나눌 때 줄이 '·'로 시작하지 않게, '·'를 앞말에 붙여 둔다 (줄 끝에만 설 수 있음) */
+    _qsub = ' <span class="dim">· '+esc(_segs.join('\u00a0· '))+'</span>';
   }
   rows.push(['견적·금융', (S.pay
       ? '<b>'+esc(S.pay)+'</b>' + _qsub
