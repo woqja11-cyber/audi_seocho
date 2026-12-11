@@ -658,7 +658,8 @@ footer b{color:var(--muted);font-weight:600}
 .lboxSeg button[aria-pressed="true"]{background:#f4ead8;color:#241e16;font-weight:700}
 .lboxLab{flex:1;min-width:0;text-align:center;font-size:10.5px;line-height:1.35;letter-spacing:-.01em;
   color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lboxLab b{display:block;font-size:12.5px;font-weight:600;color:#fff;letter-spacing:-.02em;margin-bottom:1px}
+.lboxLab b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;
+  font-size:12.5px;font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1.25;margin-bottom:1px}
 .lboxX{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
   background:rgba(255,255,255,.06);color:#fff;font-size:14px;line-height:1;cursor:pointer}
 .lboxStage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
