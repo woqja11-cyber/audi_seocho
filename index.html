@@ -681,6 +681,21 @@ footer b{color:var(--muted);font-weight:600}
   background:rgba(255,255,255,.05);color:rgba(255,255,255,.72);cursor:pointer}
 .lboxDots button[aria-pressed="true"]{background:#f4ead8;border-color:#f4ead8;color:#241e16;font-weight:700}
 .lboxHint{text-align:center;font-size:10px;line-height:1.5;color:rgba(255,255,255,.38);margin:0}
+/* 라이트박스 — 이 사진 공유·저장 (차종·트림·색상명 그대로) */
+.lboxAct{display:flex;gap:7px;width:100%;max-width:430px;margin:0 auto}
+.lboxAct button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;
+  border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#f4ead8;
+  font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+  transition:background .16s,border-color .16s,transform .12s}
+.lboxAct button svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lboxAct button.primary{background:#f4ead8;border-color:#f4ead8;color:#241e16}
+.lboxAct button.primary:active{transform:scale(.98);background:#eadcc2}
+.lboxAct button.ghost:active{transform:scale(.98);background:rgba(255,255,255,.14)}
+.lboxAct button[disabled]{opacity:.55;cursor:default;transform:none}
+.lboxMsg{min-height:14px;max-width:430px;margin:0 auto;text-align:center;font-size:10.5px;line-height:1.45;
+  color:#f4ead8;opacity:0;transition:opacity .2s;pointer-events:none;word-break:keep-all}
+.lboxMsg.on{opacity:1}
+@media (max-width:360px){ .lboxAct button{height:40px;font-size:12px;gap:5px} .lboxAct button svg{width:14px;height:14px} }
 @media (max-width:640px){ .lboxNav{width:31px;height:52px;font-size:19px;border-radius:11px} }
 
 /* ---------- test drive card ---------- */
@@ -1678,6 +1693,17 @@ footer b{color:var(--muted);font-weight:600}
     </div>
   </div>
   <div class="lboxFoot">
+    <div class="lboxAct">
+      <button type="button" id="lboxShare" class="primary" aria-label="이 차량 사진 공유하기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2v10.8"/><path d="M8.4 6.8 12 3.2l3.6 3.6"/><path d="M6.2 10.2H4.9A1.9 1.9 0 0 0 3 12.1v6.9A1.9 1.9 0 0 0 4.9 20.9h14.2a1.9 1.9 0 0 0 1.9-1.9v-6.9a1.9 1.9 0 0 0-1.9-1.9h-1.3"/></svg>
+        공유하기
+      </button>
+      <button type="button" id="lboxDl" class="ghost" aria-label="이 차량 사진을 사진 파일로 저장">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4v10.9"/><path d="m7.6 10 4.4 4.4 4.4-4.4"/><path d="M4.6 19.9h14.8"/></svg>
+        사진 저장
+      </button>
+    </div>
+    <p class="lboxMsg" id="lboxMsg" role="status" aria-live="polite"></p>
     <div class="lboxDots" id="lboxDots"></div>
     <p class="lboxHint">좌우로 밀거나 화살표로 각도를 돌려보고, 더블탭·＋로 확대해 휠·시트·색을 확인하세요. ✕ 또는 ESC로 닫습니다.</p>
   </div>
@@ -3105,6 +3131,7 @@ function lboxApply(){
   [].forEach.call(lboxDots.querySelectorAll("button"), function(b){
     b.setAttribute("aria-pressed", (+b.getAttribute("data-i")===LBOX.ai)+""); });
   LBOX.z=1; LBOX.px=0; LBOX.py=0; lboxZoomApply();
+  lboxPrefetchSoon();
 }
 function lboxZoomApply(){
   lboxImg.style.transform="translate("+LBOX.px+"px,"+LBOX.py+"px) scale("+LBOX.z+")";
@@ -3125,6 +3152,163 @@ function lboxStep(n){
   LBOX.ai=(LBOX.ai+n+LBOX.items.length)%LBOX.items.length;
   lboxApply();
 }
+
+/* ---------------- 라이트박스 사진 공유·저장 ----------------
+   지금 보고 있는 그 사진(차종·트림·외관/실내·각도·색상)을 그대로 보낸다.
+   공유: 사진 파일 공유가 되는 브라우저는 파일을, 아니면 링크·문구를 복사한다.
+   저장: 같은 사진을 wid=1920 원본으로 받아 '아우디서초_차종_트림_색상.jpg' 로 내려준다.
+   사진 CDN 은 CORS(access-control-allow-origin:*)를 열어 두어 fetch→Blob 이 된다. */
+var LBOX_BUSY=0, LBOX_BLOBS={}, LBOX_PREFETCH_T=null;
+function lboxItemNow(){ return LBOX.items[LBOX.ai]||null; }
+function lboxUrlNow(){ var it=lboxItemNow(), m=sh.model; return (it&&it.url)||(m&&m.img)||""; }
+function lboxModeTxt(){ return LBOX.mode==="int"?"실내":"외관"; }
+function lboxCarTxt(){
+  var m=sh.model; if(!m) return "";
+  var t=trimOf(m, sh.trim)||((m.trims&&m.trims[0])||{});
+  return [m.en||"", ((t.disp||"")+(t.body?" "+t.body:"")).trim()].filter(Boolean).join(" ");
+}
+function lboxColorTxt(){ return ((LBOX.mode==="int")?sh.int:sh.ext)||""; }
+function lboxFileBase(){
+  var it=lboxItemNow();
+  var raw=[lboxCarTxt(), lboxModeTxt(), (it&&it.lab)||"", lboxColorTxt()].filter(Boolean).join("_");
+  raw=raw.replace(/\//g,"-").replace(/[\\:*?"<>|#%&{}$!'@+=`~\[\]();,]+/g," ").replace(/\s+/g,"_")
+         .replace(/_+/g,"_").replace(/^_+|_+$/g,"");
+  return ("아우디서초_"+(raw||"사진")).slice(0,96);
+}
+function lboxPageUrl(){ return location.origin + location.pathname; }
+function lboxHiRes(url){
+  if(url && /mediaservice\.audi\.com/.test(url)) return url.replace(/([?&])wid=\d+/, "$1wid=1920");
+  return url;
+}
+function lboxSay(msg){
+  var el=document.getElementById("lboxMsg"); if(!el) return;
+  el.textContent=msg||"";
+  el.classList.toggle("on", !!msg);
+  clearTimeout(lboxSay.t);
+  if(msg) lboxSay.t=setTimeout(function(){ el.classList.remove("on"); }, 4200);
+}
+function lboxGetBlob(url, done){
+  var ctl=null, to=null;
+  try{ if(typeof AbortController!=="undefined") ctl=new AbortController(); }catch(e){}
+  function fin(err, blob){ clearTimeout(to); done(err, blob); }
+  if(ctl) to=setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 12000);
+  var opt={credentials:"omit"};
+  if(ctl) opt.signal=ctl.signal;
+  if(/^https?:/i.test(url)) opt.mode="cors";
+  fetch(url, opt).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return r.blob();
+  }).then(function(b){
+    if(!b || !b.size) throw new Error("empty");
+    if(b.type && b.type.indexOf("image/")!==0) throw new Error("not image");
+    fin(null, b);
+  }).catch(function(e){ fin(e||new Error("fetch")); });
+}
+function lboxExtOf(blob){
+  var t=(blob&&blob.type)||"";
+  if(t.indexOf("png")>=0) return "png";
+  if(t.indexOf("webp")>=0) return "webp";
+  if(t.indexOf("avif")>=0) return "avif";
+  return "jpg";
+}
+function lboxSaveBlob(blob, name){
+  var a=document.createElement("a"), o=URL.createObjectURL(blob);
+  a.href=o; a.download=name; a.rel="noopener"; a.style.display="none";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ a.remove(); }catch(e){} try{ URL.revokeObjectURL(o); }catch(e){} }, 8000);
+}
+function lboxCacheGet(url){ return (url && LBOX_BLOBS[url]) || null; }
+function lboxPrefetch(url){
+  if(!url || LBOX_BLOBS[url]) return;
+  lboxGetBlob(url, function(err, blob){
+    if(err || !blob) return;
+    var keys=Object.keys(LBOX_BLOBS);
+    if(keys.length>=8) delete LBOX_BLOBS[keys[0]];
+    LBOX_BLOBS[url]=blob;
+  });
+}
+function lboxPrefetchSoon(){
+  clearTimeout(LBOX_PREFETCH_T);
+  LBOX_PREFETCH_T=setTimeout(function(){
+    if(!lbox || !lbox.classList.contains("on")) return;
+    lboxPrefetch(lboxHiRes(lboxUrlNow()));
+  }, 450);
+}
+function lboxDownload(){
+  if(LBOX_BUSY) return;
+  var url=lboxUrlNow(); if(!url){ lboxSay("사진 주소를 찾지 못했어요"); return; }
+  var hi=lboxHiRes(url), name=lboxFileBase(), btn=document.getElementById("lboxDl");
+  var cached=lboxCacheGet(hi);
+  function save(blob){
+    lboxSaveBlob(blob, name+"."+lboxExtOf(blob));
+    lboxSay("사진을 저장했어요 · 다운로드 폴더를 확인해 주세요");
+  }
+  if(cached){ save(cached); return; }
+  LBOX_BUSY=1; if(btn) btn.disabled=true;
+  lboxSay("사진을 준비하고 있어요…");
+  lboxGetBlob(hi, function(err, blob){
+    LBOX_BUSY=0; if(btn) btn.disabled=false;
+    if(err || !blob){
+      lboxSay("바로 저장이 안 돼 새 창으로 열었어요 · 사진을 길게 눌러 저장해 주세요");
+      try{ window.open(url, "_blank", "noopener"); }catch(e){}
+      return;
+    }
+    LBOX_BLOBS[hi]=blob;
+    save(blob);
+  });
+}
+function lboxShareText(){
+  var it=lboxItemNow();
+  return "아우디 서초 " + [lboxCarTxt(), lboxColorTxt(), lboxModeTxt()].filter(Boolean).join(" · ")
+    + ((it&&it.lab)?(" · "+it.lab):"") + "\n" + lboxPageUrl();
+}
+function lboxShare(){
+  if(LBOX_BUSY) return;
+  var url=lboxUrlNow(); if(!url){ lboxSay("사진 주소를 찾지 못했어요"); return; }
+  var hi=lboxHiRes(url), txt=lboxShareText(), title="아우디 서초 · "+(lboxCarTxt()||"차량 사진");
+  var btn=document.getElementById("lboxShare");
+  function copyFallback(){
+    if(fallbackCopy(txt, function(){})) lboxSay("공유 문구와 링크를 복사했어요 · 카톡에 붙여넣어 주세요");
+    else lboxSay("이 브라우저에서는 공유가 안 돼요 · [사진 저장]으로 내려받아 보내 주세요");
+  }
+  function withFile(blob){
+    var payload=null;
+    try{
+      var file=new File([blob], lboxFileBase()+"."+lboxExtOf(blob), {type: blob.type || "image/jpeg"});
+      if(!navigator.canShare || navigator.canShare({files:[file]})) payload={files:[file], title:title, text:txt};
+    }catch(e){ payload=null; }
+    return payload;
+  }
+  function send(payload){
+    var p;
+    try{ p=navigator.share(payload); }
+    catch(e){ copyFallback(); return; }
+    if(p && p.then){
+      p.then(function(){ lboxSay(""); }, function(err2){
+        if(err2 && err2.name==="AbortError") return;   /* 사용자가 공유 시트를 그냥 닫음 */
+        copyFallback();
+      });
+    } else { lboxSay(""); }
+  }
+  if(!navigator.share){ copyFallback(); return; }
+  var cached=lboxCacheGet(hi);
+  if(cached){
+    var payload=withFile(cached);
+    send(payload || {title:title, text:txt, url:lboxPageUrl()});
+    return;
+  }
+  LBOX_BUSY=1; if(btn) btn.disabled=true;
+  lboxSay("공유할 사진을 준비하고 있어요…");
+  lboxGetBlob(hi, function(err, blob){
+    LBOX_BUSY=0; if(btn) btn.disabled=false;
+    if(!err && blob){
+      LBOX_BLOBS[hi]=blob;
+      var payload=withFile(blob);
+      if(payload){ send(payload); return; }
+    }
+    send({title:title, text:txt, url:lboxPageUrl()});
+  });
+}
 function openLightbox(src){
   var m=sh.model; if(!m||!lbox) return;
   LBOX.src=(src==="rtv")?"rtv":"bvp";
@@ -3138,11 +3322,13 @@ function openLightbox(src){
   } else { var c=bvpCurAng(LBOX.mode); ang=c?c[0]:null; }
   lbox.classList.add("on");
   lboxPaint(ang);
+  lboxPrefetchSoon();
 }
 function closeLightbox(){
   if(!lbox||!lbox.classList.contains("on")) return;
   var it=LBOX.items[LBOX.ai]||null;
   lbox.classList.remove("on");
+  lboxSay("");
   if(LBOX.src==="rtv" && it && it.ang){
     RTV.mode=LBOX.mode; rtvReset();
     var av=rtvAvail(rtvSet());
@@ -3166,6 +3352,9 @@ function closeLightbox(){
   document.getElementById("lboxIn").addEventListener("click", function(){ lboxZoom(1.5); });
   document.getElementById("lboxOut").addEventListener("click", function(){ lboxZoom(1/1.5); });
   document.getElementById("lboxReset").addEventListener("click", lboxZoomReset);
+  var _lSh=document.getElementById("lboxShare"), _lDl=document.getElementById("lboxDl");
+  if(_lSh) _lSh.addEventListener("click", function(e){ e.preventDefault(); lboxShare(); });
+  if(_lDl) _lDl.addEventListener("click", function(e){ e.preventDefault(); lboxDownload(); });
   lboxImg.addEventListener("error", function(){
     var m=sh.model; if(!m) return;
     if(this.dataset.fb!=="1"){ this.dataset.fb="1"; this.src=m.img; }
