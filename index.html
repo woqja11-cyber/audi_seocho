@@ -3165,7 +3165,11 @@ function lboxModeTxt(){ return LBOX.mode==="int"?"실내":"외관"; }
 function lboxCarTxt(){
   var m=sh.model; if(!m) return "";
   var t=trimOf(m, sh.trim)||((m.trims&&m.trims[0])||{});
-  return [m.en||"", ((t.disp||"")+(t.body?" "+t.body:"")).trim()].filter(Boolean).join(" ");
+  /* 모델명에 이미 든 단어를 트림명이 또 쓰는 경우(RS Q8 performance · performance)는 한 번만 */
+  var words=((m.en||"")+" "+(t.disp||"")+" "+(t.body||"")).split(/\s+/).filter(Boolean);
+  var seen={}, out=[];
+  words.forEach(function(w){ var k=w.toLowerCase(); if(!seen[k]){ seen[k]=1; out.push(w); } });
+  return out.join(" ");
 }
 function lboxColorTxt(){ return ((LBOX.mode==="int")?sh.int:sh.ext)||""; }
 function lboxFileBase(){
